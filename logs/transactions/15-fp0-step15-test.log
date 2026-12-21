@@ -1,0 +1,721 @@
+# stage_runner · test · stage #fp0 · utc 2026-12-21T03:28:39Z
+Initiating test run...
+
+⏳ Turbo test runners busy. You are in queue.
+
+Upgrade to skip the wait: https://codecrafters.io/turbo
+
+Running tests on your code. Logs should appear shortly...
+
+[compile] Moved ./.codecrafters/run.sh → ./your_program.sh
+[compile] Compilation successful.
+
+[tester::#FP0] Running tests for Stage #FP0 (Optimistic Locking - Watching multiple keys)
+[tester::#FP0] $ ./your_program.sh
+[tester::#FP0] [client-1] $ redis-cli SET pear 24
+[tester::#FP0] [client-1] ✔︎ Received "OK"
+[tester::#FP0] [client-1] > SET blueberry 30
+[tester::#FP0] [client-1] ✔︎ Received "OK"
+[tester::#FP0] [client-1] > WATCH pear blueberry
+[tester::#FP0] [client-1] ✔︎ Received "OK"
+[tester::#FP0] [client-1] > MULTI
+[tester::#FP0] [client-1] ✔︎ Received "OK"
+[tester::#FP0] [client-1] > SET blueberry 70
+[tester::#FP0] [client-1] ✔︎ Received "QUEUED"
+[tester::#FP0] Modifying the value of pear (watched key)
+[tester::#FP0] [client-2] $ redis-cli SET pear 129
+[tester::#FP0] [client-2] ✔︎ Received "OK"
+[tester::#FP0] [client-1] > EXEC
+[tester::#FP0] [client-1] ✔︎ Received "*-1\r\n"
+[tester::#FP0] Checking if the transaction failed
+[tester::#FP0] [client-1] > GET blueberry
+[tester::#FP0] [client-1] ✔︎ Received "30"
+[tester::#FP0] Test passed.
+
+[tester::#MH8] Running tests for Stage #MH8 (Optimistic Locking - Tracking key modifications)
+[tester::#MH8] $ ./your_program.sh
+[tester::#MH8] Testing optimistic locking when watched key is modified
+[tester::#MH8] [client-1] $ redis-cli SET strawberry 7
+[tester::#MH8] [client-1] ✔︎ Received "OK"
+[tester::#MH8] [client-1] > SET pineapple 17
+[tester::#MH8] [client-1] ✔︎ Received "OK"
+[tester::#MH8] [client-1] > WATCH strawberry
+[tester::#MH8] [client-1] ✔︎ Received "OK"
+[tester::#MH8] [client-1] > MULTI
+[tester::#MH8] [client-1] ✔︎ Received "OK"
+[tester::#MH8] [client-1] > SET pineapple 78
+[tester::#MH8] [client-1] ✔︎ Received "QUEUED"
+[tester::#MH8] Modifying the value of strawberry (watched key)
+[tester::#MH8] [client-2] $ redis-cli SET strawberry 147
+[tester::#MH8] [client-2] ✔︎ Received "OK"
+[tester::#MH8] [client-1] > EXEC
+[tester::#MH8] [client-1] ✔︎ Received "*-1\r\n"
+[tester::#MH8] Checking if the transaction failed
+[tester::#MH8] [client-1] > GET pineapple
+[tester::#MH8] [client-1] ✔︎ Received "17"
+[tester::#MH8] Testing optimistic locking when watched key is not modified
+[tester::#MH8] [client-3] $ redis-cli SET orange 13
+[tester::#MH8] [client-3] ✔︎ Received "OK"
+[tester::#MH8] [client-3] > SET raspberry 11
+[tester::#MH8] [client-3] ✔︎ Received "OK"
+[tester::#MH8] [client-3] > WATCH orange
+[tester::#MH8] [client-3] ✔︎ Received "OK"
+[tester::#MH8] [client-3] > MULTI
+[tester::#MH8] [client-3] ✔︎ Received "OK"
+[tester::#MH8] [client-3] > SET raspberry 76
+[tester::#MH8] [client-3] ✔︎ Received "QUEUED"
+[tester::#MH8] Modifying the value of raspberry (unwatched key)
+[tester::#MH8] [client-4] $ redis-cli SET raspberry 125
+[tester::#MH8] [client-4] ✔︎ Received "OK"
+[tester::#MH8] [client-3] > EXEC
+[tester::#MH8] [client-3] ✔︎ Received ["OK"]
+[tester::#MH8] Checking if the transaction succeeded
+[tester::#MH8] [client-3] > GET raspberry
+[tester::#MH8] [client-3] ✔︎ Received "76"
+[tester::#MH8] Test passed.
+
+[tester::#JQ9] Running tests for Stage #JQ9 (Optimistic Locking - WATCH inside transaction)
+[tester::#JQ9] $ ./your_program.sh
+[tester::#JQ9] [client] $ redis-cli MULTI
+[tester::#JQ9] [client] ✔︎ Received "OK"
+[tester::#JQ9] [client] > WATCH blueberry
+[tester::#JQ9] [client] ✔︎ Received "ERR WATCH inside MULTI is not allowed"
+[tester::#JQ9] Test passed.
+
+[tester::#JB7] Running tests for Stage #JB7 (Optimistic Locking - The WATCH command)
+[tester::#JB7] $ ./your_program.sh
+[tester::#JB7] [client] $ redis-cli WATCH orange
+[tester::#JB7] [client] ✔︎ Received "OK"
+[tester::#JB7] Test passed.
+
+[tester::#JF8] Running tests for Stage #JF8 (Transactions - Multiple transactions)
+[tester::#JF8] $ ./your_program.sh
+[tester::#JF8] [client-1] $ redis-cli SET pineapple 26
+[tester::#JF8] [client-1] ✔︎ Received "OK"
+[tester::#JF8] [client-1] > INCR pear
+[tester::#JF8] [client-1] ✔︎ Received 1
+[tester::#JF8] [client-2] $ redis-cli SET pineapple 26
+[tester::#JF8] [client-2] ✔︎ Received "OK"
+[tester::#JF8] [client-2] > INCR pear
+[tester::#JF8] [client-2] ✔︎ Received 2
+[tester::#JF8] [client-3] $ redis-cli SET pineapple 26
+[tester::#JF8] [client-3] ✔︎ Received "OK"
+[tester::#JF8] [client-3] > INCR pear
+[tester::#JF8] [client-3] ✔︎ Received 3
+[tester::#JF8] [client-1] > MULTI
+[tester::#JF8] [client-1] ✔︎ Received "OK"
+[tester::#JF8] [client-1] > INCR pear
+[tester::#JF8] [client-1] ✔︎ Received "QUEUED"
+[tester::#JF8] [client-1] > INCR pineapple
+[tester::#JF8] [client-1] ✔︎ Received "QUEUED"
+[tester::#JF8] [client-2] > MULTI
+[tester::#JF8] [client-2] ✔︎ Received "OK"
+[tester::#JF8] [client-2] > INCR pear
+[tester::#JF8] [client-2] ✔︎ Received "QUEUED"
+[tester::#JF8] [client-2] > INCR pineapple
+[tester::#JF8] [client-2] ✔︎ Received "QUEUED"
+[tester::#JF8] [client-3] > MULTI
+[tester::#JF8] [client-3] ✔︎ Received "OK"
+[tester::#JF8] [client-3] > INCR pear
+[tester::#JF8] [client-3] ✔︎ Received "QUEUED"
+[tester::#JF8] [client-3] > INCR pineapple
+[tester::#JF8] [client-3] ✔︎ Received "QUEUED"
+[tester::#JF8] [client-1] > EXEC
+[tester::#JF8] [client-1] ✔︎ Received [4, 27]
+[tester::#JF8] [client-2] > EXEC
+[tester::#JF8] [client-2] ✔︎ Received [5, 28]
+[tester::#JF8] [client-3] > EXEC
+[tester::#JF8] [client-3] ✔︎ Received [6, 29]
+[tester::#JF8] Test passed.
+
+[tester::#SG9] Running tests for Stage #SG9 (Transactions - Failures within transactions)
+[tester::#SG9] $ ./your_program.sh
+[tester::#SG9] [client-1] $ redis-cli SET mango orange
+[tester::#SG9] [client-1] ✔︎ Received "OK"
+[tester::#SG9] [client-1] > SET banana 63
+[tester::#SG9] [client-1] ✔︎ Received "OK"
+[tester::#SG9] [client-1] > MULTI
+[tester::#SG9] [client-1] ✔︎ Received "OK"
+[tester::#SG9] [client-1] > INCR mango
+[tester::#SG9] [client-1] ✔︎ Received "QUEUED"
+[tester::#SG9] [client-1] > INCR banana
+[tester::#SG9] [client-1] ✔︎ Received "QUEUED"
+[tester::#SG9] [client-1] > EXEC
+[tester::#SG9] [client-1] ✔︎ Received [
+[tester::#SG9] [client-1]   "ERR value is not an integer or out of range",
+[tester::#SG9] [client-1]   64
+[tester::#SG9] [client-1] ]
+[tester::#SG9] [client-2] $ redis-cli GET banana
+[tester::#SG9] [client-2] ✔︎ Received "64"
+[tester::#SG9] [client-2] > GET mango
+[tester::#SG9] [client-2] ✔︎ Received "orange"
+[tester::#SG9] Test passed.
+
+[tester::#RL9] Running tests for Stage #RL9 (Transactions - The DISCARD command)
+[tester::#RL9] $ ./your_program.sh
+[tester::#RL9] [client] $ redis-cli SET strawberry 1
+[tester::#RL9] [client] ✔︎ Received "OK"
+[tester::#RL9] [client] > MULTI
+[tester::#RL9] [client] ✔︎ Received "OK"
+[tester::#RL9] [client] > SET banana 36
+[tester::#RL9] [client] ✔︎ Received "QUEUED"
+[tester::#RL9] [client] > INCR banana
+[tester::#RL9] [client] ✔︎ Received "QUEUED"
+[tester::#RL9] [client] > DISCARD
+[tester::#RL9] [client] ✔︎ Received "OK"
+[tester::#RL9] [client] > GET banana
+[tester::#RL9] [client] ✔︎ Received "$-1\r\n"
+[tester::#RL9] [client] > GET strawberry
+[tester::#RL9] [client] ✔︎ Received "1"
+[tester::#RL9] [client] > DISCARD
+[tester::#RL9] [client] ✔︎ Received "ERR DISCARD without MULTI"
+[tester::#RL9] Test passed.
+
+[tester::#FY6] Running tests for Stage #FY6 (Transactions - Executing a transaction)
+[tester::#FY6] $ ./your_program.sh
+[tester::#FY6] [client-1] $ redis-cli MULTI
+[tester::#FY6] [client-1] ✔︎ Received "OK"
+[tester::#FY6] [client-1] > SET blueberry 32
+[tester::#FY6] [client-1] ✔︎ Received "QUEUED"
+[tester::#FY6] [client-1] > INCR blueberry
+[tester::#FY6] [client-1] ✔︎ Received "QUEUED"
+[tester::#FY6] [client-1] > INCR banana
+[tester::#FY6] [client-1] ✔︎ Received "QUEUED"
+[tester::#FY6] [client-1] > GET banana
+[tester::#FY6] [client-1] ✔︎ Received "QUEUED"
+[tester::#FY6] [client-1] > EXEC
+[tester::#FY6] [client-1] ✔︎ Received ["OK", 33, 1, "1"]
+[tester::#FY6] [client-2] $ redis-cli GET blueberry
+[tester::#FY6] [client-2] ✔︎ Received "33"
+[tester::#FY6] Test passed.
+
+[tester::#RS9] Running tests for Stage #RS9 (Transactions - Queueing commands)
+[tester::#RS9] $ ./your_program.sh
+[tester::#RS9] [client-1] $ redis-cli MULTI
+[tester::#RS9] [client-1] ✔︎ Received "OK"
+[tester::#RS9] [client-1] > SET pear 54
+[tester::#RS9] [client-1] ✔︎ Received "QUEUED"
+[tester::#RS9] [client-1] > INCR pear
+[tester::#RS9] [client-1] ✔︎ Received "QUEUED"
+[tester::#RS9] [client-2] $ redis-cli GET pear
+[tester::#RS9] [client-2] ✔︎ Received "$-1\r\n"
+[tester::#RS9] Test passed.
+
+[tester::#WE1] Running tests for Stage #WE1 (Transactions - Empty transaction)
+[tester::#WE1] $ ./your_program.sh
+[tester::#WE1] [client] $ redis-cli MULTI
+[tester::#WE1] [client] ✔︎ Received "OK"
+[tester::#WE1] [client] > EXEC
+[tester::#WE1] [client] ✔︎ Received []
+[tester::#WE1] [client] > EXEC
+[tester::#WE1] [client] ✔︎ Received "ERR EXEC without MULTI"
+[tester::#WE1] Test passed.
+
+[tester::#LO4] Running tests for Stage #LO4 (Transactions - The EXEC command)
+[tester::#LO4] $ ./your_program.sh
+[tester::#LO4] [client] $ redis-cli EXEC
+[tester::#LO4] [client] ✔︎ Received "ERR EXEC without MULTI"
+[tester::#LO4] Test passed.
+
+[tester::#PN0] Running tests for Stage #PN0 (Transactions - The MULTI command)
+[tester::#PN0] $ ./your_program.sh
+[tester::#PN0] [client] $ redis-cli MULTI
+[tester::#PN0] [client] ✔︎ Received "OK"
+[tester::#PN0] Test passed.
+
+[tester::#MK1] Running tests for Stage #MK1 (Transactions - The INCR command (3/3))
+[tester::#MK1] $ ./your_program.sh
+[tester::#MK1] [client] $ redis-cli SET banana blueberry
+[tester::#MK1] [client] ✔︎ Received "OK"
+[tester::#MK1] [client] > INCR banana
+[tester::#MK1] [client] ✔︎ Received "ERR value is not an integer or out of range"
+[tester::#MK1] Test passed.
+
+[tester::#LZ8] Running tests for Stage #LZ8 (Transactions - The INCR command (2/3))
+[tester::#LZ8] $ ./your_program.sh
+[tester::#LZ8] [client] $ redis-cli INCR banana
+[tester::#LZ8] [client] ✔︎ Received 1
+[tester::#LZ8] [client] > INCR banana
+[tester::#LZ8] [client] ✔︎ Received 2
+[tester::#LZ8] [client] > GET banana
+[tester::#LZ8] [client] ✔︎ Received "2"
+[tester::#LZ8] Test passed.
+
+[tester::#SI4] Running tests for Stage #SI4 (Transactions - The INCR command (1/3))
+[tester::#SI4] $ ./your_program.sh
+[tester::#SI4] [client] $ redis-cli SET raspberry 13
+[tester::#SI4] [client] ✔︎ Received "OK"
+[tester::#SI4] [client] > INCR raspberry
+[tester::#SI4] [client] ✔︎ Received 14
+[tester::#SI4] Test passed.
+
+[tester::#XU1] Running tests for Stage #XU1 (Streams - Blocking reads using $)
+[tester::#XU1] $ ./your_program.sh
+[tester::#XU1] [client-1] $ redis-cli XADD apple 0-1 temperature 64
+[tester::#XU1] [client-1] ✔︎ Received "0-1"
+[tester::#XU1] [client-1] > XREAD block 0 streams apple $
+[tester::#XU1] [client-1] Sleeping for 1000 ms
+[tester::#XU1] [client-2] $ redis-cli XADD apple 0-2 temperature 8
+[tester::#XU1] [client-2] ✔︎ Received "0-2"
+[tester::#XU1] Expecting 1 client to receive response of XREAD command
+[tester::#XU1] [client-1] ✔︎ Received [
+[tester::#XU1] [client-1]   [
+[tester::#XU1] [client-1]     "apple",
+[tester::#XU1] [client-1]     [
+[tester::#XU1] [client-1]       [
+[tester::#XU1] [client-1]         "0-2",
+[tester::#XU1] [client-1]         ["temperature", "8"]
+[tester::#XU1] [client-1]       ]
+[tester::#XU1] [client-1]     ]
+[tester::#XU1] [client-1]   ]
+[tester::#XU1] [client-1] ]
+[tester::#XU1] [client-1] > XREAD block 1000 streams apple $
+[tester::#XU1] [client-1] ✔︎ Received "*-1\r\n"
+[tester::#XU1] Test passed.
+
+[tester::#HW1] Running tests for Stage #HW1 (Streams - Blocking reads without timeout)
+[tester::#HW1] $ ./your_program.sh
+[tester::#HW1] [client-1] $ redis-cli XADD pineapple 0-1 temperature 71
+[tester::#HW1] [client-1] ✔︎ Received "0-1"
+[tester::#HW1] [client-1] > XREAD block 0 streams pineapple 0-1
+[tester::#HW1] [client-2] $ redis-cli XADD pineapple 0-2 temperature 66
+[tester::#HW1] [client-2] ✔︎ Received "0-2"
+[tester::#HW1] Expecting 1 client to receive response of XREAD command
+[tester::#HW1] [client-1] ✔︎ Received [
+[tester::#HW1] [client-1]   [
+[tester::#HW1] [client-1]     "pineapple",
+[tester::#HW1] [client-1]     [
+[tester::#HW1] [client-1]       [
+[tester::#HW1] [client-1]         "0-2",
+[tester::#HW1] [client-1]         ["temperature", "66"]
+[tester::#HW1] [client-1]       ]
+[tester::#HW1] [client-1]     ]
+[tester::#HW1] [client-1]   ]
+[tester::#HW1] [client-1] ]
+[tester::#HW1] Test passed.
+
+[tester::#BS1] Running tests for Stage #BS1 (Streams - Blocking reads)
+[tester::#BS1] $ ./your_program.sh
+[tester::#BS1] [client-1] $ redis-cli XADD orange 0-1 temperature 74
+[tester::#BS1] [client-1] ✔︎ Received "0-1"
+[tester::#BS1] [client-1] > XREAD block 1000 streams orange 0-1
+[tester::#BS1] [client-1] Waiting for 500 ms
+[tester::#BS1] [client-2] $ redis-cli XADD orange 0-2 temperature 44
+[tester::#BS1] [client-2] ✔︎ Received "0-2"
+[tester::#BS1] Expecting 1 client to receive response of XREAD command
+[tester::#BS1] [client-1] ✔︎ Received [
+[tester::#BS1] [client-1]   [
+[tester::#BS1] [client-1]     "orange",
+[tester::#BS1] [client-1]     [
+[tester::#BS1] [client-1]       [
+[tester::#BS1] [client-1]         "0-2",
+[tester::#BS1] [client-1]         ["temperature", "44"]
+[tester::#BS1] [client-1]       ]
+[tester::#BS1] [client-1]     ]
+[tester::#BS1] [client-1]   ]
+[tester::#BS1] [client-1] ]
+[tester::#BS1] [client-1] > XREAD block 1000 streams orange 0-2
+[tester::#BS1] [client-1] ✔︎ Received "*-1\r\n"
+[tester::#BS1] Test passed.
+
+[tester::#RU9] Running tests for Stage #RU9 (Streams - Query multiple streams using XREAD)
+[tester::#RU9] $ ./your_program.sh
+[tester::#RU9] [client] $ redis-cli XADD orange 0-1 temperature 0
+[tester::#RU9] [client] ✔︎ Received "0-1"
+[tester::#RU9] [client] > XADD grape 0-2 humidity 1
+[tester::#RU9] [client] ✔︎ Received "0-2"
+[tester::#RU9] [client] > XREAD streams orange grape 0-0 0-1
+[tester::#RU9] [client] ✔︎ Received [
+[tester::#RU9] [client]   [
+[tester::#RU9] [client]     "orange",
+[tester::#RU9] [client]     [
+[tester::#RU9] [client]       [
+[tester::#RU9] [client]         "0-1",
+[tester::#RU9] [client]         ["temperature", "0"]
+[tester::#RU9] [client]       ]
+[tester::#RU9] [client]     ]
+[tester::#RU9] [client]   ],
+[tester::#RU9] [client]   [
+[tester::#RU9] [client]     "grape",
+[tester::#RU9] [client]     [["0-2", ["humidity", "1"]]]
+[tester::#RU9] [client]   ]
+[tester::#RU9] [client] ]
+[tester::#RU9] Test passed.
+
+[tester::#UM0] Running tests for Stage #UM0 (Streams - Query single stream using XREAD)
+[tester::#UM0] $ ./your_program.sh
+[tester::#UM0] [client] $ redis-cli XADD pineapple 0-1 temperature 76
+[tester::#UM0] [client] ✔︎ Received "0-1"
+[tester::#UM0] [client] > XREAD streams pineapple 0-0
+[tester::#UM0] [client] ✔︎ Received [
+[tester::#UM0] [client]   [
+[tester::#UM0] [client]     "pineapple",
+[tester::#UM0] [client]     [
+[tester::#UM0] [client]       [
+[tester::#UM0] [client]         "0-1",
+[tester::#UM0] [client]         ["temperature", "76"]
+[tester::#UM0] [client]       ]
+[tester::#UM0] [client]     ]
+[tester::#UM0] [client]   ]
+[tester::#UM0] [client] ]
+[tester::#UM0] Test passed.
+
+[tester::#FS1] Running tests for Stage #FS1 (Streams - Query with +)
+[tester::#FS1] $ ./your_program.sh
+[tester::#FS1] [client] $ redis-cli XADD apple 0-1 strawberry blueberry
+[tester::#FS1] [client] ✔︎ Received "0-1"
+[tester::#FS1] [client] > XADD apple 0-2 pear mango
+[tester::#FS1] [client] ✔︎ Received "0-2"
+[tester::#FS1] [client] > XADD apple 0-3 orange strawberry
+[tester::#FS1] [client] ✔︎ Received "0-3"
+[tester::#FS1] [client] > XADD apple 0-4 raspberry pineapple
+[tester::#FS1] [client] ✔︎ Received "0-4"
+[tester::#FS1] [client] > XRANGE apple 0-1 +
+[tester::#FS1] [client] ✔︎ Received [
+[tester::#FS1] [client]   [
+[tester::#FS1] [client]     "0-1",
+[tester::#FS1] [client]     ["strawberry", "blueberry"]
+[tester::#FS1] [client]   ],
+[tester::#FS1] [client]   ["0-2", ["pear", "mango"]],
+[tester::#FS1] [client]   [
+[tester::#FS1] [client]     "0-3",
+[tester::#FS1] [client]     ["orange", "strawberry"]
+[tester::#FS1] [client]   ],
+[tester::#FS1] [client]   [
+[tester::#FS1] [client]     "0-4",
+[tester::#FS1] [client]     ["raspberry", "pineapple"]
+[tester::#FS1] [client]   ]
+[tester::#FS1] [client] ]
+[tester::#FS1] Test passed.
+
+[tester::#YP1] Running tests for Stage #YP1 (Streams - Query with -)
+[tester::#YP1] $ ./your_program.sh
+[tester::#YP1] [client] $ redis-cli XADD grape 0-1 raspberry grape
+[tester::#YP1] [client] ✔︎ Received "0-1"
+[tester::#YP1] [client] > XADD grape 0-2 pineapple strawberry
+[tester::#YP1] [client] ✔︎ Received "0-2"
+[tester::#YP1] [client] > XADD grape 0-3 raspberry banana
+[tester::#YP1] [client] ✔︎ Received "0-3"
+[tester::#YP1] [client] > XADD grape 0-4 raspberry banana
+[tester::#YP1] [client] ✔︎ Received "0-4"
+[tester::#YP1] [client] > XRANGE grape - 0-2
+[tester::#YP1] [client] ✔︎ Received [
+[tester::#YP1] [client]   [
+[tester::#YP1] [client]     "0-1",
+[tester::#YP1] [client]     ["raspberry", "grape"]
+[tester::#YP1] [client]   ],
+[tester::#YP1] [client]   [
+[tester::#YP1] [client]     "0-2",
+[tester::#YP1] [client]     ["pineapple", "strawberry"]
+[tester::#YP1] [client]   ]
+[tester::#YP1] [client] ]
+[tester::#YP1] Test passed.
+
+[tester::#ZX1] Running tests for Stage #ZX1 (Streams - Query entries from stream)
+[tester::#ZX1] $ ./your_program.sh
+[tester::#ZX1] [client] $ redis-cli XADD strawberry 0-1 pear blueberry
+[tester::#ZX1] [client] ✔︎ Received "0-1"
+[tester::#ZX1] [client] > XADD strawberry 0-2 grape pineapple
+[tester::#ZX1] [client] ✔︎ Received "0-2"
+[tester::#ZX1] [client] > XADD strawberry 0-3 pineapple apple
+[tester::#ZX1] [client] ✔︎ Received "0-3"
+[tester::#ZX1] [client] > XRANGE strawberry 0-2 0-3
+[tester::#ZX1] [client] ✔︎ Received [
+[tester::#ZX1] [client]   [
+[tester::#ZX1] [client]     "0-2",
+[tester::#ZX1] [client]     ["grape", "pineapple"]
+[tester::#ZX1] [client]   ],
+[tester::#ZX1] [client]   [
+[tester::#ZX1] [client]     "0-3",
+[tester::#ZX1] [client]     ["pineapple", "apple"]
+[tester::#ZX1] [client]   ]
+[tester::#ZX1] [client] ]
+[tester::#ZX1] Test passed.
+
+[tester::#XU6] Running tests for Stage #XU6 (Streams - Fully auto-generated IDs)
+[tester::#XU6] $ ./your_program.sh
+[tester::#XU6] [client] $ redis-cli XADD orange * foo bar
+[tester::#XU6] [client] ✔︎ Received "1797823754923-0"
+[tester::#XU6] The first part of the ID is a valid unix milliseconds timestamp
+[tester::#XU6] The second part of the ID is a valid sequence number
+[tester::#XU6] Test passed.
+
+[tester::#YH3] Running tests for Stage #YH3 (Streams - Partially auto-generated IDs)
+[tester::#YH3] $ ./your_program.sh
+[tester::#YH3] [client] $ redis-cli XADD blueberry 0-* strawberry blueberry
+[tester::#YH3] [client] ✔︎ Received "0-1"
+[tester::#YH3] [client] > XADD blueberry 1-* strawberry blueberry
+[tester::#YH3] [client] ✔︎ Received "1-0"
+[tester::#YH3] [client] > XADD blueberry 1-* blueberry mango
+[tester::#YH3] [client] ✔︎ Received "1-1"
+[tester::#YH3] Test passed.
+
+[tester::#HQ8] Running tests for Stage #HQ8 (Streams - Validating entry IDs)
+[tester::#HQ8] $ ./your_program.sh
+[tester::#HQ8] [client] $ redis-cli XADD grape 1-1 pear grape
+[tester::#HQ8] [client] ✔︎ Received "1-1"
+[tester::#HQ8] [client] > XADD grape 1-2 strawberry mango
+[tester::#HQ8] [client] ✔︎ Received "1-2"
+[tester::#HQ8] [client] > XADD grape 1-2 apple blueberry
+[tester::#HQ8] [client] ✔︎ Received "ERR The ID specified in XADD is equal or smaller than the target stream top item"
+[tester::#HQ8] [client] > XADD grape 0-3 orange banana
+[tester::#HQ8] [client] ✔︎ Received "ERR The ID specified in XADD is equal or smaller than the target stream top item"
+[tester::#HQ8] [client] > XADD grape 0-0 pineapple raspberry
+[tester::#HQ8] [client] ✔︎ Received "ERR The ID specified in XADD must be greater than 0-0"
+[tester::#HQ8] Test passed.
+
+[tester::#CF6] Running tests for Stage #CF6 (Streams - Create a stream)
+[tester::#CF6] $ ./your_program.sh
+[tester::#CF6] [client] $ redis-cli XADD apple 0-1 foo bar
+[tester::#CF6] [client] ✔︎ Received "0-1"
+[tester::#CF6] [client] > TYPE apple
+[tester::#CF6] [client] ✔︎ Received "stream"
+[tester::#CF6] Test passed.
+
+[tester::#CC3] Running tests for Stage #CC3 (Streams - The TYPE command)
+[tester::#CC3] $ ./your_program.sh
+[tester::#CC3] [client] $ redis-cli SET raspberry mango
+[tester::#CC3] [client] ✔︎ Received "OK"
+[tester::#CC3] [client] > TYPE raspberry
+[tester::#CC3] [client] ✔︎ Received "string"
+[tester::#CC3] [client] > TYPE missing_key_mango
+[tester::#CC3] [client] ✔︎ Received "none"
+[tester::#CC3] Test passed.
+
+[tester::#XJ7] Running tests for Stage #XJ7 (Lists - Blocking retrieval with timeout)
+[tester::#XJ7] $ ./your_program.sh
+[tester::#XJ7] [client] $ redis-cli BLPOP banana 0.4
+[tester::#XJ7] [client] ✔︎ Received "*-1\r\n"
+[tester::#XJ7] [client-1] $ redis-cli BLPOP orange 0.1
+[tester::#XJ7] [client-2] $ redis-cli RPUSH orange strawberry
+[tester::#XJ7] [client-2] ✔︎ Received 1
+[tester::#XJ7] Expecting 1 client to receive response of BLPOP command
+[tester::#XJ7] [client-1] ✔︎ Received ["orange", "strawberry"]
+[tester::#XJ7] Test passed.
+
+[tester::#EC3] Running tests for Stage #EC3 (Lists - Blocking retrieval)
+[tester::#EC3] $ ./your_program.sh
+[tester::#EC3] [client-1] $ redis-cli BLPOP orange 0
+[tester::#EC3] [client-2] $ redis-cli BLPOP orange 0
+[tester::#EC3] [client-3] $ redis-cli RPUSH orange pear
+[tester::#EC3] [client-3] ✔︎ Received 1
+[tester::#EC3] Expecting 1 client to receive response of BLPOP command
+[tester::#EC3] [client-1] ✔︎ Received ["orange", "pear"]
+[tester::#EC3] [client-2] Expecting no response
+[tester::#EC3] [client-2] ✔︎ No response received yet
+[tester::#EC3] Test passed.
+
+[tester::#JP1] Running tests for Stage #JP1 (Lists - Remove multiple elements)
+[tester::#JP1] $ ./your_program.sh
+[tester::#JP1] [client] $ redis-cli RPUSH apple banana pear orange blueberry raspberry grape mango
+[tester::#JP1] [client] ✔︎ Received 7
+[tester::#JP1] [client] > LPOP apple 2
+[tester::#JP1] [client] ✔︎ Received ["banana", "pear"]
+[tester::#JP1] [client] > LRANGE apple 0 -1
+[tester::#JP1] [client] ✔︎ Received [
+[tester::#JP1] [client]   "orange",
+[tester::#JP1] [client]   "blueberry",
+[tester::#JP1] [client]   "raspberry",
+[tester::#JP1] [client]   "grape",
+[tester::#JP1] [client]   "mango"
+[tester::#JP1] [client] ]
+[tester::#JP1] Test passed.
+
+[tester::#EF1] Running tests for Stage #EF1 (Lists - Remove an element)
+[tester::#EF1] $ ./your_program.sh
+[tester::#EF1] [client] $ redis-cli RPUSH orange mango pineapple strawberry banana raspberry orange
+[tester::#EF1] [client] ✔︎ Received 6
+[tester::#EF1] [client] > LPOP orange
+[tester::#EF1] [client] ✔︎ Received "mango"
+[tester::#EF1] [client] > LRANGE orange 0 -1
+[tester::#EF1] [client] ✔︎ Received [
+[tester::#EF1] [client]   "pineapple",
+[tester::#EF1] [client]   "strawberry",
+[tester::#EF1] [client]   "banana",
+[tester::#EF1] [client]   "raspberry",
+[tester::#EF1] [client]   "orange"
+[tester::#EF1] [client] ]
+[tester::#EF1] Test passed.
+
+[tester::#FV6] Running tests for Stage #FV6 (Lists - Query list length)
+[tester::#FV6] $ ./your_program.sh
+[tester::#FV6] [client] $ redis-cli RPUSH mango orange pineapple grape banana mango raspberry pear
+[tester::#FV6] [client] ✔︎ Received 7
+[tester::#FV6] [client] > LLEN mango
+[tester::#FV6] [client] ✔︎ Received 7
+[tester::#FV6] [client] > LLEN missing_key_45
+[tester::#FV6] [client] ✔︎ Received 0
+[tester::#FV6] Test passed.
+
+[tester::#GU5] Running tests for Stage #GU5 (Lists - Prepend elements)
+[tester::#GU5] $ ./your_program.sh
+[tester::#GU5] [client] $ redis-cli LPUSH apple raspberry
+[tester::#GU5] [client] ✔︎ Received 1
+[tester::#GU5] [client] > LPUSH apple pear orange
+[tester::#GU5] [client] ✔︎ Received 3
+[tester::#GU5] [client] > LRANGE apple 0 -1
+[tester::#GU5] [client] ✔︎ Received ["orange", "pear", "raspberry"]
+[tester::#GU5] Test passed.
+
+[tester::#RI1] Running tests for Stage #RI1 (Lists - List elements (negative indexes))
+[tester::#RI1] $ ./your_program.sh
+[tester::#RI1] [client] $ redis-cli RPUSH raspberry grape strawberry raspberry blueberry apple mango
+[tester::#RI1] [client] ✔︎ Received 6
+[tester::#RI1] [client] > LRANGE raspberry 0 -3
+[tester::#RI1] [client] ✔︎ Received [
+[tester::#RI1] [client]   "grape",
+[tester::#RI1] [client]   "strawberry",
+[tester::#RI1] [client]   "raspberry",
+[tester::#RI1] [client]   "blueberry"
+[tester::#RI1] [client] ]
+[tester::#RI1] [client] > LRANGE raspberry -3 -1
+[tester::#RI1] [client] ✔︎ Received ["blueberry", "apple", "mango"]
+[tester::#RI1] [client] > LRANGE raspberry 0 -1
+[tester::#RI1] [client] ✔︎ Received [
+[tester::#RI1] [client]   "grape",
+[tester::#RI1] [client]   "strawberry",
+[tester::#RI1] [client]   "raspberry",
+[tester::#RI1] [client]   "blueberry",
+[tester::#RI1] [client]   "apple",
+[tester::#RI1] [client]   "mango"
+[tester::#RI1] [client] ]
+[tester::#RI1] [client] > LRANGE raspberry -1 -2
+[tester::#RI1] [client] ✔︎ Received []
+[tester::#RI1] [client] > LRANGE raspberry -7 -1
+[tester::#RI1] [client] ✔︎ Received [
+[tester::#RI1] [client]   "grape",
+[tester::#RI1] [client]   "strawberry",
+[tester::#RI1] [client]   "raspberry",
+[tester::#RI1] [client]   "blueberry",
+[tester::#RI1] [client]   "apple",
+[tester::#RI1] [client]   "mango"
+[tester::#RI1] [client] ]
+[tester::#RI1] Test passed.
+
+[tester::#SF6] Running tests for Stage #SF6 (Lists - List elements (positive indexes))
+[tester::#SF6] $ ./your_program.sh
+[tester::#SF6] [client] $ redis-cli RPUSH apple raspberry grape apple strawberry orange
+[tester::#SF6] [client] ✔︎ Received 5
+[tester::#SF6] [client] > LRANGE apple 0 3
+[tester::#SF6] [client] ✔︎ Received [
+[tester::#SF6] [client]   "raspberry",
+[tester::#SF6] [client]   "grape",
+[tester::#SF6] [client]   "apple",
+[tester::#SF6] [client]   "strawberry"
+[tester::#SF6] [client] ]
+[tester::#SF6] [client] > LRANGE apple 3 4
+[tester::#SF6] [client] ✔︎ Received ["strawberry", "orange"]
+[tester::#SF6] [client] > LRANGE apple 0 4
+[tester::#SF6] [client] ✔︎ Received [
+[tester::#SF6] [client]   "raspberry",
+[tester::#SF6] [client]   "grape",
+[tester::#SF6] [client]   "apple",
+[tester::#SF6] [client]   "strawberry",
+[tester::#SF6] [client]   "orange"
+[tester::#SF6] [client] ]
+[tester::#SF6] [client] > LRANGE apple 1 0
+[tester::#SF6] [client] ✔︎ Received []
+[tester::#SF6] [client] > LRANGE apple 0 10
+[tester::#SF6] [client] ✔︎ Received [
+[tester::#SF6] [client]   "raspberry",
+[tester::#SF6] [client]   "grape",
+[tester::#SF6] [client]   "apple",
+[tester::#SF6] [client]   "strawberry",
+[tester::#SF6] [client]   "orange"
+[tester::#SF6] [client] ]
+[tester::#SF6] [client] > LRANGE missing_key_22 0 1
+[tester::#SF6] [client] ✔︎ Received []
+[tester::#SF6] Test passed.
+
+[tester::#LX4] Running tests for Stage #LX4 (Lists - Append multiple elements)
+[tester::#LX4] $ ./your_program.sh
+[tester::#LX4] [client] $ redis-cli RPUSH grape mango pineapple
+[tester::#LX4] [client] ✔︎ Received 2
+[tester::#LX4] [client] > RPUSH grape pineapple banana apple
+[tester::#LX4] [client] ✔︎ Received 5
+[tester::#LX4] Test passed.
+
+[tester::#TN7] Running tests for Stage #TN7 (Lists - Append an element)
+[tester::#TN7] $ ./your_program.sh
+[tester::#TN7] [client] $ redis-cli RPUSH apple pear
+[tester::#TN7] [client] ✔︎ Received 1
+[tester::#TN7] [client] > RPUSH apple banana
+[tester::#TN7] [client] ✔︎ Received 2
+[tester::#TN7] [client] > RPUSH apple grape
+[tester::#TN7] [client] ✔︎ Received 3
+[tester::#TN7] Test passed.
+
+[tester::#MH6] Running tests for Stage #MH6 (Lists - Create a list)
+[tester::#MH6] $ ./your_program.sh
+[tester::#MH6] [client] $ redis-cli RPUSH banana orange
+[tester::#MH6] [client] ✔︎ Received 1
+[tester::#MH6] Test passed.
+
+[tester::#YZ1] Running tests for Stage #YZ1 (Expiry)
+[tester::#YZ1] $ ./your_program.sh
+[tester::#YZ1] [client] $ redis-cli SET apple grape PX 100
+[tester::#YZ1] [client] ✔︎ Received "OK"
+[tester::#YZ1] Received OK at 03:29:17.038
+[tester::#YZ1] Fetching key "apple" at 03:29:17.038 (should not be expired)
+[tester::#YZ1] [client] > GET apple
+[tester::#YZ1] [client] ✔︎ Received "grape"
+[tester::#YZ1] Fetching key "apple" at 03:29:17.140 (should be expired)
+[tester::#YZ1] [client] > GET apple
+[tester::#YZ1] [client] ✔︎ Received "$-1\r\n"
+[tester::#YZ1] Test passed.
+
+[tester::#LA7] Running tests for Stage #LA7 (Implement the SET & GET commands)
+[tester::#LA7] $ ./your_program.sh
+[tester::#LA7] [client] $ redis-cli SET pineapple grape
+[tester::#LA7] [client] ✔︎ Received "OK"
+[tester::#LA7] [client] > GET pineapple
+[tester::#LA7] [client] ✔︎ Received "grape"
+[tester::#LA7] Test passed.
+
+[tester::#QQ0] Running tests for Stage #QQ0 (Implement the ECHO command)
+[tester::#QQ0] $ ./your_program.sh
+[tester::#QQ0] [client] $ redis-cli ECHO banana
+[tester::#QQ0] [client] ✔︎ Received "banana"
+[tester::#QQ0] Test passed.
+
+[tester::#ZU2] Running tests for Stage #ZU2 (Handle concurrent clients)
+[tester::#ZU2] $ ./your_program.sh
+[tester::#ZU2] [client-1] $ redis-cli PING
+[tester::#ZU2] [client-1] ✔︎ Received "PONG"
+[tester::#ZU2] [client-2] $ redis-cli PING
+[tester::#ZU2] [client-2] ✔︎ Received "PONG"
+[tester::#ZU2] [client-1] > PING
+[tester::#ZU2] [client-1] ✔︎ Received "PONG"
+[tester::#ZU2] [client-1] > PING
+[tester::#ZU2] [client-1] ✔︎ Received "PONG"
+[tester::#ZU2] [client-2] > PING
+[tester::#ZU2] [client-2] ✔︎ Received "PONG"
+[tester::#ZU2] [client-3] $ redis-cli PING
+[tester::#ZU2] [client-3] ✔︎ Received "PONG"
+[tester::#ZU2] Test passed.
+
+[tester::#WY1] Running tests for Stage #WY1 (Respond to multiple PINGs)
+[tester::#WY1] $ ./your_program.sh
+[tester::#WY1] [client-1] $ redis-cli PING
+[tester::#WY1] [client-1] ✔︎ Received "PONG"
+[tester::#WY1] [client-1] > PING
+[tester::#WY1] [client-1] ✔︎ Received "PONG"
+[tester::#WY1] [client-1] > PING
+[tester::#WY1] [client-1] ✔︎ Received "PONG"
+[tester::#WY1] Test passed.
+
+[tester::#RG2] Running tests for Stage #RG2 (Respond to PING)
+[tester::#RG2] $ ./your_program.sh
+[tester::#RG2] [client] $ redis-cli PING
+[tester::#RG2] [client] ✔︎ Received "PONG"
+[tester::#RG2] Test passed.
+
+[tester::#JM1] Running tests for Stage #JM1 (Bind to a port)
+[tester::#JM1] $ ./your_program.sh
+[tester::#JM1] Connecting to port 6379...
+[tester::#JM1] Test passed.
+
+Test passed. Congrats!
+
+Mark step as complete in your browser.
+

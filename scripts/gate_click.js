@@ -4,7 +4,7 @@ const { chromium } = require('playwright-core');
 const fs = require('fs');
 const [slug, allowCsv, logFile] = process.argv.slice(2);
 const allow = allowCsv.split(',');
-const PAYWALL = /membership|upgrade (now|to)|subscribe|pricing|payment|credit card|vip/i;
+const PAYWALL = /membership|upgrade (now|to)|subscribe (now|to (a|the|our) plan)|subscription plan|pricing|payment|credit card|vip/i;
 const log = (o) => fs.appendFileSync(logFile, JSON.stringify({ utc: new Date().toISOString(), slug, ...o }) + '\n');
 (async () => {
   if (!allow.includes(slug)) { console.log('BLOCKED: slug not in allow-list'); process.exit(2); }

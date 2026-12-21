@@ -1,0 +1,124 @@
+{
+  "steps": [
+    {
+      "utc": "2026-12-21T04:05:04Z",
+      "submit": true,
+      "stage": "zg5",
+      "title": "RDB file config (#zg5)",
+      "logs": [
+        "logs/rdb/01-zg5-step1-independent.log",
+        "logs/rdb/01-zg5-step1-test.log",
+        "logs/rdb/01-zg5-step1-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "zg5",
+      "next_title": "RDB file config (#zg5)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#zg5 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T04:06:49Z",
+      "submit": true,
+      "stage": "jz6",
+      "title": "Read a key (#jz6)",
+      "logs": [
+        "logs/rdb/02-jz6-step2-independent.log",
+        "logs/rdb/02-jz6-step2-test.log",
+        "logs/rdb/02-jz6-step2-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "jz6",
+      "next_title": "Read a key (#jz6)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#jz6 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T04:08:42Z",
+      "submit": true,
+      "stage": "gc6",
+      "title": "Read a string value (#gc6)",
+      "logs": [
+        "logs/rdb/03-gc6-step3-independent.log",
+        "logs/rdb/03-gc6-step3-test.log",
+        "logs/rdb/03-gc6-step3-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "gc6",
+      "next_title": "Read a string value (#gc6)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#gc6 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T04:10:33Z",
+      "submit": true,
+      "stage": "jw4",
+      "title": "Read multiple keys (#jw4)",
+      "logs": [
+        "logs/rdb/04-jw4-step4-independent.log",
+        "logs/rdb/04-jw4-step4-test.log",
+        "logs/rdb/04-jw4-step4-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "jw4",
+      "next_title": "Read multiple keys (#jw4)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#jw4 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T04:12:20Z",
+      "submit": true,
+      "stage": "dq3",
+      "title": "Read multiple string values (#dq3)",
+      "logs": [
+        "logs/rdb/05-dq3-step5-independent.log",
+        "logs/rdb/05-dq3-step5-test.log",
+        "logs/rdb/05-dq3-step5-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "dq3",
+      "next_title": "Read multiple string values (#dq3)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#dq3 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T04:14:06Z",
+      "submit": true,
+      "stage": "sm4",
+      "title": "Read value with expiry (#sm4)",
+      "logs": [
+        "logs/rdb/06-sm4-step6-independent.log",
+        "logs/rdb/06-sm4-step6-test.log",
+        "logs/rdb/06-sm4-step6-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "sm4",
+      "next_title": "Read value with expiry (#sm4)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#sm4 passed, but the current stage is unchanged: confirm it in the web app"
+    }
+  ]
+}

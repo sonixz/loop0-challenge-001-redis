@@ -1,0 +1,204 @@
+{
+  "steps": [
+    {
+      "utc": "2026-12-21T04:15:48Z",
+      "submit": true,
+      "stage": "uj3",
+      "title": "Default AOF options (#uj3)",
+      "logs": [
+        "logs/aof/01-uj3-step1-independent.log",
+        "logs/aof/01-uj3-step1-test.log",
+        "logs/aof/01-uj3-step1-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "uj3",
+      "next_title": "Default AOF options (#uj3)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#uj3 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T04:17:25Z",
+      "submit": true,
+      "stage": "vd9",
+      "title": "AOF options from flags (#vd9)",
+      "logs": [
+        "logs/aof/02-vd9-step2-independent.log",
+        "logs/aof/02-vd9-step2-test.log",
+        "logs/aof/02-vd9-step2-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "vd9",
+      "next_title": "AOF options from flags (#vd9)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#vd9 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T04:19:14Z",
+      "submit": true,
+      "stage": "fm0",
+      "title": "Create append-only directory (#fm0)",
+      "logs": [
+        "logs/aof/03-fm0-step3-independent.log",
+        "logs/aof/03-fm0-step3-test.log",
+        "logs/aof/03-fm0-step3-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "fm0",
+      "next_title": "Create append-only directory (#fm0)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#fm0 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T04:21:02Z",
+      "submit": true,
+      "stage": "dw4",
+      "title": "Create append-only file (#dw4)",
+      "logs": [
+        "logs/aof/04-dw4-step4-independent.log",
+        "logs/aof/04-dw4-step4-test.log",
+        "logs/aof/04-dw4-step4-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "dw4",
+      "next_title": "Create append-only file (#dw4)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#dw4 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T04:22:55Z",
+      "submit": true,
+      "stage": "pb9",
+      "title": "Create manifest file (#pb9)",
+      "logs": [
+        "logs/aof/05-pb9-step5-independent.log",
+        "logs/aof/05-pb9-step5-test.log",
+        "logs/aof/05-pb9-step5-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "pb9",
+      "next_title": "Create manifest file (#pb9)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#pb9 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T04:24:44Z",
+      "submit": true,
+      "stage": "dc8",
+      "title": "Write a single command (#dc8)",
+      "logs": [
+        "logs/aof/06-dc8-step6-independent.log",
+        "logs/aof/06-dc8-step6-test.log",
+        "logs/aof/06-dc8-step6-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "dc8",
+      "next_title": "Write a single command (#dc8)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#dc8 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T04:26:28Z",
+      "submit": true,
+      "stage": "fi1",
+      "title": "Write multiple commands (#fi1)",
+      "logs": [
+        "logs/aof/07-fi1-step7-independent.log",
+        "logs/aof/07-fi1-step7-test.log",
+        "logs/aof/07-fi1-step7-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "fi1",
+      "next_title": "Write multiple commands (#fi1)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#fi1 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T04:28:19Z",
+      "submit": true,
+      "stage": "ep6",
+      "title": "Filter write commands (#ep6)",
+      "logs": [
+        "logs/aof/08-ep6-step8-independent.log",
+        "logs/aof/08-ep6-step8-test.log",
+        "logs/aof/08-ep6-step8-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "ep6",
+      "next_title": "Filter write commands (#ep6)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#ep6 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T04:30:08Z",
+      "submit": true,
+      "stage": "xz2",
+      "title": "Replay a single command (#xz2)",
+      "logs": [
+        "logs/aof/09-xz2-step9-independent.log",
+        "logs/aof/09-xz2-step9-test.log",
+        "logs/aof/09-xz2-step9-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "xz2",
+      "next_title": "Replay a single command (#xz2)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#xz2 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T04:31:59Z",
+      "submit": true,
+      "stage": "kn2",
+      "title": "Replay multiple commands (#kn2)",
+      "logs": [
+        "logs/aof/10-kn2-step10-independent.log",
+        "logs/aof/10-kn2-step10-test.log",
+        "logs/aof/10-kn2-step10-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "kn2",
+      "next_title": "Replay multiple commands (#kn2)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#kn2 passed, but the current stage is unchanged: confirm it in the web app"
+    }
+  ]
+}

@@ -1,0 +1,364 @@
+{
+  "steps": [
+    {
+      "utc": "2026-12-21T03:36:21Z",
+      "submit": true,
+      "stage": "bw1",
+      "title": "Configure listening port (#bw1)",
+      "logs": [
+        "logs/replication/01-bw1-step1-independent.log",
+        "logs/replication/01-bw1-step1-test.log",
+        "logs/replication/01-bw1-step1-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "bw1",
+      "next_title": "Configure listening port (#bw1)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#bw1 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T03:37:49Z",
+      "submit": true,
+      "stage": "ye5",
+      "title": "The INFO command (#ye5)",
+      "logs": [
+        "logs/replication/02-ye5-step2-independent.log",
+        "logs/replication/02-ye5-step2-test.log",
+        "logs/replication/02-ye5-step2-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "ye5",
+      "next_title": "The INFO command (#ye5)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#ye5 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T03:39:32Z",
+      "submit": true,
+      "stage": "hc6",
+      "title": "The INFO command on a replica (#hc6)",
+      "logs": [
+        "logs/replication/03-hc6-step3-independent.log",
+        "logs/replication/03-hc6-step3-test.log",
+        "logs/replication/03-hc6-step3-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "hc6",
+      "next_title": "The INFO command on a replica (#hc6)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#hc6 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T03:41:09Z",
+      "submit": true,
+      "stage": "xc1",
+      "title": "Initial replication ID and offset (#xc1)",
+      "logs": [
+        "logs/replication/04-xc1-step4-independent.log",
+        "logs/replication/04-xc1-step4-test.log",
+        "logs/replication/04-xc1-step4-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "xc1",
+      "next_title": "Initial replication ID and offset (#xc1)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#xc1 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T03:42:41Z",
+      "submit": true,
+      "stage": "gl7",
+      "title": "Send handshake (1/3) (#gl7)",
+      "logs": [
+        "logs/replication/05-gl7-step5-independent.log",
+        "logs/replication/05-gl7-step5-test.log",
+        "logs/replication/05-gl7-step5-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "gl7",
+      "next_title": "Send handshake (1/3) (#gl7)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#gl7 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T03:44:19Z",
+      "submit": true,
+      "stage": "eh4",
+      "title": "Send handshake (2/3) (#eh4)",
+      "logs": [
+        "logs/replication/06-eh4-step6-independent.log",
+        "logs/replication/06-eh4-step6-test.log",
+        "logs/replication/06-eh4-step6-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "eh4",
+      "next_title": "Send handshake (2/3) (#eh4)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#eh4 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T03:45:59Z",
+      "submit": true,
+      "stage": "ju6",
+      "title": "Send handshake (3/3) (#ju6)",
+      "logs": [
+        "logs/replication/07-ju6-step7-independent.log",
+        "logs/replication/07-ju6-step7-test.log",
+        "logs/replication/07-ju6-step7-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "ju6",
+      "next_title": "Send handshake (3/3) (#ju6)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#ju6 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T03:47:38Z",
+      "submit": true,
+      "stage": "fj0",
+      "title": "Receive handshake (1/2) (#fj0)",
+      "logs": [
+        "logs/replication/08-fj0-step8-independent.log",
+        "logs/replication/08-fj0-step8-test.log",
+        "logs/replication/08-fj0-step8-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "fj0",
+      "next_title": "Receive handshake (1/2) (#fj0)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#fj0 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T03:49:13Z",
+      "submit": true,
+      "stage": "vm3",
+      "title": "Receive handshake (2/2) (#vm3)",
+      "logs": [
+        "logs/replication/09-vm3-step9-independent.log",
+        "logs/replication/09-vm3-step9-test.log",
+        "logs/replication/09-vm3-step9-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "vm3",
+      "next_title": "Receive handshake (2/2) (#vm3)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#vm3 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T03:50:35Z",
+      "submit": true,
+      "stage": "cf8",
+      "title": "Empty RDB transfer (#cf8)",
+      "logs": [
+        "logs/replication/10-cf8-step10-independent.log",
+        "logs/replication/10-cf8-step10-test.log",
+        "logs/replication/10-cf8-step10-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "cf8",
+      "next_title": "Empty RDB transfer (#cf8)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#cf8 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T03:52:16Z",
+      "submit": true,
+      "stage": "zn8",
+      "title": "Single-replica propagation (#zn8)",
+      "logs": [
+        "logs/replication/11-zn8-step11-independent.log",
+        "logs/replication/11-zn8-step11-test.log",
+        "logs/replication/11-zn8-step11-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "zn8",
+      "next_title": "Single-replica propagation (#zn8)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#zn8 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T03:53:53Z",
+      "submit": true,
+      "stage": "hd5",
+      "title": "Multi-replica propagation (#hd5)",
+      "logs": [
+        "logs/replication/12-hd5-step12-independent.log",
+        "logs/replication/12-hd5-step12-test.log",
+        "logs/replication/12-hd5-step12-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "hd5",
+      "next_title": "Multi-replica propagation (#hd5)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#hd5 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T03:55:28Z",
+      "submit": true,
+      "stage": "yg4",
+      "title": "Command processing (#yg4)",
+      "logs": [
+        "logs/replication/13-yg4-step13-independent.log",
+        "logs/replication/13-yg4-step13-test.log",
+        "logs/replication/13-yg4-step13-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "yg4",
+      "next_title": "Command processing (#yg4)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#yg4 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T03:57:06Z",
+      "submit": true,
+      "stage": "xv6",
+      "title": "ACKs with no commands (#xv6)",
+      "logs": [
+        "logs/replication/14-xv6-step14-independent.log",
+        "logs/replication/14-xv6-step14-test.log",
+        "logs/replication/14-xv6-step14-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "xv6",
+      "next_title": "ACKs with no commands (#xv6)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#xv6 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T03:58:38Z",
+      "submit": true,
+      "stage": "yd3",
+      "title": "ACKs with commands (#yd3)",
+      "logs": [
+        "logs/replication/15-yd3-step15-independent.log",
+        "logs/replication/15-yd3-step15-test.log",
+        "logs/replication/15-yd3-step15-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "yd3",
+      "next_title": "ACKs with commands (#yd3)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#yd3 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T04:00:18Z",
+      "submit": true,
+      "stage": "my8",
+      "title": "WAIT with no replicas (#my8)",
+      "logs": [
+        "logs/replication/16-my8-step16-independent.log",
+        "logs/replication/16-my8-step16-test.log",
+        "logs/replication/16-my8-step16-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "my8",
+      "next_title": "WAIT with no replicas (#my8)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#my8 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T04:01:50Z",
+      "submit": true,
+      "stage": "tu8",
+      "title": "WAIT with no commands (#tu8)",
+      "logs": [
+        "logs/replication/17-tu8-step17-independent.log",
+        "logs/replication/17-tu8-step17-test.log",
+        "logs/replication/17-tu8-step17-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "tu8",
+      "next_title": "WAIT with no commands (#tu8)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#tu8 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T04:03:24Z",
+      "submit": true,
+      "stage": "na2",
+      "title": "WAIT with multiple commands (#na2)",
+      "logs": [
+        "logs/replication/18-na2-step18-independent.log",
+        "logs/replication/18-na2-step18-test.log",
+        "logs/replication/18-na2-step18-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "na2",
+      "next_title": "WAIT with multiple commands (#na2)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#na2 passed, but the current stage is unchanged: confirm it in the web app"
+    }
+  ]
+}

@@ -66,7 +66,12 @@ def current_stage(cli, checkout):
 
 def tester_verdict(output, slug):
     """'passed', 'failed', 'paid' or 'unclear' for the given stage, from tester output."""
-    if PAYWALL.search(re.sub(r"Upgrade to skip the wait.*", "", output)):
+    # Only CodeCrafters' own messages count: tester, compile and program lines echo the stage's Redis
+    # commands (Pub/Sub stages send SUBSCRIBE), which must not read as a paywall.
+    own = "\n".join(line for line in output.splitlines()
+                     if not re.match(r"\s*\[(tester::|compile\]|your_program\])", line)
+                     and not line.startswith("Upgrade to skip the wait"))
+    if PAYWALL.search(own):
         return "paid"
     tag = f"[tester::#{slug.upper()}]"
     stage_pass = f"{tag} Test passed." in output

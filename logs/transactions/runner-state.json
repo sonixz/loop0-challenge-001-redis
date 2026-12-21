@@ -1,0 +1,384 @@
+{
+  "steps": [
+    {
+      "utc": "2026-12-21T03:07:00Z",
+      "submit": true,
+      "stage": "si4",
+      "title": "The INCR command (1/3) (#si4)",
+      "logs": [
+        "logs/transactions/01-si4-step1-independent.log",
+        "logs/transactions/01-si4-step1-test.log",
+        "logs/transactions/01-si4-step1-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "si4",
+      "next_title": "The INCR command (1/3) (#si4)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#si4 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T03:08:33Z",
+      "submit": true,
+      "stage": "lz8",
+      "title": "The INCR command (2/3) (#lz8)",
+      "logs": [
+        "logs/transactions/02-lz8-step2-independent.log",
+        "logs/transactions/02-lz8-step2-test.log",
+        "logs/transactions/02-lz8-step2-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "lz8",
+      "next_title": "The INCR command (2/3) (#lz8)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#lz8 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T03:10:04Z",
+      "submit": true,
+      "stage": "mk1",
+      "title": "The INCR command (3/3) (#mk1)",
+      "logs": [
+        "logs/transactions/03-mk1-step3-independent.log",
+        "logs/transactions/03-mk1-step3-test.log",
+        "logs/transactions/03-mk1-step3-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "mk1",
+      "next_title": "The INCR command (3/3) (#mk1)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#mk1 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T03:11:36Z",
+      "submit": true,
+      "stage": "pn0",
+      "title": "The MULTI command (#pn0)",
+      "logs": [
+        "logs/transactions/04-pn0-step4-independent.log",
+        "logs/transactions/04-pn0-step4-test.log",
+        "logs/transactions/04-pn0-step4-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "pn0",
+      "next_title": "The MULTI command (#pn0)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#pn0 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T03:13:07Z",
+      "submit": true,
+      "stage": "lo4",
+      "title": "The EXEC command (#lo4)",
+      "logs": [
+        "logs/transactions/05-lo4-step5-independent.log",
+        "logs/transactions/05-lo4-step5-test.log",
+        "logs/transactions/05-lo4-step5-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "lo4",
+      "next_title": "The EXEC command (#lo4)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#lo4 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T03:14:44Z",
+      "submit": true,
+      "stage": "we1",
+      "title": "Empty transaction (#we1)",
+      "logs": [
+        "logs/transactions/06-we1-step6-independent.log",
+        "logs/transactions/06-we1-step6-test.log",
+        "logs/transactions/06-we1-step6-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "we1",
+      "next_title": "Empty transaction (#we1)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#we1 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T03:16:21Z",
+      "submit": true,
+      "stage": "rs9",
+      "title": "Queueing commands (#rs9)",
+      "logs": [
+        "logs/transactions/07-rs9-step7-independent.log",
+        "logs/transactions/07-rs9-step7-test.log",
+        "logs/transactions/07-rs9-step7-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "rs9",
+      "next_title": "Queueing commands (#rs9)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#rs9 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T03:17:48Z",
+      "submit": true,
+      "stage": "fy6",
+      "title": "Executing a transaction (#fy6)",
+      "logs": [
+        "logs/transactions/08-fy6-step8-independent.log",
+        "logs/transactions/08-fy6-step8-test.log",
+        "logs/transactions/08-fy6-step8-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "fy6",
+      "next_title": "Executing a transaction (#fy6)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#fy6 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T03:19:25Z",
+      "submit": true,
+      "stage": "rl9",
+      "title": "The DISCARD command (#rl9)",
+      "logs": [
+        "logs/transactions/09-rl9-step9-independent.log",
+        "logs/transactions/09-rl9-step9-test.log",
+        "logs/transactions/09-rl9-step9-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "rl9",
+      "next_title": "The DISCARD command (#rl9)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#rl9 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T03:20:57Z",
+      "submit": true,
+      "stage": "sg9",
+      "title": "Failures within transactions (#sg9)",
+      "logs": [
+        "logs/transactions/10-sg9-step10-independent.log",
+        "logs/transactions/10-sg9-step10-test.log",
+        "logs/transactions/10-sg9-step10-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "sg9",
+      "next_title": "Failures within transactions (#sg9)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#sg9 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T03:22:25Z",
+      "submit": true,
+      "stage": "jf8",
+      "title": "Multiple transactions (#jf8)",
+      "logs": [
+        "logs/transactions/11-jf8-step11-independent.log",
+        "logs/transactions/11-jf8-step11-test.log",
+        "logs/transactions/11-jf8-step11-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "jf8",
+      "next_title": "Multiple transactions (#jf8)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#jf8 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T03:23:59Z",
+      "submit": true,
+      "stage": "jb7",
+      "title": "The WATCH command (#jb7)",
+      "logs": [
+        "logs/transactions/12-jb7-step12-independent.log",
+        "logs/transactions/12-jb7-step12-test.log",
+        "logs/transactions/12-jb7-step12-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "jb7",
+      "next_title": "The WATCH command (#jb7)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#jb7 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T03:25:32Z",
+      "submit": true,
+      "stage": "jq9",
+      "title": "WATCH inside transaction (#jq9)",
+      "logs": [
+        "logs/transactions/13-jq9-step13-independent.log",
+        "logs/transactions/13-jq9-step13-test.log",
+        "logs/transactions/13-jq9-step13-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "jq9",
+      "next_title": "WATCH inside transaction (#jq9)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#jq9 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T03:27:06Z",
+      "submit": true,
+      "stage": "mh8",
+      "title": "Tracking key modifications (#mh8)",
+      "logs": [
+        "logs/transactions/14-mh8-step14-independent.log",
+        "logs/transactions/14-mh8-step14-test.log",
+        "logs/transactions/14-mh8-step14-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "mh8",
+      "next_title": "Tracking key modifications (#mh8)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#mh8 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T03:28:39Z",
+      "submit": true,
+      "stage": "fp0",
+      "title": "Watching multiple keys (#fp0)",
+      "logs": [
+        "logs/transactions/15-fp0-step15-independent.log",
+        "logs/transactions/15-fp0-step15-test.log",
+        "logs/transactions/15-fp0-step15-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "fp0",
+      "next_title": "Watching multiple keys (#fp0)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#fp0 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T03:30:13Z",
+      "submit": true,
+      "stage": "uo9",
+      "title": "Watching missing keys (#uo9)",
+      "logs": [
+        "logs/transactions/16-uo9-step16-independent.log",
+        "logs/transactions/16-uo9-step16-test.log",
+        "logs/transactions/16-uo9-step16-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "uo9",
+      "next_title": "Watching missing keys (#uo9)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#uo9 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T03:31:43Z",
+      "submit": true,
+      "stage": "bn1",
+      "title": "The UNWATCH command (#bn1)",
+      "logs": [
+        "logs/transactions/17-bn1-step17-independent.log",
+        "logs/transactions/17-bn1-step17-test.log",
+        "logs/transactions/17-bn1-step17-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "bn1",
+      "next_title": "The UNWATCH command (#bn1)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#bn1 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T03:33:13Z",
+      "submit": true,
+      "stage": "fn4",
+      "title": "Unwatch on EXEC (#fn4)",
+      "logs": [
+        "logs/transactions/18-fn4-step18-independent.log",
+        "logs/transactions/18-fn4-step18-test.log",
+        "logs/transactions/18-fn4-step18-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "fn4",
+      "next_title": "Unwatch on EXEC (#fn4)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#fn4 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T03:34:47Z",
+      "submit": true,
+      "stage": "hq1",
+      "title": "Unwatch on DISCARD (#hq1)",
+      "logs": [
+        "logs/transactions/19-hq1-step19-independent.log",
+        "logs/transactions/19-hq1-step19-test.log",
+        "logs/transactions/19-hq1-step19-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "hq1",
+      "next_title": "Unwatch on DISCARD (#hq1)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#hq1 passed, but the current stage is unchanged: confirm it in the web app"
+    }
+  ]
+}
