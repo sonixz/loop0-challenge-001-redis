@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Reproducible runner for the INDEPENDENT stage checks (not CodeCrafters-validated).
-# Runs tests/independent_stages.py against solution/ with every Python it finds
+# Runs tests/independent_stages.py (core stages 1-7) and tests/independent_lists.py
+# (Lists extension) against solution/ with every Python it finds
 # (3.12 and 3.14 by default; override with PYTHONS="python3.13 /path/to/python").
 # Usage: scripts/run_independent.sh [--save]   (--save writes logs/independent-py<version>.log)
 set -u
@@ -18,11 +19,14 @@ status=0
 for py in "${list[@]}"; do
   ver=$("$py" -c 'import sys;print("%d.%d.%d"%sys.version_info[:3])')
   echo "== Python $ver ($py)"
-  if [ $save -eq 1 ]; then
-    "$py" tests/independent_stages.py solution 7 | tee "logs/independent-py$ver.log"; rc=${PIPESTATUS[0]}
-  else
-    "$py" tests/independent_stages.py solution 7; rc=$?
-  fi
-  [ $rc -ne 0 ] && status=1
+  for t in "tests/independent_stages.py solution 7:core" "tests/independent_lists.py solution xj7:lists"; do
+    cmd=${t%%:*}; tag=${t##*:}
+    if [ $save -eq 1 ]; then
+      "$py" $cmd | tee "logs/independent-$tag-py$ver.log"; rc=${PIPESTATUS[0]}
+    else
+      "$py" $cmd; rc=$?
+    fi
+    [ $rc -ne 0 ] && status=1
+  done
 done
 exit $status
