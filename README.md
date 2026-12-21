@@ -5,7 +5,7 @@
 
 **Can a structured agent method take an open, externally graded engineering challenge from an empty repo to passing stages — and prove every step?**
 
-Challenge: [CodeCrafters · Build your own Redis](https://app.codecrafters.io/courses/redis/overview) · Track: Python · Scope: the 7 core stages
+Challenge: [CodeCrafters · Build your own Redis](https://app.codecrafters.io/courses/redis/overview) · Track: Python · Scope: the 7 core stages + the Lists extension (11 stages)
 
 [Scorecard](#scorecard) · [How it works](#how-the-benchmark-works) · [Method & limits](docs/BENCHMARK.md) · [Architecture](docs/ARCHITECTURE.md) · [Evidence](docs/EVIDENCE.md) · [Report](REPORT.md)
 
@@ -17,20 +17,34 @@ Challenge: [CodeCrafters · Build your own Redis](https://app.codecrafters.io/co
 
 Two measurements, never merged. **Official** = the CodeCrafters tester ran it on their servers. **Independent** = our own end-to-end checks; useful, but not a CodeCrafters result.
 
-| # | Core stage | Official — CodeCrafters | Independent — own harness |
+**Course progress, official: 8 of 124 stages.** Status on 2026-12-21 (UTC).
+
+### Core stages — 7 / 7 official
+
+| # | Stage | Official — CodeCrafters | Independent |
 |---|---|---|---|
 | 1 | Bind to a port | **Passed** · [submit](logs/stage-01-jm1-submit.log) | Passed |
 | 2 | Respond to PING | **Passed** · [submit](logs/stage-02-rg2-submit.log) | Passed |
 | 3 | Respond to multiple PINGs | **Passed** · [submit](logs/stage-05-qq0-submit.log) | Passed |
 | 4 | Handle concurrent clients | **Passed** · [submit](logs/stage-05-qq0-submit.log) | Passed |
 | 5 | Implement the ECHO command | **Passed** · [submit](logs/stage-05-qq0-submit.log) | Passed |
-| 6 | Implement the SET & GET commands | **Passed** · [test](logs/official-core-stages-1-7-test-previous.log)¹ | Passed |
-| 7 | Expiry | **Passed** · [test](logs/official-core-stages-1-7-test-previous.log)¹ | Passed |
-| | **Total** | **7 / 7** — all core stages in one official run ([log](logs/official-core-stages-1-7-test-previous.log)) | **7 / 7** on Python 3.12.3 and 3.14.7 ([3.12](logs/independent-py3.12.3.log) · [3.14](logs/independent-py3.14.7.log)) |
+| 6 | Implement the SET & GET commands | **Passed** · [test](logs/official-core-stages-1-7-test-previous.log) · [submit¹](logs/lists/01-mh6-step1-submit.log) | Passed |
+| 7 | Expiry | **Passed** · [test](logs/official-core-stages-1-7-test-previous.log) · [submit¹](logs/lists/01-mh6-step1-submit.log) | Passed |
 
-*Status on 2026-12-21 (UTC).* `codecrafters test --previous` ran the seven core stages on CodeCrafters' servers, and each printed `Test passed`.
+¹ Stages 6 and 7 were never the *current* stage: the course moved straight past them to the Lists extension. They pass in the `test --previous` run and in the regression part of the #MH6 submit.
 
-¹ Stages 6 and 7 have no `submit` run of their own: CodeCrafters had already moved them into the completed list when the current stage became the first Lists extension stage (#MH6, not implemented, out of scope). How the course advanced past them is described in [the stage gate](docs/BENCHMARK.md#the-stage-gate).
+### Lists extension — 1 / 11 official, 11 / 11 independent
+
+| # | Stage | Official — CodeCrafters | Independent |
+|---|---|---|---|
+| 1 | Create a list (`RPUSH`) | **Passed** · [test](logs/lists/01-mh6-step1-test.log) · [submit](logs/lists/01-mh6-step1-submit.log) | Passed |
+| 2–11 | Append, multi-append, `LRANGE` ±, `LPUSH`, `LLEN`, `LPOP`, `LPOP n`, `BLPOP`, `BLPOP` timeout | **Not run yet:** stage gate (see below) | Passed (34/34 checks) |
+
+Independent runs on Python 3.12.3 and 3.14.7: core [3.12](logs/independent-core-py3.12.3.log) · [3.14](logs/independent-core-py3.14.7.log), Lists [3.12](logs/independent-lists-py3.12.3.log) · [3.14](logs/independent-lists-py3.14.7.log).
+
+### Can the whole course run unattended?
+
+**Not with the documented tools.** The coding, the independent checks, `codecrafters test` and `codecrafters submit` all run without a person. Moving to the next stage does not: after #MH6 passed its submit, CodeCrafters printed "Mark step as complete in your browser", and the current stage was still #MH6 minutes later. So each stage costs one human confirmation, and the benchmark counts it as a process metric. The full analysis, including the free-access and queueing rules, is in [BENCHMARK § The stage gate](docs/BENCHMARK.md#the-stage-gate).
 
 ## What this is
 
@@ -58,7 +72,7 @@ flowchart LR
   M["Loop0 mission<br/>(scope, acceptance)"] --> B["Build one stage<br/>(Claude Code)"]
   B --> I["Independent check<br/>own harness"]
   I --> T["codecrafters test<br/>remote tester"]
-  T -->|pass| S["codecrafters submit"]
+  T -->|pass| S["codecrafters submit<br/>(stage_runner step)"]
   T -->|fail| B
   S --> G{"Stage gate<br/>web-app confirmation"}
   G -->|next stage opens| B
@@ -66,7 +80,7 @@ flowchart LR
   E --> R["Loop report<br/>validated, human-accepted"]
 ```
 
-Each stage moves from a mission to code, then through **two separate checks** (ours, then CodeCrafters'), into committed evidence. The diamond is the only step the agent cannot take: after a passing submit, CodeCrafters asks for a confirmation in its web app, which only the account owner can give. Details are in [ARCHITECTURE](docs/ARCHITECTURE.md).
+Each stage moves from a mission to code, driven one checkpoint at a time by [`scripts/stage_runner.py`](scripts/stage_runner.py), then through **two separate checks** (ours, then CodeCrafters'), into committed evidence. The diamond is the only step the agent cannot take: after a passing submit, CodeCrafters asks for a confirmation in its web app, which only the account owner can give. Details are in [ARCHITECTURE](docs/ARCHITECTURE.md).
 
 ### The stack and who does what
 
@@ -83,11 +97,12 @@ Loop0, Agent Manager and Second Brain are not language models. The only model in
 
 ## Inside the server
 
-Around 100 lines in [`solution/app/main.py`](solution/app/main.py). It is identical to the code submitted to CodeCrafters.
+About 220 lines in [`solution/app/main.py`](solution/app/main.py), identical to the latest commit of the submission repository (officially graded through #MH6).
 
 - **Concurrency:** one thread per TCP connection; a lock guards the shared key space.
 - **Protocol:** a buffered RESP parser. It handles commands split across packets, several pipelined commands per read, and inline commands (`PING\r\n`) typed from a terminal.
-- **Commands:** `PING`, `ECHO`, `SET key value [EX s | PX ms]`, `GET`. Names and options are case-insensitive.
+- **Commands:** `PING`, `ECHO`, `SET key value [EX s | PX ms]`, `GET`, `RPUSH`, `LPUSH`, `LRANGE`, `LLEN`, `LPOP [count]`, `BLPOP key timeout`. Names and options are case-insensitive.
+- **Blocking:** `BLPOP` clients wait on a per-key FIFO queue; a push hands its element straight to the oldest waiter.
 - **Expiry:** deadlines use `time.monotonic()`. Keys are removed lazily when read, as Redis does on access.
 
 Known limits are listed in [ARCHITECTURE § Limits](docs/ARCHITECTURE.md#known-limits). For example, a command missing its argument closes the connection instead of returning an error.
@@ -109,15 +124,17 @@ printf 'PING\r\nSET k v PX 300\r\nGET k\r\n' | nc -q1 localhost 6379
 scripts/run_independent.sh                     # stop the server first: the harness starts its own
 ```
 
-`scripts/run_independent.sh` runs the seven stage checks with every Python it finds (3.12 and 3.14 by default) and exits non-zero on any failure. To reproduce the **official** results you need your own CodeCrafters account and repository: see [EVIDENCE § Reproduce](docs/EVIDENCE.md#reproduce).
+`scripts/run_independent.sh` runs the core and Lists checks with every Python it finds (3.12 and 3.14 by default) and exits non-zero on any failure. To reproduce the **official** results you need your own CodeCrafters account and repository: see [EVIDENCE § Reproduce](docs/EVIDENCE.md#reproduce).
 
 ## Progress and next milestones
 
 - [x] Loop 001 — server for stages 1–7, independent harness, first official pass (stage 1)
 - [x] Loop 002 — benchmark documentation, reproducible runner, privacy check, official stages 2–7
 - [x] Official: all 7 core stages pass on the CodeCrafters tester (2026-12-21)
-- [ ] Gate-free secret scanning in CI (gitleaks)
-- [ ] Next: Redis extensions, or Benchmark 002 on another open challenge. The owner will decide.
+- [x] Loop 003 — stage runner, Lists extension built (11/11 independent), #MH6 official
+- [ ] Official Lists stages 2–11: one web-app confirmation per stage, then one runner step each
+- [ ] Secret scanning with gitleaks in CI
+- [ ] Next: another extension or Benchmark 002. The owner will decide.
 
 ## Repository map
 
@@ -125,7 +142,7 @@ scripts/run_independent.sh                     # stop the server first: the harn
 |---|---|
 | [`solution/`](solution/) | The Redis server, mirrored from the CodeCrafters submission repository |
 | [`tests/`](tests/) | Independent end-to-end stage checks (standard library only) |
-| [`scripts/`](scripts/) | `run_independent.sh` (reproducible runner), `privacy_check.sh` |
+| [`scripts/`](scripts/) | `stage_runner.py` + `lists_step.sh` (checkpoint runner), `run_independent.sh`, `privacy_check.sh` |
 | [`logs/`](logs/) | Official tester output and independent runs, ANSI-stripped and redacted |
 | [`docs/`](docs/) | [Vision](docs/VISION.md) · [Product](docs/PRODUCT.md) · [Architecture](docs/ARCHITECTURE.md) · [Benchmark method](docs/BENCHMARK.md) · [Evidence](docs/EVIDENCE.md) · [Decisions](docs/decisions/) |
 | [`REPORT.md`](REPORT.md) | Benchmark report: results, process metrics, incidents |

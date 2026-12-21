@@ -28,10 +28,23 @@ Independent logs start with `PASS`/`FAIL` lines and end with a `SUMMARY independ
 
 In a plain `test` or `submit` run, the first `Running tests for Stage` line is the current stage, and the stages after it are regression checks of earlier stages. A `--previous` run goes in course order instead, from #JM1 to the current stage.
 
+### Lists extension — stage runner (Loop 003)
+
+Each runner step writes `logs/lists/NN-<slug>-stepK-<independent|test|submit>.log` and appends to [`runner-state.json`](../logs/lists/runner-state.json), the checkpoint record of every step and its outcome.
+
+| Step | Logs | Outcome | What it proves |
+|---|---|---|---|
+| 1 (`--submit`) | [independent](../logs/lists/01-mh6-step1-independent.log) · [test](../logs/lists/01-mh6-step1-test.log) · [submit](../logs/lists/01-mh6-step1-submit.log) | `GATE` | #MH6 officially passed, with all 7 core stages re-run in the same submit; the current stage did not advance |
+| 2 (test only, full Lists code) | [independent](../logs/lists/01-mh6-step2-independent.log) · [test](../logs/lists/01-mh6-step2-test.log) | `PASSED` | The finished Lists code still passes #MH6 and the 7 core stages on the official tester |
+| Demo: allow-list | [state](../logs/lists/demo/refusal-state.json) | `BLOCKED` | With an allow-list of `jm1,rg2`, the runner refused #MH6 and ran nothing |
+| Demo: baseline | [independent](../logs/lists/demo/01-mh6-independent.log) · [state](../logs/lists/demo/baseline-state.json) | `FAILED` | Before any Lists code, the independent check failed and no official command ran |
+
 ### Independent — own harness
 
 | Log | Run | Result |
 |---|---|---|
+| [independent-core-py3.12.3.log](../logs/independent-core-py3.12.3.log) · [lists](../logs/independent-lists-py3.12.3.log) | `scripts/run_independent.sh --save`, Loop 003 | core 7/7, Lists 34/34 checks |
+| [independent-core-py3.14.7.log](../logs/independent-core-py3.14.7.log) · [lists](../logs/independent-lists-py3.14.7.log) | same, Python 3.14.7 | core 7/7, Lists 34/34 checks |
 | [independent-py3.12.3.log](../logs/independent-py3.12.3.log) | `scripts/run_independent.sh --save`, Loop 002 | 7/7 |
 | [independent-py3.14.7.log](../logs/independent-py3.14.7.log) | same, Python 3.14.7 | 7/7 |
 | `stage-0N-*-independent.log` | Loop 001, after each stage was built (stage N checks stages 1..N) | all passed |
@@ -63,7 +76,7 @@ Stages 1–3 share one connection, because the early servers accept a single cli
 
 ## Reproduce
 
-**Independent:** `scripts/run_independent.sh` from the repository root (port 6379 must be free).
+**Independent:** `scripts/run_independent.sh` from the repository root (port 6379 must be free). [`tests/independent_lists.py`](../tests/independent_lists.py) covers the Lists stages, including FIFO order among blocked `BLPOP` clients and the `BLPOP` timeout window.
 
 **Official:**
 
@@ -71,3 +84,4 @@ Stages 1–3 share one connection, because the early servers accept a single cli
 2. Install the CodeCrafters CLI (release binaries on GitHub, `codecrafters-io/cli`).
 3. Copy `solution/app/main.py` to `app/main.py`, then run `codecrafters test` and `codecrafters submit`.
 4. In the web app, mark the stage as complete; repeat steps 3–4 for each stage.
+5. Optional: drive steps 3–4 with `CC_CHECKOUT=<your repo> CODECRAFTERS_CLI=<cli> scripts/lists_step.sh --submit`, one call per stage.

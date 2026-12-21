@@ -11,7 +11,7 @@ The subject is the **method**: a coding agent working in loops, with missions, t
 ## Unit and scope
 
 - **Unit of evaluation:** one challenge stage, as defined by CodeCrafters.
-- **Scope:** the 7 core stages of *Build your own Redis* (of 124 stages in the course; the 12 extensions are out of scope).
+- **Scope:** the 7 core stages of *Build your own Redis*, plus the Lists extension (11 stages) from Loop 003. The course has 124 stages; the other 11 extensions are out of scope.
 - **Fixed inputs:** the CodeCrafters starter repository, the stage instructions as shown by `codecrafters task`, Python standard library only.
 
 ## Two measurements
@@ -34,11 +34,11 @@ The two are **never added together**. A stage counts toward the benchmark score 
 
 | Process metric | Definition | Value so far |
 |---|---|---|
-| Official test runs | `codecrafters test` invocations | 7: 1 baseline failure on the untouched starter, 5 passing runs, 1 `--previous` run that passed all 7 core stages (and failed the out-of-scope #MH6) |
-| Official submits | `codecrafters submit` invocations | 5: 4 passed (stages 1, 1, 2, 5), 1 failed on the out-of-scope extension stage #MH6 |
-| Failed official attempts on core stages | Tester failures of stages 1–7 caused by our code | 0 |
-| Out-of-scope official runs | Runs on stages beyond the 7 core stages | 2 (#MH6 test and submit, made by our watcher before it was stopped: see [REPORT](../REPORT.md#incidents)) |
-| Human stage-gate actions | Browser confirmations requested by CodeCrafters | At least 1 (reported by the owner for stage 1); the exact number is not recorded by any tool |
+| Official test runs | `codecrafters test` invocations | 9: 1 baseline failure on the untouched starter, 6 passing runs, 1 `--previous` run (core 7/7 passed, #MH6 failed before Lists existed), 1 failure on #MH6 before Lists existed |
+| Official submits | `codecrafters submit` invocations | 6: 5 passed, 1 failed on #MH6 before Lists existed (Loop 002 watcher) |
+| Failed official attempts on in-scope stages | Tester failures caused by code we had declared ready | 0 |
+| Runs that waited in the non-Turbo queue | Runs printing "You are in queue" | 6 (every run that reached the Lists extension stage #MH6) |
+| Human stage-gate actions | Browser confirmations requested by CodeCrafters | At least 1 so far (the owner, stage 1). One more is pending on #MH6. No tool records the exact count. |
 | Human code contributions | Lines of solution or test code written by a person | 0 |
 | Agent-side defects caught before the tester | Independent-check failures that led to a fix | 1 (a harness bug, not a server bug: see [REPORT](../REPORT.md#incidents)) |
 | Stage commits | Commits in the submission repository, one per stage | 6 (stages 2 and 3 share one) |
@@ -65,8 +65,27 @@ What happened in this run (from the logs and the watcher's timestamps, UTC, 2026
 | 01:55:09 | Current stage is #MH6 (Lists extension); #LA7 and #YZ1 are now listed as previous stages |
 | 01:58:32 | `codecrafters test --previous`: all 7 core stages pass; #MH6 fails (not implemented) |
 
-**Established:** the first confirmation had to come from the owner. Afterwards, the stage moved from #RG2 to #MH6 in under a minute.
-**Not established:** whether CodeCrafters advanced automatically after passing submits, or the owner clicked several times. #LA7 and #YZ1 have no submit run of their own; their official evidence is the `--previous` run.
+Loop 003, Lists extension, run by `scripts/stage_runner.py`:
+
+| Time | Observation |
+|---|---|
+| 02:14:11 | #MH6: independent checks pass, then test and submit pass (after a queue wait). The submit also re-runs all 7 core stages: all pass |
+| 02:14 + 3 re-reads, 5 s apart | Current stage still #MH6: runner outcome **GATE** |
+| 02:16:03 | Still #MH6, two minutes after the passing submit |
+
+**Established.** A passing `submit` does not by itself move the course to the next stage. CodeCrafters asks for "Mark step as complete in your browser", and the stage waits for it: twice for stage 1, and once for #MH6.
+**Not established.** In Loop 002 the stage moved from #RG2 to #MH6 in under a minute. Whether CodeCrafters auto-advanced then, or the owner confirmed several stages quickly, is not recorded.
+
+### Can the full course run unattended?
+
+Everything except the gate can be automated with documented commands (`task`, `test`, `test --previous`, `submit`):
+
+- **Human gate:** one confirmation per stage. That is about 116 more for the whole course, so a full run needs the owner in the loop, stage by stage.
+- **Access:** CodeCrafters' docs say running tests and submitting "requires access to the stage you're attempting". Without a membership, access covers the first two base stages, plus all stages of challenges "currently offered for free". The course page says Redis is free this December, so access after that is not guaranteed.
+- **Queueing:** extension runs without Turbo can wait in a queue ("Turbo test runners busy. You are in queue."). All 6 runs that reached #MH6 did. Time per stage is therefore not a fair metric.
+- **No shortcut:** the CLI cannot target a later stage, and the docs describe no unattended stage confirmation. Undocumented endpoints and browser automation are out of bounds for this benchmark.
+
+The practical shape is **agent-ahead, human-paced**. The agent builds and independently checks stages ahead of the gate. The owner confirms in the web app. Then one runner step per stage turns "independent" into "official". The runner stops on anything ambiguous.
 
 The benchmark reports this gate rather than working around it. Driving the owner's logged-in browser, or calling undocumented APIs, would weaken the result.
 

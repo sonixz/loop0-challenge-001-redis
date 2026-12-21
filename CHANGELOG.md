@@ -1,5 +1,12 @@
 # Changelog
 
+## Loop 003 — 2026-12-21
+
+- `scripts/stage_runner.py`: checkpoint-driven, single-step official runner with an allow-list and explicit outcomes; `scripts/lists_step.sh` pins the 11 Lists stages.
+- Lists extension implemented (`RPUSH`, `LPUSH`, `LRANGE`, `LLEN`, `LPOP [count]`, `BLPOP` with timeout): 11 commits, 11/11 independent; `tests/independent_lists.py`.
+- **Official: #MH6 passed** test and submit, and its submit re-ran all 7 core stages. The course did not advance without a web-app confirmation (`GATE`).
+- Docs: Lists scorecard, the answer to "can the full course run unattended?", runner architecture, ADR 0007–0008.
+
 ## Loop 002 — 2026-12-21
 
 - Repositioned the repository as **Loop Zero Builder Lab · Benchmark 001 — Redis**: new README with scorecard, docs for vision, product, architecture, benchmark method and evidence, and six decision records.

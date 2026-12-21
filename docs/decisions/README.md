@@ -10,3 +10,5 @@ Short records in the usual ADR shape (context, decision, alternatives, consequen
 | [0004](0004-lazy-expiry-monotonic-clock.md) | Lazy expiry on a monotonic clock | assumed |
 | [0005](0005-two-measurements.md) | Official and independent results kept separate; evidence rules | confirmed |
 | [0006](0006-cli-from-verified-release.md) | CodeCrafters CLI from a checksum-verified release | assumed |
+| [0007](0007-checkpoint-stage-runner.md) | Checkpoint-driven stage runner instead of a watcher | assumed |
+| [0008](0008-one-keyspace-fifo-blpop.md) | One keyspace; FIFO hand-off for BLPOP | assumed |
