@@ -83,9 +83,10 @@ def main():
                       ["red", "yellow", "purple"])
             stop(proc)
         if "sm4" in stages:
+            # margins of an hour: the WSL wall clock was seen to jump back about a minute during runs
             now = int(time.time() * 1000)
             open(os.path.join(tmp, "exp.rdb"), "wb").write(
-                rdb([("old", "gone", now - 60_000), ("future", "here", now + 600_000), ("plain", "kept", None)]))
+                rdb([("old", "gone", now - 3_600_000), ("future", "here", now + 3_600_000), ("plain", "kept", None)]))
             proc, c = serve(server_dir, tmp, "exp.rdb")
             check("sm4 expired key is null", c.cmd("GET", "old"), None)
             check("sm4 future key readable", c.cmd("GET", "future"), "here")

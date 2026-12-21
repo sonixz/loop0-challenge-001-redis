@@ -1,0 +1,164 @@
+{
+  "steps": [
+    {
+      "utc": "2026-12-21T04:48:36Z",
+      "submit": true,
+      "stage": "ct1",
+      "title": "Create a sorted set (#ct1)",
+      "logs": [
+        "logs/zset/01-ct1-step1-independent.log",
+        "logs/zset/01-ct1-step1-test.log",
+        "logs/zset/01-ct1-step1-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "ct1",
+      "next_title": "Create a sorted set (#ct1)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#ct1 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T04:50:34Z",
+      "submit": true,
+      "stage": "hf1",
+      "title": "Add members (#hf1)",
+      "logs": [
+        "logs/zset/02-hf1-step2-independent.log",
+        "logs/zset/02-hf1-step2-test.log",
+        "logs/zset/02-hf1-step2-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "hf1",
+      "next_title": "Add members (#hf1)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#hf1 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T04:52:27Z",
+      "submit": true,
+      "stage": "lg6",
+      "title": "Retrieve member rank (#lg6)",
+      "logs": [
+        "logs/zset/03-lg6-step3-independent.log",
+        "logs/zset/03-lg6-step3-test.log",
+        "logs/zset/03-lg6-step3-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "lg6",
+      "next_title": "Retrieve member rank (#lg6)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#lg6 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T04:54:15Z",
+      "submit": true,
+      "stage": "ic1",
+      "title": "List sorted set members (#ic1)",
+      "logs": [
+        "logs/zset/04-ic1-step4-independent.log",
+        "logs/zset/04-ic1-step4-test.log",
+        "logs/zset/04-ic1-step4-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "ic1",
+      "next_title": "List sorted set members (#ic1)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#ic1 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T04:56:15Z",
+      "submit": true,
+      "stage": "bj4",
+      "title": "ZRANGE with negative indexes (#bj4)",
+      "logs": [
+        "logs/zset/05-bj4-step5-independent.log",
+        "logs/zset/05-bj4-step5-test.log",
+        "logs/zset/05-bj4-step5-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "bj4",
+      "next_title": "ZRANGE with negative indexes (#bj4)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#bj4 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T04:58:15Z",
+      "submit": true,
+      "stage": "kn4",
+      "title": "Count sorted set members (#kn4)",
+      "logs": [
+        "logs/zset/06-kn4-step6-independent.log",
+        "logs/zset/06-kn4-step6-test.log",
+        "logs/zset/06-kn4-step6-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "kn4",
+      "next_title": "Count sorted set members (#kn4)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#kn4 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T05:00:04Z",
+      "submit": true,
+      "stage": "gd7",
+      "title": "Retrieve member score (#gd7)",
+      "logs": [
+        "logs/zset/07-gd7-step7-independent.log",
+        "logs/zset/07-gd7-step7-test.log",
+        "logs/zset/07-gd7-step7-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "gd7",
+      "next_title": "Retrieve member score (#gd7)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#gd7 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T05:02:00Z",
+      "submit": true,
+      "stage": "sq7",
+      "title": "Remove a member (#sq7)",
+      "logs": [
+        "logs/zset/08-sq7-step8-independent.log",
+        "logs/zset/08-sq7-step8-test.log",
+        "logs/zset/08-sq7-step8-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "sq7",
+      "next_title": "Remove a member (#sq7)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#sq7 passed, but the current stage is unchanged: confirm it in the web app"
+    }
+  ]
+}

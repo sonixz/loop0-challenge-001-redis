@@ -1,0 +1,159 @@
+{
+  "steps": [
+    {
+      "utc": "2026-12-21T04:33:49Z",
+      "submit": true,
+      "stage": "mx3",
+      "title": "Subscribe to a channel (#mx3)",
+      "logs": [
+        "logs/pubsub/01-mx3-step1-independent.log",
+        "logs/pubsub/01-mx3-step1-test.log"
+      ],
+      "independent": "passed",
+      "official_test": "paid",
+      "queued": true,
+      "outcome": "BLOCKED",
+      "reason": "tester output mentions membership or access; not retrying"
+    },
+    {
+      "utc": "2026-12-21T04:35:28Z",
+      "submit": true,
+      "stage": "mx3",
+      "title": "Subscribe to a channel (#mx3)",
+      "logs": [
+        "logs/pubsub/01-mx3-step2-independent.log",
+        "logs/pubsub/01-mx3-step2-test.log",
+        "logs/pubsub/01-mx3-step2-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "mx3",
+      "next_title": "Subscribe to a channel (#mx3)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#mx3 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T04:37:14Z",
+      "submit": true,
+      "stage": "zc8",
+      "title": "Subscribe to multiple channels (#zc8)",
+      "logs": [
+        "logs/pubsub/02-zc8-step3-independent.log",
+        "logs/pubsub/02-zc8-step3-test.log",
+        "logs/pubsub/02-zc8-step3-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "zc8",
+      "next_title": "Subscribe to multiple channels (#zc8)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#zc8 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T04:39:11Z",
+      "submit": true,
+      "stage": "aw8",
+      "title": "Enter subscribed mode (#aw8)",
+      "logs": [
+        "logs/pubsub/03-aw8-step4-independent.log",
+        "logs/pubsub/03-aw8-step4-test.log",
+        "logs/pubsub/03-aw8-step4-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "aw8",
+      "next_title": "Enter subscribed mode (#aw8)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#aw8 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T04:41:02Z",
+      "submit": true,
+      "stage": "lf1",
+      "title": "PING in subscribed mode (#lf1)",
+      "logs": [
+        "logs/pubsub/04-lf1-step5-independent.log",
+        "logs/pubsub/04-lf1-step5-test.log",
+        "logs/pubsub/04-lf1-step5-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "lf1",
+      "next_title": "PING in subscribed mode (#lf1)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#lf1 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T04:42:55Z",
+      "submit": true,
+      "stage": "hf2",
+      "title": "Publish a message (#hf2)",
+      "logs": [
+        "logs/pubsub/05-hf2-step6-independent.log",
+        "logs/pubsub/05-hf2-step6-test.log",
+        "logs/pubsub/05-hf2-step6-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "hf2",
+      "next_title": "Publish a message (#hf2)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#hf2 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T04:44:51Z",
+      "submit": true,
+      "stage": "dn4",
+      "title": "Deliver messages (#dn4)",
+      "logs": [
+        "logs/pubsub/06-dn4-step7-independent.log",
+        "logs/pubsub/06-dn4-step7-test.log",
+        "logs/pubsub/06-dn4-step7-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "dn4",
+      "next_title": "Deliver messages (#dn4)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#dn4 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T04:46:49Z",
+      "submit": true,
+      "stage": "ze9",
+      "title": "Unsubscribe (#ze9)",
+      "logs": [
+        "logs/pubsub/07-ze9-step8-independent.log",
+        "logs/pubsub/07-ze9-step8-test.log",
+        "logs/pubsub/07-ze9-step8-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "ze9",
+      "next_title": "Unsubscribe (#ze9)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#ze9 passed, but the current stage is unchanged: confirm it in the web app"
+    }
+  ]
+}
