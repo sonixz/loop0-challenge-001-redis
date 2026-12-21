@@ -1,0 +1,16 @@
+{
+  "steps": [
+    {
+      "utc": "2026-12-21T02:13:56Z",
+      "submit": false,
+      "stage": "mh6",
+      "title": "Create a list (#mh6)",
+      "logs": [
+        "logs/lists/demo/01-mh6-independent.log"
+      ],
+      "independent": "failed",
+      "outcome": "FAILED",
+      "reason": "independent checks failed for #mh6"
+    }
+  ]
+}

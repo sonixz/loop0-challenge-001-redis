@@ -1,0 +1,35 @@
+PASS  mh6 RPUSH new list: got 1 want 1
+PASS  tn7 RPUSH first: got 1 want 1
+PASS  tn7 RPUSH append: got 2 want 2
+PASS  lx4 RPUSH 3 elements: got 3 want 3
+PASS  lx4 RPUSH 2 more: got 5 want 5
+PASS  sf6 LRANGE 0 1: got ['a', 'b'] want ['a', 'b']
+PASS  sf6 LRANGE 2 4: got ['c', 'd', 'e'] want ['c', 'd', 'e']
+PASS  sf6 LRANGE stop past end: got ['b', 'c', 'd', 'e'] want ['b', 'c', 'd', 'e']
+PASS  sf6 LRANGE start past end: got [] want []
+PASS  sf6 LRANGE start > stop: got [] want []
+PASS  sf6 LRANGE missing list: got [] want []
+PASS  ri1 LRANGE -2 -1: got ['d', 'e'] want ['d', 'e']
+PASS  ri1 LRANGE 0 -3: got ['a', 'b', 'c'] want ['a', 'b', 'c']
+PASS  ri1 LRANGE 2 -1: got ['c', 'd', 'e'] want ['c', 'd', 'e']
+PASS  ri1 LRANGE -6 1 (clamped): got ['a', 'b'] want ['a', 'b']
+PASS  ri1 LRANGE -9 -7 (both out): got [] want []
+PASS  gu5 LPUSH c: got 1 want 1
+PASS  gu5 LPUSH b a: got 3 want 3
+PASS  gu5 LRANGE order: got ['a', 'b', 'c'] want ['a', 'b', 'c']
+PASS  fv6 LLEN: got 8 want 8
+PASS  fv6 LLEN missing: got 0 want 0
+PASS  ef1 LPOP: got 'one' want 'one'
+PASS  ef1 LRANGE rest: got ['two', 'three', 'four', 'five'] want ['two', 'three', 'four', 'five']
+PASS  ef1 LPOP missing: got None want None
+PASS  jp1 LPOP 2: got ['one', 'two'] want ['one', 'two']
+PASS  jp1 LRANGE rest: got ['three', 'four', 'five'] want ['three', 'four', 'five']
+PASS  jp1 LPOP more than length: got ['three', 'four', 'five'] want ['three', 'four', 'five']
+PASS  ec3 RPUSH while blocked: got 1 want 1
+PASS  ec3 BLPOP unblocks: got ['ssugnubv', 'foo'] want ['ssugnubv', 'foo']
+PASS  ec3 first waiter served: got ['yzwsaqov', 'x'] want ['yzwsaqov', 'x']
+PASS  ec3 second waiter still blocked: got 'still blocked' want 'still blocked'
+PASS  xj7 BLPOP 0.1 times out with null array: got None want None
+PASS  xj7 timeout honoured (0.1-1.0 s): got True want True
+PASS  xj7 push before timeout: got ['otozlpjh', 'foo'] want ['otozlpjh', 'foo']
+SUMMARY independent lists (not CodeCrafters-validated): stages mh6..xj7 all passed (34/34 checks, python 3.12.3, Linux)

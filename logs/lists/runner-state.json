@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "utc": "2026-12-21T02:14:11Z",
+      "submit": true,
+      "stage": "mh6",
+      "title": "Create a list (#mh6)",
+      "logs": [
+        "logs/lists/01-mh6-step1-independent.log",
+        "logs/lists/01-mh6-step1-test.log",
+        "logs/lists/01-mh6-step1-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "mh6",
+      "next_title": "Create a list (#mh6)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#mh6 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T02:18:23Z",
+      "submit": false,
+      "stage": "mh6",
+      "title": "Create a list (#mh6)",
+      "logs": [
+        "logs/lists/01-mh6-step2-independent.log",
+        "logs/lists/01-mh6-step2-test.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "outcome": "PASSED",
+      "reason": "#mh6 passed the official test (not submitted)"
+    }
+  ]
+}
