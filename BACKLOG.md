@@ -1,5 +1,6 @@
 # Backlog
 
-1. Owner clicks "Mark step as complete" for each stage on codecrafters.io; run official `test` + `submit` for #rg2 → #yz1; update REPORT.md and logs.
-2. Add a secret scanner (gitleaks) as a pre-commit hook; today a grep is used.
-3. Loop 002 (to be decided by the owner): next CodeCrafters Redis extensions, or challenge #002.
+1. Secret scanning with gitleaks in a pre-commit hook or CI, alongside `scripts/privacy_check.sh`.
+2. Return `-ERR` for missing or invalid arguments instead of closing the connection (outside stages 1–7; needs a new graded run).
+3. Watcher hardening: stop on any stage outside an explicit allow-list ([REPORT incident 3](REPORT.md#incidents)).
+4. Owner decision: Redis extensions (the course is now on #MH6, Lists) or Benchmark 002 on another open challenge.

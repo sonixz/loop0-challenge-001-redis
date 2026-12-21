@@ -1,9 +1,10 @@
 # Contributing
 
-This is a solo challenge log. Work happens in Loop0 loops (see [LOOP.md](LOOP.md)): one mission per loop,
-reported in `loops/NNN-report.json`, accepted only by the owner.
+This repository is a benchmark record, so changes must keep its evidence trustworthy.
 
-- Branch: `main`; small commits, one per stage or per document change.
-- Before pushing: run `python3 tests/independent_stages.py solution 7` and the secret grep in [CLAUDE.md](CLAUDE.md).
-- Code is written in the private CodeCrafters checkout first, validated there with the official tester, then mirrored
-  into `solution/`.
+- **Workflow.** Work happens in Loop0 loops ([LOOP.md](LOOP.md)): a mission in `loops/NNN-mission.md`, a machine-checked report in `loops/NNN-report.json`. Only the owner accepts a loop. Past missions and reports are not edited.
+- **Commits.** [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `test:`, `chore:`), small and focused, on `main`.
+- **Before pushing.** Run `scripts/run_independent.sh` and `scripts/privacy_check.sh`; both must pass.
+- **Solution code.** Changes are made in the CodeCrafters submission repository first, graded there, and only then mirrored to `solution/`. `solution/app/main.py` must stay identical to the graded code.
+- **Claims.** A stage is "passed" only with a committed tester log. Independent results stay labelled as such.
+- **Issues and ideas** are welcome. The challenge text belongs to CodeCrafters, so please do not paste it here.

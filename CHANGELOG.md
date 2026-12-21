@@ -1,0 +1,14 @@
+# Changelog
+
+## Loop 002 — 2026-12-21
+
+- Repositioned the repository as **Loop Zero Builder Lab · Benchmark 001 — Redis**: new README with scorecard, docs for vision, product, architecture, benchmark method and evidence, and six decision records.
+- `scripts/run_independent.sh`: reproducible independent run on Python 3.12 and 3.14. `scripts/privacy_check.sh`: tree scan for private paths, session URLs and token shapes.
+- **Official: all 7 core stages pass on the CodeCrafters tester** (`codecrafters test --previous`). Stages 2–5 also passed through `submit` once the owner had confirmed stage 1 in the web app.
+- New logs: `stage-01-jm1-*-2`, `stage-02-rg2-*`, `stage-05-qq0-*`, `official-core-stages-1-7-test-previous`, and `ext-lists-mh6-*` (an out-of-scope extension stage, failed).
+
+## Loop 001 — 2026-12-21
+
+- Redis server for core stages 1–7 (Python standard library), one commit per stage in the submission repository.
+- Official: stage 1 passed (test and submit). Independent harness: 7/7 on Python 3.12.3 and 3.14.7.
+- First README, report, redacted logs, Loop0 mission and report.

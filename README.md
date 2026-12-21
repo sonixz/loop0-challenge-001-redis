@@ -1,52 +1,137 @@
-# Loop Zero Builder Lab · Challenge #001 — Build your own Redis (Python)
+<div align="center">
 
-A public, honest log of one AI coding agent working through the first seven core stages of the
-[CodeCrafters "Build your own Redis" challenge](https://codecrafters.io/challenges/redis) in Python,
-under the owner's direction, with no code typed by a human ("100% vibe coding").
+# LOOP ZERO · BUILDER LAB
+## Benchmark 001 — Redis
 
-- **Owner / director:** sonixz (gives directions, clicks the browser steps; writes no code).
-- **Implementation agent:** Claude Code (model Claude Opus 5.5), working in [Loop0](LOOP.md) loops.
-- **Results and evidence:** [REPORT.md](REPORT.md) · raw logs in [`logs/`](logs/) · current state in [STATUS.md](STATUS.md).
+**Can a structured agent method take an open, externally graded engineering challenge from an empty repo to passing stages — and prove every step?**
 
-## What is in this repository
+Challenge: [CodeCrafters · Build your own Redis](https://app.codecrafters.io/courses/redis/overview) · Track: Python · Scope: the 7 core stages
 
-| Path | What |
+[Scorecard](#scorecard) · [How it works](#how-the-benchmark-works) · [Method & limits](docs/BENCHMARK.md) · [Architecture](docs/ARCHITECTURE.md) · [Evidence](docs/EVIDENCE.md) · [Report](REPORT.md)
+
+</div>
+
+---
+
+## Scorecard
+
+Two measurements, never merged. **Official** = the CodeCrafters tester ran it on their servers. **Independent** = our own end-to-end checks; useful, but not a CodeCrafters result.
+
+| # | Core stage | Official — CodeCrafters | Independent — own harness |
+|---|---|---|---|
+| 1 | Bind to a port | **Passed** · [submit](logs/stage-01-jm1-submit.log) | Passed |
+| 2 | Respond to PING | **Passed** · [submit](logs/stage-02-rg2-submit.log) | Passed |
+| 3 | Respond to multiple PINGs | **Passed** · [submit](logs/stage-05-qq0-submit.log) | Passed |
+| 4 | Handle concurrent clients | **Passed** · [submit](logs/stage-05-qq0-submit.log) | Passed |
+| 5 | Implement the ECHO command | **Passed** · [submit](logs/stage-05-qq0-submit.log) | Passed |
+| 6 | Implement the SET & GET commands | **Passed** · [test](logs/official-core-stages-1-7-test-previous.log)¹ | Passed |
+| 7 | Expiry | **Passed** · [test](logs/official-core-stages-1-7-test-previous.log)¹ | Passed |
+| | **Total** | **7 / 7** — all core stages in one official run ([log](logs/official-core-stages-1-7-test-previous.log)) | **7 / 7** on Python 3.12.3 and 3.14.7 ([3.12](logs/independent-py3.12.3.log) · [3.14](logs/independent-py3.14.7.log)) |
+
+*Status on 2026-12-21 (UTC).* `codecrafters test --previous` ran the seven core stages on CodeCrafters' servers, and each printed `Test passed`.
+
+¹ Stages 6 and 7 have no `submit` run of their own: CodeCrafters had already moved them into the completed list when the current stage became the first Lists extension stage (#MH6, not implemented, out of scope). How the course advanced past them is described in [the stage gate](docs/BENCHMARK.md#the-stage-gate).
+
+## What this is
+
+**Loop Zero** is a method for running software work with AI coding agents in short, documented loops: a written mission, a build, validation, and a report that a human accepts. The **Builder Lab** tests that method on *open challenges*: public problems with an **external evaluator** we do not control.
+
+Benchmark 001 uses CodeCrafters' *Build your own Redis*. You write a Redis-compatible server from scratch, and CodeCrafters' tester connects to it over TCP and checks the exact bytes it returns, stage by stage.
+
+What is measured is **the method**: did it reach officially passing stages, how many human gates and retries did that take, and is every claim backed by evidence? This is **not** an "AI vs human" contest or a speed record. There is no baseline to compare against yet, so no comparative claim is made.
+
+## The challenge
+
+| | |
 |---|---|
-| `solution/app/main.py` | The agent's Redis server (Python standard library only), mirrored from the CodeCrafters checkout. |
-| `tests/independent_stages.py` | The agent's own end-to-end checks for stages 1–7. **Independent: not CodeCrafters-validated.** |
-| `logs/` | CodeCrafters tester output (`*-test.log`, `*-submit.log`) and independent runs (`*-independent*.log`), ANSI-stripped and redacted. |
-| `REPORT.md` | Methodology, per-stage pass/fail table, decisions, metrics. |
-| `LOOP.md`, `loops/` | The Loop0 way of working, the mission and the loop report. |
+| Course | *Build your own Redis* — 124 stages: 7 core stages + 12 extensions (persistence, replication, streams, transactions, …) |
+| This benchmark | The **7 core stages**: TCP bind → `PING` → many `PING`s on one connection → concurrent clients → `ECHO` → `SET`/`GET` → key expiry (`PX`/`EX`) |
+| Evaluator | CodeCrafters tester (remote), invoked with the official `codecrafters` CLI v54 |
+| Language | Python, standard library only (`socket`, `threading`, `time`) |
 
-The CodeCrafters submission repository is a **separate, private** Git repository; it is not linked or synced to this
-one (CodeCrafters "Publish to GitHub" is deliberately not enabled here).
+**Why Redis?** It is small enough to finish and real enough to matter. It has a precise wire protocol (RESP), real concurrency, and time-based behaviour (expiry). Each one is easy to get *almost* right. And an external tester checks behaviour byte for byte, so "done" is decided by someone other than the agent.
 
-## Run it
+## How the benchmark works
 
-Prerequisites: Python 3.8+ (developed with 3.12 and 3.14). No dependencies.
-
-```sh
-cd solution
-python3 -m app.main          # listens on localhost:6379
+```mermaid
+flowchart LR
+  M["Loop0 mission<br/>(scope, acceptance)"] --> B["Build one stage<br/>(Claude Code)"]
+  B --> I["Independent check<br/>own harness"]
+  I --> T["codecrafters test<br/>remote tester"]
+  T -->|pass| S["codecrafters submit"]
+  T -->|fail| B
+  S --> G{"Stage gate<br/>web-app confirmation"}
+  G -->|next stage opens| B
+  S --> E["Redacted logs<br/>+ scorecard"]
+  E --> R["Loop report<br/>validated, human-accepted"]
 ```
 
-In another terminal (any Redis client works; `nc` shown here):
+Each stage moves from a mission to code, then through **two separate checks** (ours, then CodeCrafters'), into committed evidence. The diamond is the only step the agent cannot take: after a passing submit, CodeCrafters asks for a confirmation in its web app, which only the account owner can give. Details are in [ARCHITECTURE](docs/ARCHITECTURE.md).
+
+### The stack and who does what
+
+| Role | Tool | What it does here |
+|---|---|---|
+| Method | **Loop0** (method + MCP server) | Renders each loop's mission, checks the loop report for unsupported claims, lints the diagrams. Gives structure; it does not write code. |
+| Orchestrator | **Agent Manager GD** | Launches and supervises the agent session and its permissions. |
+| Implementation | **Claude Code** (Claude Opus 5.5) | Reads the stage instructions, writes the server, the tests and these documents, and runs the CLI. |
+| Knowledge base | **Second Brain** | Keeps the project's decisions, journals and pitfalls. Entries are proposed by the agent and approved by the owner. |
+| External evaluator | **CodeCrafters** | Hosts the challenge, runs the official tester, gates stage progression. |
+| Owner | sonixz | Sets direction, accepts loops, confirms stage gates in the web app. Writes no code. |
+
+Loop0, Agent Manager and Second Brain are not language models. The only model in the loop is the coding agent.
+
+## Inside the server
+
+Around 100 lines in [`solution/app/main.py`](solution/app/main.py). It is identical to the code submitted to CodeCrafters.
+
+- **Concurrency:** one thread per TCP connection; a lock guards the shared key space.
+- **Protocol:** a buffered RESP parser. It handles commands split across packets, several pipelined commands per read, and inline commands (`PING\r\n`) typed from a terminal.
+- **Commands:** `PING`, `ECHO`, `SET key value [EX s | PX ms]`, `GET`. Names and options are case-insensitive.
+- **Expiry:** deadlines use `time.monotonic()`. Keys are removed lazily when read, as Redis does on access.
+
+Known limits are listed in [ARCHITECTURE § Limits](docs/ARCHITECTURE.md#known-limits). For example, a command missing its argument closes the connection instead of returning an error.
+
+## Quick start
+
+Requirements: Python 3 (tested on 3.12 and 3.14), no packages.
 
 ```sh
-printf 'PING\r\nECHO hello\r\nSET k v PX 300\r\nGET k\r\n' | nc -q1 localhost 6379
+git clone https://github.com/sonixz/loop0-challenge-001-redis.git
+cd loop0-challenge-001-redis
+cd solution && python3 -m app.main            # server on localhost:6379 (Ctrl-C to stop)
 ```
 
-Supported: `PING`, `ECHO`, `SET key value [EX s | PX ms]`, `GET`. Concurrent clients via one thread per connection.
-
-## Test it
+In a second terminal, from the repository root:
 
 ```sh
-python3 tests/independent_stages.py solution 7
+printf 'PING\r\nSET k v PX 300\r\nGET k\r\n' | nc -q1 localhost 6379
+scripts/run_independent.sh                     # stop the server first: the harness starts its own
 ```
 
-It starts the server, runs the stage 1–7 checks and prints `SUMMARY ... 7/7 stages passed`. Port 6379 must be free.
-The official verdict is only the CodeCrafters tester output in `logs/`.
+`scripts/run_independent.sh` runs the seven stage checks with every Python it finds (3.12 and 3.14 by default) and exits non-zero on any failure. To reproduce the **official** results you need your own CodeCrafters account and repository: see [EVIDENCE § Reproduce](docs/EVIDENCE.md#reproduce).
 
-## License
+## Progress and next milestones
 
-No license chosen yet: all rights reserved by the owner. The challenge text belongs to CodeCrafters and is not reproduced here.
+- [x] Loop 001 — server for stages 1–7, independent harness, first official pass (stage 1)
+- [x] Loop 002 — benchmark documentation, reproducible runner, privacy check, official stages 2–7
+- [x] Official: all 7 core stages pass on the CodeCrafters tester (2026-12-21)
+- [ ] Gate-free secret scanning in CI (gitleaks)
+- [ ] Next: Redis extensions, or Benchmark 002 on another open challenge. The owner will decide.
+
+## Repository map
+
+| Path | Contents |
+|---|---|
+| [`solution/`](solution/) | The Redis server, mirrored from the CodeCrafters submission repository |
+| [`tests/`](tests/) | Independent end-to-end stage checks (standard library only) |
+| [`scripts/`](scripts/) | `run_independent.sh` (reproducible runner), `privacy_check.sh` |
+| [`logs/`](logs/) | Official tester output and independent runs, ANSI-stripped and redacted |
+| [`docs/`](docs/) | [Vision](docs/VISION.md) · [Product](docs/PRODUCT.md) · [Architecture](docs/ARCHITECTURE.md) · [Benchmark method](docs/BENCHMARK.md) · [Evidence](docs/EVIDENCE.md) · [Decisions](docs/decisions/) |
+| [`REPORT.md`](REPORT.md) | Benchmark report: results, process metrics, incidents |
+| [`loops/`](loops/), [`LOOP.md`](LOOP.md) | The Loop0 record: each loop's mission and machine-checked report |
+| [`CHANGELOG.md`](CHANGELOG.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md) | History and how to contribute |
+
+## Attribution and trademarks
+
+Built by the Claude Code agent (Anthropic's Claude Opus 5.5), directed by the repository owner. The challenge, its stage texts and its tester belong to CodeCrafters, Inc.; stage texts are summarised here, not reproduced. Redis is a trademark of Redis Ltd. This project is not affiliated with or endorsed by CodeCrafters or Redis Ltd. No license has been chosen yet: all rights reserved.
