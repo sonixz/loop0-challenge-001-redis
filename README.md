@@ -17,7 +17,7 @@ Challenge: [CodeCrafters · Build your own Redis](https://app.codecrafters.io/co
 
 Two measurements, never merged. **Official** = the CodeCrafters tester ran it on their servers. **Independent** = our own end-to-end checks; useful, but not a CodeCrafters result.
 
-**Course progress, official: 8 of 124 stages.** Status on 2026-12-21 (UTC).
+**Course progress, official: 18 of 124 stages** (core 7/7, Lists 11/11). Status on 2026-12-21, 02:44 UTC.
 
 ### Core stages — 7 / 7 official
 
@@ -33,18 +33,27 @@ Two measurements, never merged. **Official** = the CodeCrafters tester ran it on
 
 ¹ Stages 6 and 7 were never the *current* stage: the course moved straight past them to the Lists extension. They pass in the `test --previous` run and in the regression part of the #MH6 submit.
 
-### Lists extension — 1 / 11 official, 11 / 11 independent
+### Lists extension — 11 / 11 official
 
 | # | Stage | Official — CodeCrafters | Independent |
 |---|---|---|---|
-| 1 | Create a list (`RPUSH`) | **Passed** · [test](logs/lists/01-mh6-step1-test.log) · [submit](logs/lists/01-mh6-step1-submit.log) | Passed |
-| 2–11 | Append, multi-append, `LRANGE` ±, `LPUSH`, `LLEN`, `LPOP`, `LPOP n`, `BLPOP`, `BLPOP` timeout | **Not run yet:** stage gate (see below) | Passed (34/34 checks) |
+| 1 | Create a list (`RPUSH`) | **Passed** · [submit](logs/lists/01-mh6-step1-submit.log) | Passed |
+| 2 | Append an element | **Passed** · [submit](logs/lists/02-tn7-step4-submit.log) | Passed |
+| 3 | Append multiple elements | **Passed** · [submit](logs/lists/03-lx4-step5-submit.log) | Passed |
+| 4 | List elements, positive indexes (`LRANGE`) | **Passed** · [submit](logs/lists/04-sf6-step6-submit.log) | Passed |
+| 5 | List elements, negative indexes | **Passed** · [submit](logs/lists/05-ri1-step7-submit.log) | Passed |
+| 6 | Prepend elements (`LPUSH`) | **Passed** · [submit](logs/lists/06-gu5-step8-submit.log) | Passed |
+| 7 | Query list length (`LLEN`) | **Passed** · [submit](logs/lists/07-fv6-step9-submit.log) | Passed |
+| 8 | Remove an element (`LPOP`) | **Passed** · [submit](logs/lists/08-ef1-step10-submit.log) | Passed |
+| 9 | Remove multiple elements | **Passed** · [submit](logs/lists/09-jp1-step11-submit.log) | Passed |
+| 10 | Blocking retrieval (`BLPOP`) | **Passed** · [submit](logs/lists/10-ec3-step12-submit.log) | Passed |
+| 11 | Blocking retrieval with timeout | **Passed** · [submit](logs/lists/11-xj7-step13-submit.log) | Passed |
 
-Independent runs on Python 3.12.3 and 3.14.7: core [3.12](logs/independent-core-py3.12.3.log) · [3.14](logs/independent-core-py3.14.7.log), Lists [3.12](logs/independent-lists-py3.12.3.log) · [3.14](logs/independent-lists-py3.14.7.log).
+Every step is recorded in [`runner-state.json`](logs/lists/runner-state.json). Web-app confirmations: 2 by the owner (stage 1, #LX4); 8 by the agent in a browser window the owner signed in to ([click log](logs/lists/gate-clicks.jsonl)); #MH6 (second submit) and #TN7 advanced on their own. Independent checks: core [3.12](logs/independent-core-py3.12.3.log) · [3.14](logs/independent-core-py3.14.7.log), Lists [3.12](logs/independent-lists-py3.12.3.log) · [3.14](logs/independent-lists-py3.14.7.log).
 
 ### Can the whole course run unattended?
 
-**Not with the documented tools.** The coding, the independent checks, `codecrafters test` and `codecrafters submit` all run without a person. Moving to the next stage does not: after #MH6 passed its submit, CodeCrafters printed "Mark step as complete in your browser", and the current stage was still #MH6 minutes later. This has been observed for stage 1 and #MH6, and we expect it for every stage. Each stage then costs one human confirmation, which the benchmark counts as a process metric. The full analysis, including the free-access and queueing rules, is in [BENCHMARK § The stage gate](docs/BENCHMARK.md#the-stage-gate).
+**Not with the CLI alone.** The coding, the independent checks, `codecrafters test` and `codecrafters submit` all run without a person. Moving to the next stage often does not: after #MH6 passed its submit, CodeCrafters printed "Mark step as complete in your browser", and the current stage was still #MH6 minutes later. In Lists, 9 of 11 passing submits needed that confirmation. Since 02:33 UTC the owner has delegated it: they signed in to CodeCrafters in a separate browser window, and the agent clicks "Mark stage as complete" there under strict guards ([`scripts/gate_click.js`](scripts/gate_click.js)). Each click is logged and counted. The full analysis, including the free-access and queueing rules, is in [BENCHMARK § The stage gate](docs/BENCHMARK.md#the-stage-gate).
 
 ## What this is
 
@@ -132,7 +141,8 @@ scripts/run_independent.sh                     # stop the server first: the harn
 - [x] Loop 002 — benchmark documentation, reproducible runner, privacy check, official stages 2–7
 - [x] Official: all 7 core stages pass on the CodeCrafters tester (2026-12-21)
 - [x] Loop 003 — stage runner, Lists extension built (11/11 independent), #MH6 official
-- [ ] Official Lists stages 2–11: one web-app confirmation per stage, then one runner step each
+- [x] Official: Lists extension 11/11 (2026-12-21, 02:44 UTC)
+- [ ] Autonomous run through further extensions until the free access ends (owner decision, 2026-12-21)
 - [ ] Secret scanning with gitleaks in CI
 - [ ] Next: another extension or Benchmark 002. The owner will decide.
 

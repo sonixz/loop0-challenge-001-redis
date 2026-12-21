@@ -1,0 +1,44 @@
+# stage_runner · independent · stage #ef1 · utc 2026-12-21T02:38:30Z
+PASS  stage1 bind: connected to port 6379
+PASS  stage2 PING: got b'+PONG\r\n' want b'+PONG\r\n'
+PASS  stage3 PING #1 same connection: got b'+PONG\r\n' want b'+PONG\r\n'
+PASS  stage3 PING #2 same connection: got b'+PONG\r\n' want b'+PONG\r\n'
+PASS  stage3 PING #3 same connection: got b'+PONG\r\n' want b'+PONG\r\n'
+PASS  stage4 client B: got b'+PONG\r\n' want b'+PONG\r\n'
+PASS  stage4 client A: got b'+PONG\r\n' want b'+PONG\r\n'
+PASS  stage4 5 concurrent clients
+PASS  stage5 ECHO: got b'$8\r\nblrvsyyi\r\n' want b'$8\r\nblrvsyyi\r\n'
+PASS  stage5 ECHO case-insensitive: got b'$3\r\nhey\r\n' want b'$3\r\nhey\r\n'
+PASS  stage6 SET: got b'+OK\r\n' want b'+OK\r\n'
+PASS  stage6 GET: got b'$8\r\nbxlpabde\r\n' want b'$8\r\nbxlpabde\r\n'
+PASS  stage6 GET missing: got b'$-1\r\n' want b'$-1\r\n'
+PASS  stage7 SET PX 100: got b'+OK\r\n' want b'+OK\r\n'
+PASS  stage7 GET before expiry: got b'$8\r\nrjaxhyos\r\n' want b'$8\r\nrjaxhyos\r\n'
+PASS  stage7 GET after expiry: got b'$-1\r\n' want b'$-1\r\n'
+PASS  stage7 SET EX 10 still present: got b'$1\r\nx\r\n' want b'$1\r\nx\r\n'
+SUMMARY independent (not CodeCrafters-validated): 7/7 stages passed (python 3.12.3, Linux)
+PASS  mh6 RPUSH new list: got 1 want 1
+PASS  tn7 RPUSH first: got 1 want 1
+PASS  tn7 RPUSH append: got 2 want 2
+PASS  lx4 RPUSH 3 elements: got 3 want 3
+PASS  lx4 RPUSH 2 more: got 5 want 5
+PASS  sf6 LRANGE 0 1: got ['a', 'b'] want ['a', 'b']
+PASS  sf6 LRANGE 2 4: got ['c', 'd', 'e'] want ['c', 'd', 'e']
+PASS  sf6 LRANGE stop past end: got ['b', 'c', 'd', 'e'] want ['b', 'c', 'd', 'e']
+PASS  sf6 LRANGE start past end: got [] want []
+PASS  sf6 LRANGE start > stop: got [] want []
+PASS  sf6 LRANGE missing list: got [] want []
+PASS  ri1 LRANGE -2 -1: got ['d', 'e'] want ['d', 'e']
+PASS  ri1 LRANGE 0 -3: got ['a', 'b', 'c'] want ['a', 'b', 'c']
+PASS  ri1 LRANGE 2 -1: got ['c', 'd', 'e'] want ['c', 'd', 'e']
+PASS  ri1 LRANGE -6 1 (clamped): got ['a', 'b'] want ['a', 'b']
+PASS  ri1 LRANGE -9 -7 (both out): got [] want []
+PASS  gu5 LPUSH c: got 1 want 1
+PASS  gu5 LPUSH b a: got 3 want 3
+PASS  gu5 LRANGE order: got ['a', 'b', 'c'] want ['a', 'b', 'c']
+PASS  fv6 LLEN: got 8 want 8
+PASS  fv6 LLEN missing: got 0 want 0
+PASS  ef1 LPOP: got 'one' want 'one'
+PASS  ef1 LRANGE rest: got ['two', 'three', 'four', 'five'] want ['two', 'three', 'four', 'five']
+PASS  ef1 LPOP missing: got None want None
+SUMMARY independent lists (not CodeCrafters-validated): stages mh6..ef1 all passed (24/24 checks, python 3.12.3, Linux)

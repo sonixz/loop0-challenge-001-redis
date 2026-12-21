@@ -1,0 +1,219 @@
+# stage_runner · submit · stage #ef1 · utc 2026-12-21T02:38:30Z
+Submitting changes (commit: a9a2484)...
+
+⏳ Turbo test runners busy. You are in queue.
+
+Upgrade to skip the wait: https://codecrafters.io/turbo
+
+Running tests on your code. Logs should appear shortly...
+
+[compile] Moved ./.codecrafters/run.sh → ./your_program.sh
+[compile] Compilation successful.
+
+[tester::#EF1] Running tests for Stage #EF1 (Lists - Remove an element)
+[tester::#EF1] $ ./your_program.sh
+[tester::#EF1] [client] $ redis-cli RPUSH pear orange strawberry mango blueberry apple
+[tester::#EF1] [client] ✔︎ Received 5
+[tester::#EF1] [client] > LPOP pear
+[tester::#EF1] [client] ✔︎ Received "orange"
+[tester::#EF1] [client] > LRANGE pear 0 -1
+[tester::#EF1] [client] ✔︎ Received [
+[tester::#EF1] [client]   "strawberry",
+[tester::#EF1] [client]   "mango",
+[tester::#EF1] [client]   "blueberry",
+[tester::#EF1] [client]   "apple"
+[tester::#EF1] [client] ]
+[tester::#EF1] Test passed.
+
+[tester::#FV6] Running tests for Stage #FV6 (Lists - Query list length)
+[tester::#FV6] $ ./your_program.sh
+[tester::#FV6] [client] $ redis-cli RPUSH apple pineapple strawberry apple orange raspberry
+[tester::#FV6] [client] ✔︎ Received 5
+[tester::#FV6] [client] > LLEN apple
+[tester::#FV6] [client] ✔︎ Received 5
+[tester::#FV6] [client] > LLEN missing_key_39
+[tester::#FV6] [client] ✔︎ Received 0
+[tester::#FV6] Test passed.
+
+[tester::#GU5] Running tests for Stage #GU5 (Lists - Prepend elements)
+[tester::#GU5] $ ./your_program.sh
+[tester::#GU5] [client] $ redis-cli LPUSH mango pineapple
+[tester::#GU5] [client] ✔︎ Received 1
+[tester::#GU5] [client] > LPUSH mango pear blueberry
+[tester::#GU5] [client] ✔︎ Received 3
+[tester::#GU5] [client] > LRANGE mango 0 -1
+[tester::#GU5] [client] ✔︎ Received [
+[tester::#GU5] [client]   "blueberry",
+[tester::#GU5] [client]   "pear",
+[tester::#GU5] [client]   "pineapple"
+[tester::#GU5] [client] ]
+[tester::#GU5] Test passed.
+
+[tester::#RI1] Running tests for Stage #RI1 (Lists - List elements (negative indexes))
+[tester::#RI1] $ ./your_program.sh
+[tester::#RI1] [client] $ redis-cli RPUSH strawberry raspberry grape apple pineapple banana strawberry
+[tester::#RI1] [client] ✔︎ Received 6
+[tester::#RI1] [client] > LRANGE strawberry 0 -5
+[tester::#RI1] [client] ✔︎ Received ["raspberry", "grape"]
+[tester::#RI1] [client] > LRANGE strawberry -5 -1
+[tester::#RI1] [client] ✔︎ Received [
+[tester::#RI1] [client]   "grape",
+[tester::#RI1] [client]   "apple",
+[tester::#RI1] [client]   "pineapple",
+[tester::#RI1] [client]   "banana",
+[tester::#RI1] [client]   "strawberry"
+[tester::#RI1] [client] ]
+[tester::#RI1] [client] > LRANGE strawberry 0 -1
+[tester::#RI1] [client] ✔︎ Received [
+[tester::#RI1] [client]   "raspberry",
+[tester::#RI1] [client]   "grape",
+[tester::#RI1] [client]   "apple",
+[tester::#RI1] [client]   "pineapple",
+[tester::#RI1] [client]   "banana",
+[tester::#RI1] [client]   "strawberry"
+[tester::#RI1] [client] ]
+[tester::#RI1] [client] > LRANGE strawberry -1 -2
+[tester::#RI1] [client] ✔︎ Received []
+[tester::#RI1] [client] > LRANGE strawberry -7 -1
+[tester::#RI1] [client] ✔︎ Received [
+[tester::#RI1] [client]   "raspberry",
+[tester::#RI1] [client]   "grape",
+[tester::#RI1] [client]   "apple",
+[tester::#RI1] [client]   "pineapple",
+[tester::#RI1] [client]   "banana",
+[tester::#RI1] [client]   "strawberry"
+[tester::#RI1] [client] ]
+[tester::#RI1] Test passed.
+
+[tester::#SF6] Running tests for Stage #SF6 (Lists - List elements (positive indexes))
+[tester::#SF6] $ ./your_program.sh
+[tester::#SF6] [client] $ redis-cli RPUSH grape orange pear raspberry strawberry grape pineapple mango
+[tester::#SF6] [client] ✔︎ Received 7
+[tester::#SF6] [client] > LRANGE grape 0 2
+[tester::#SF6] [client] ✔︎ Received ["orange", "pear", "raspberry"]
+[tester::#SF6] [client] > LRANGE grape 2 6
+[tester::#SF6] [client] ✔︎ Received [
+[tester::#SF6] [client]   "raspberry",
+[tester::#SF6] [client]   "strawberry",
+[tester::#SF6] [client]   "grape",
+[tester::#SF6] [client]   "pineapple",
+[tester::#SF6] [client]   "mango"
+[tester::#SF6] [client] ]
+[tester::#SF6] [client] > LRANGE grape 0 6
+[tester::#SF6] [client] ✔︎ Received [
+[tester::#SF6] [client]   "orange",
+[tester::#SF6] [client]   "pear",
+[tester::#SF6] [client]   "raspberry",
+[tester::#SF6] [client]   "strawberry",
+[tester::#SF6] [client]   "grape",
+[tester::#SF6] [client]   "pineapple",
+[tester::#SF6] [client]   "mango"
+[tester::#SF6] [client] ]
+[tester::#SF6] [client] > LRANGE grape 1 0
+[tester::#SF6] [client] ✔︎ Received []
+[tester::#SF6] [client] > LRANGE grape 0 14
+[tester::#SF6] [client] ✔︎ Received [
+[tester::#SF6] [client]   "orange",
+[tester::#SF6] [client]   "pear",
+[tester::#SF6] [client]   "raspberry",
+[tester::#SF6] [client]   "strawberry",
+[tester::#SF6] [client]   "grape",
+[tester::#SF6] [client]   "pineapple",
+[tester::#SF6] [client]   "mango"
+[tester::#SF6] [client] ]
+[tester::#SF6] [client] > LRANGE missing_key_5 0 1
+[tester::#SF6] [client] ✔︎ Received []
+[tester::#SF6] Test passed.
+
+[tester::#LX4] Running tests for Stage #LX4 (Lists - Append multiple elements)
+[tester::#LX4] $ ./your_program.sh
+[tester::#LX4] [client] $ redis-cli RPUSH strawberry strawberry blueberry
+[tester::#LX4] [client] ✔︎ Received 2
+[tester::#LX4] [client] > RPUSH strawberry orange mango pineapple
+[tester::#LX4] [client] ✔︎ Received 5
+[tester::#LX4] Test passed.
+
+[tester::#TN7] Running tests for Stage #TN7 (Lists - Append an element)
+[tester::#TN7] $ ./your_program.sh
+[tester::#TN7] [client] $ redis-cli RPUSH orange strawberry
+[tester::#TN7] [client] ✔︎ Received 1
+[tester::#TN7] [client] > RPUSH orange apple
+[tester::#TN7] [client] ✔︎ Received 2
+[tester::#TN7] [client] > RPUSH orange banana
+[tester::#TN7] [client] ✔︎ Received 3
+[tester::#TN7] Test passed.
+
+[tester::#MH6] Running tests for Stage #MH6 (Lists - Create a list)
+[tester::#MH6] $ ./your_program.sh
+[tester::#MH6] [client] $ redis-cli RPUSH orange strawberry
+[tester::#MH6] [client] ✔︎ Received 1
+[tester::#MH6] Test passed.
+
+[tester::#YZ1] Running tests for Stage #YZ1 (Expiry)
+[tester::#YZ1] $ ./your_program.sh
+[tester::#YZ1] [client] $ redis-cli SET raspberry grape PX 100
+[tester::#YZ1] [client] ✔︎ Received "OK"
+[tester::#YZ1] Received OK at 02:39:19.297
+[tester::#YZ1] Fetching key "raspberry" at 02:39:19.297 (should not be expired)
+[tester::#YZ1] [client] > GET raspberry
+[tester::#YZ1] [client] ✔︎ Received "grape"
+[tester::#YZ1] Fetching key "raspberry" at 02:39:19.399 (should be expired)
+[tester::#YZ1] [client] > GET raspberry
+[tester::#YZ1] [client] ✔︎ Received "$-1\r\n"
+[tester::#YZ1] Test passed.
+
+[tester::#LA7] Running tests for Stage #LA7 (Implement the SET & GET commands)
+[tester::#LA7] $ ./your_program.sh
+[tester::#LA7] [client] $ redis-cli SET grape mango
+[tester::#LA7] [client] ✔︎ Received "OK"
+[tester::#LA7] [client] > GET grape
+[tester::#LA7] [client] ✔︎ Received "mango"
+[tester::#LA7] Test passed.
+
+[tester::#QQ0] Running tests for Stage #QQ0 (Implement the ECHO command)
+[tester::#QQ0] $ ./your_program.sh
+[tester::#QQ0] [client] $ redis-cli ECHO grape
+[tester::#QQ0] [client] ✔︎ Received "grape"
+[tester::#QQ0] Test passed.
+
+[tester::#ZU2] Running tests for Stage #ZU2 (Handle concurrent clients)
+[tester::#ZU2] $ ./your_program.sh
+[tester::#ZU2] [client-1] $ redis-cli PING
+[tester::#ZU2] [client-1] ✔︎ Received "PONG"
+[tester::#ZU2] [client-2] $ redis-cli PING
+[tester::#ZU2] [client-2] ✔︎ Received "PONG"
+[tester::#ZU2] [client-1] > PING
+[tester::#ZU2] [client-1] ✔︎ Received "PONG"
+[tester::#ZU2] [client-1] > PING
+[tester::#ZU2] [client-1] ✔︎ Received "PONG"
+[tester::#ZU2] [client-2] > PING
+[tester::#ZU2] [client-2] ✔︎ Received "PONG"
+[tester::#ZU2] [client-3] $ redis-cli PING
+[tester::#ZU2] [client-3] ✔︎ Received "PONG"
+[tester::#ZU2] Test passed.
+
+[tester::#WY1] Running tests for Stage #WY1 (Respond to multiple PINGs)
+[tester::#WY1] $ ./your_program.sh
+[tester::#WY1] [client-1] $ redis-cli PING
+[tester::#WY1] [client-1] ✔︎ Received "PONG"
+[tester::#WY1] [client-1] > PING
+[tester::#WY1] [client-1] ✔︎ Received "PONG"
+[tester::#WY1] [client-1] > PING
+[tester::#WY1] [client-1] ✔︎ Received "PONG"
+[tester::#WY1] Test passed.
+
+[tester::#RG2] Running tests for Stage #RG2 (Respond to PING)
+[tester::#RG2] $ ./your_program.sh
+[tester::#RG2] [client] $ redis-cli PING
+[tester::#RG2] [client] ✔︎ Received "PONG"
+[tester::#RG2] Test passed.
+
+[tester::#JM1] Running tests for Stage #JM1 (Bind to a port)
+[tester::#JM1] $ ./your_program.sh
+[tester::#JM1] Connecting to port 6379...
+[tester::#JM1] Test passed.
+
+Test passed. Congrats!
+
+Mark step as complete in your browser.
+

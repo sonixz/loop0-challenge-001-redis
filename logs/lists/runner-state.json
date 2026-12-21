@@ -34,6 +34,226 @@
       "queued": true,
       "outcome": "PASSED",
       "reason": "#mh6 passed the official test (not submitted)"
+    },
+    {
+      "utc": "2026-12-21T02:24:47Z",
+      "submit": true,
+      "stage": "mh6",
+      "title": "Create a list (#mh6)",
+      "logs": [
+        "logs/lists/01-mh6-step3-independent.log",
+        "logs/lists/01-mh6-step3-test.log",
+        "logs/lists/01-mh6-step3-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "tn7",
+      "next_title": "Append an element (#tn7)",
+      "advanced_without_browser": true,
+      "outcome": "NEXT",
+      "reason": "#mh6 passed and submitted; CodeCrafters moved to #tn7 (Append an element (#tn7))"
+    },
+    {
+      "utc": "2026-12-21T02:25:53Z",
+      "submit": true,
+      "stage": "tn7",
+      "title": "Append an element (#tn7)",
+      "logs": [
+        "logs/lists/02-tn7-step4-independent.log",
+        "logs/lists/02-tn7-step4-test.log",
+        "logs/lists/02-tn7-step4-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "lx4",
+      "next_title": "Append multiple elements (#lx4)",
+      "advanced_without_browser": true,
+      "outcome": "NEXT",
+      "reason": "#tn7 passed and submitted; CodeCrafters moved to #lx4 (Append multiple elements (#lx4))"
+    },
+    {
+      "utc": "2026-12-21T02:27:05Z",
+      "submit": true,
+      "stage": "lx4",
+      "title": "Append multiple elements (#lx4)",
+      "logs": [
+        "logs/lists/03-lx4-step5-independent.log",
+        "logs/lists/03-lx4-step5-test.log",
+        "logs/lists/03-lx4-step5-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "lx4",
+      "next_title": "Append multiple elements (#lx4)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#lx4 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T02:29:06Z",
+      "submit": true,
+      "stage": "sf6",
+      "title": "List elements (positive indexes) (#sf6)",
+      "logs": [
+        "logs/lists/04-sf6-step6-independent.log",
+        "logs/lists/04-sf6-step6-test.log",
+        "logs/lists/04-sf6-step6-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "sf6",
+      "next_title": "List elements (positive indexes) (#sf6)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#sf6 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T02:35:13Z",
+      "submit": true,
+      "stage": "ri1",
+      "title": "List elements (negative indexes) (#ri1)",
+      "logs": [
+        "logs/lists/05-ri1-step7-independent.log",
+        "logs/lists/05-ri1-step7-test.log",
+        "logs/lists/05-ri1-step7-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "ri1",
+      "next_title": "List elements (negative indexes) (#ri1)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#ri1 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T02:36:15Z",
+      "submit": true,
+      "stage": "gu5",
+      "title": "Prepend elements (#gu5)",
+      "logs": [
+        "logs/lists/06-gu5-step8-independent.log",
+        "logs/lists/06-gu5-step8-test.log",
+        "logs/lists/06-gu5-step8-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "gu5",
+      "next_title": "Prepend elements (#gu5)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#gu5 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T02:37:23Z",
+      "submit": true,
+      "stage": "fv6",
+      "title": "Query list length (#fv6)",
+      "logs": [
+        "logs/lists/07-fv6-step9-independent.log",
+        "logs/lists/07-fv6-step9-test.log",
+        "logs/lists/07-fv6-step9-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "fv6",
+      "next_title": "Query list length (#fv6)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#fv6 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T02:38:30Z",
+      "submit": true,
+      "stage": "ef1",
+      "title": "Remove an element (#ef1)",
+      "logs": [
+        "logs/lists/08-ef1-step10-independent.log",
+        "logs/lists/08-ef1-step10-test.log",
+        "logs/lists/08-ef1-step10-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "ef1",
+      "next_title": "Remove an element (#ef1)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#ef1 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T02:39:42Z",
+      "submit": true,
+      "stage": "jp1",
+      "title": "Remove multiple elements (#jp1)",
+      "logs": [
+        "logs/lists/09-jp1-step11-independent.log",
+        "logs/lists/09-jp1-step11-test.log",
+        "logs/lists/09-jp1-step11-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "jp1",
+      "next_title": "Remove multiple elements (#jp1)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#jp1 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T02:40:54Z",
+      "submit": true,
+      "stage": "ec3",
+      "title": "Blocking retrieval (#ec3)",
+      "logs": [
+        "logs/lists/10-ec3-step12-independent.log",
+        "logs/lists/10-ec3-step12-test.log",
+        "logs/lists/10-ec3-step12-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "ec3",
+      "next_title": "Blocking retrieval (#ec3)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#ec3 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T02:42:03Z",
+      "submit": true,
+      "stage": "xj7",
+      "title": "Blocking retrieval with timeout (#xj7)",
+      "logs": [
+        "logs/lists/11-xj7-step13-independent.log",
+        "logs/lists/11-xj7-step13-test.log",
+        "logs/lists/11-xj7-step13-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "xj7",
+      "next_title": "Blocking retrieval with timeout (#xj7)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#xj7 passed, but the current stage is unchanged: confirm it in the web app"
     }
   ]
 }

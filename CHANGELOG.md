@@ -5,6 +5,7 @@
 - `scripts/stage_runner.py`: checkpoint-driven, single-step official runner with an allow-list and explicit outcomes; `scripts/lists_step.sh` pins the 11 Lists stages.
 - Lists extension implemented (`RPUSH`, `LPUSH`, `LRANGE`, `LLEN`, `LPOP [count]`, `BLPOP` with timeout): 11 commits, 11/11 independent; `tests/independent_lists.py`.
 - **Official: #MH6 passed** test and submit, and its submit re-ran all 7 core stages. The course did not advance without a web-app confirmation (`GATE`).
+- **Lists 11/11 official** after the owner delegated web-app confirmations to the agent (`scripts/gate_click.js`); course total 18/124.
 - Docs: Lists scorecard, the answer to "can the full course run unattended?", runner architecture, ADR 0007–0008.
 
 ## Loop 002 — 2026-12-21
