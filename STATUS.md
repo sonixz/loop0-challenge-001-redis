@@ -1,6 +1,7 @@
-# Status — 2026-12-21 03:06 UTC
+# Status — 2026-12-21 05:55 UTC
 
-- **Official (CodeCrafters): 31 / 124 stages.** Core 7/7, Lists 11/11, Streams 13/13 ([runner state](logs/streams/runner-state.json)).
-- Running now: the remaining 10 extensions in course order (`scripts/run_course.sh`), starting with Transactions (#SI4).
-- `solution/` mirrors the submission repository, which already holds code for every extension. Only the stages listed above are officially passed; the rest are **independent only** (260/260 checks, Python 3.12.3, not CodeCrafters-validated).
-- Mode: autonomous until the free access ends (owner decision). Gates are confirmed by the agent in a browser window the owner signed in to.
+- **Official (CodeCrafters): 124 / 124 stages.** Core 7/7 and all 12 extensions passed `codecrafters submit`; per-extension runner state and click logs are under `logs/<extension>/`.
+- The last stage (#WS7, ACL) was confirmed at 05:53 UTC; its page shows "Your Task Completed".
+- The runner stopped three times on its own rules (paywall false positive on `SUBSCRIBE`, an independent RDB check hit by a wall-clock jump, end of course). Each stop was diagnosed, fixed and resumed. See [docs/TIMELINE.md](docs/TIMELINE.md).
+- Independent checks: 260/260 on Python 3.12.3 (not CodeCrafters-validated). Python 3.14 is still to be re-run for the extensions beyond Lists.
+- Next: documentation pass (ADRs, architecture), Loop 004 report, and an HTML deck in `docs/deck/`. The owner accepts the loop.

@@ -1,5 +1,14 @@
 # Changelog
 
+## Loop 004 — 2026-12-21
+
+- Server extended to every extension: Streams, Transactions (`MULTI`/`EXEC`/`DISCARD`/`WATCH`, `INCR`), Replication (handshake, propagation, `WAIT`), RDB loading, AOF, Pub/Sub, Sorted sets, Bitmaps, Geospatial, ACL/`AUTH`. Standard library only.
+- Independent harnesses for each extension (`tests/independent_*.py`), 260/260 checks on Python 3.12.3.
+- `scripts/run_course.sh` and `scripts/extensions.tsv`: drive the runner through every extension in course order, with all earlier harnesses as regression checks.
+- **Official: 124/124 stages** (Streams 13, Transactions 19, Replication 18, RDB 6, AOF 10, Pub/Sub 7, Sorted sets 8, Bitmaps 9, Geospatial 8, ACL 8 added this loop), 02:47–05:53 UTC.
+- Runner fixes: the paywall check reads only CodeCrafters' own messages (Pub/Sub's `SUBSCRIBE` caused a false stop); RDB harness expiry margins widened after a wall-clock jump.
+- Deviation from the mission: Streams was committed as one change, and the other ten extensions as one more, not one commit per stage.
+
 ## Loop 003 — 2026-12-21
 
 - `scripts/stage_runner.py`: checkpoint-driven, single-step official runner with an allow-list and explicit outcomes; `scripts/lists_step.sh` pins the 11 Lists stages.

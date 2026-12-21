@@ -1,0 +1,164 @@
+{
+  "steps": [
+    {
+      "utc": "2026-12-21T05:21:45Z",
+      "submit": true,
+      "stage": "zt4",
+      "title": "Respond to GEOADD (#zt4)",
+      "logs": [
+        "logs/geo/01-zt4-step1-independent.log",
+        "logs/geo/01-zt4-step1-test.log",
+        "logs/geo/01-zt4-step1-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "zt4",
+      "next_title": "Respond to GEOADD (#zt4)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#zt4 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T05:23:39Z",
+      "submit": true,
+      "stage": "ck3",
+      "title": "Validate coordinates (#ck3)",
+      "logs": [
+        "logs/geo/02-ck3-step2-independent.log",
+        "logs/geo/02-ck3-step2-test.log",
+        "logs/geo/02-ck3-step2-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "ck3",
+      "next_title": "Validate coordinates (#ck3)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#ck3 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T05:25:44Z",
+      "submit": true,
+      "stage": "tn5",
+      "title": "Store a location (#tn5)",
+      "logs": [
+        "logs/geo/03-tn5-step3-independent.log",
+        "logs/geo/03-tn5-step3-test.log",
+        "logs/geo/03-tn5-step3-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "tn5",
+      "next_title": "Store a location (#tn5)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#tn5 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T05:27:45Z",
+      "submit": true,
+      "stage": "cr3",
+      "title": "Calculate location score (#cr3)",
+      "logs": [
+        "logs/geo/04-cr3-step4-independent.log",
+        "logs/geo/04-cr3-step4-test.log",
+        "logs/geo/04-cr3-step4-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "cr3",
+      "next_title": "Calculate location score (#cr3)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#cr3 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T05:29:45Z",
+      "submit": true,
+      "stage": "xg4",
+      "title": "Respond to GEOPOS (#xg4)",
+      "logs": [
+        "logs/geo/05-xg4-step5-independent.log",
+        "logs/geo/05-xg4-step5-test.log",
+        "logs/geo/05-xg4-step5-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "xg4",
+      "next_title": "Respond to GEOPOS (#xg4)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#xg4 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T05:31:38Z",
+      "submit": true,
+      "stage": "hb5",
+      "title": "Decode coordinates (#hb5)",
+      "logs": [
+        "logs/geo/06-hb5-step6-independent.log",
+        "logs/geo/06-hb5-step6-test.log",
+        "logs/geo/06-hb5-step6-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "hb5",
+      "next_title": "Decode coordinates (#hb5)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#hb5 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T05:33:34Z",
+      "submit": true,
+      "stage": "ek6",
+      "title": "Calculate distance (#ek6)",
+      "logs": [
+        "logs/geo/07-ek6-step7-independent.log",
+        "logs/geo/07-ek6-step7-test.log",
+        "logs/geo/07-ek6-step7-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "ek6",
+      "next_title": "Calculate distance (#ek6)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#ek6 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T05:35:42Z",
+      "submit": true,
+      "stage": "rm9",
+      "title": "Search within radius (#rm9)",
+      "logs": [
+        "logs/geo/08-rm9-step8-independent.log",
+        "logs/geo/08-rm9-step8-test.log",
+        "logs/geo/08-rm9-step8-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "rm9",
+      "next_title": "Search within radius (#rm9)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#rm9 passed, but the current stage is unchanged: confirm it in the web app"
+    }
+  ]
+}

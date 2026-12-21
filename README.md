@@ -5,7 +5,7 @@
 
 **Can a structured agent method take an open, externally graded engineering challenge from an empty repo to passing stages — and prove every step?**
 
-Challenge: [CodeCrafters · Build your own Redis](https://app.codecrafters.io/courses/redis/overview) · Track: Python · Scope: the 7 core stages + the Lists extension (11 stages)
+Challenge: [CodeCrafters · Build your own Redis](https://app.codecrafters.io/courses/redis/overview) · Track: Python · Scope: the whole course, 7 core stages + 12 extensions (124 stages)
 
 [Scorecard](#scorecard) · [How it works](#how-the-benchmark-works) · [Method & limits](docs/BENCHMARK.md) · [Architecture](docs/ARCHITECTURE.md) · [Evidence](docs/EVIDENCE.md) · [Report](REPORT.md)
 
@@ -17,7 +17,25 @@ Challenge: [CodeCrafters · Build your own Redis](https://app.codecrafters.io/co
 
 Two measurements, never merged. **Official** = the CodeCrafters tester ran it on their servers. **Independent** = our own end-to-end checks; useful, but not a CodeCrafters result.
 
-**Course progress, official: 31 of 124 stages** (core 7/7, Lists 11/11, Streams 13/13). Status on 2026-12-21, 03:05 UTC; the autonomous run continues through the remaining extensions, see [STATUS.md](STATUS.md).
+**Course progress, official: 124 of 124 stages.** Every stage passed `codecrafters submit` on the CodeCrafters tester; the last one (#WS7, ACL) was confirmed at 05:53 UTC on 2026-12-21, and its page shows "Your Task Completed".
+
+### Extensions — official
+
+| Extension | Stages | Official | Run (UTC, 2026-12-21) | Evidence |
+|---|---|---|---|---|
+| Lists | 11 | 11 / 11 | 02:14–02:44 | [state](logs/lists/runner-state.json) · [clicks](logs/lists/gate-clicks.jsonl) |
+| Streams | 13 | 13 / 13 | 02:47–03:04 | [state](logs/streams/runner-state.json) · [clicks](logs/streams/gate-clicks.jsonl) |
+| Transactions | 19 | 19 / 19 | 03:07–03:35 | [state](logs/transactions/runner-state.json) · [clicks](logs/transactions/gate-clicks.jsonl) |
+| Replication | 18 | 18 / 18 | 03:36–04:04 | [state](logs/replication/runner-state.json) · [clicks](logs/replication/gate-clicks.jsonl) |
+| RDB persistence | 6 | 6 / 6 | 04:05–04:16 | [state](logs/rdb/runner-state.json) · [clicks](logs/rdb/gate-clicks.jsonl) |
+| AOF persistence | 10 | 10 / 10 | 04:16–04:33 | [state](logs/aof/runner-state.json) · [clicks](logs/aof/gate-clicks.jsonl) |
+| Pub/Sub | 7 | 7 / 7 | 04:33–04:47 | [state](logs/pubsub/runner-state.json) · [clicks](logs/pubsub/gate-clicks.jsonl) |
+| Sorted sets | 8 | 8 / 8 | 04:48–05:03 | [state](logs/zset/runner-state.json) · [clicks](logs/zset/gate-clicks.jsonl) |
+| Bitmaps | 9 | 9 / 9 | 05:03–05:21 | [state](logs/bitmaps/runner-state.json) · [clicks](logs/bitmaps/gate-clicks.jsonl) |
+| Geospatial | 8 | 8 / 8 | 05:21–05:37 | [state](logs/geo/runner-state.json) · [clicks](logs/geo/gate-clicks.jsonl) |
+| Authentication (ACL) | 8 | 8 / 8 | 05:37–05:53 | [state](logs/acl/runner-state.json) · [clicks](logs/acl/gate-clicks.jsonl) |
+
+Each step folder holds the independent regression run, the official `test` and the official `submit` output for every stage. The runner stopped three times on its own rules and was resumed after a fix: a paywall false positive on the word `SUBSCRIBE` (#MX3), an independent RDB check hit by a wall-clock jump (#HV4), and the end of the course (#WS7 has no next stage). Web-app confirmations clicked by the agent: 114.
 
 ### Core stages — 7 / 7 official
 
@@ -53,7 +71,7 @@ Every step is recorded in [`runner-state.json`](logs/lists/runner-state.json). W
 
 ### Can the whole course run unattended?
 
-**Not with the CLI alone.** The coding, the independent checks, `codecrafters test` and `codecrafters submit` all run without a person. Moving to the next stage often does not: after #MH6 passed its submit, CodeCrafters printed "Mark step as complete in your browser", and the current stage was still #MH6 minutes later. In Lists, 9 of 11 passing submits needed that confirmation. Since 02:33 UTC the owner has delegated it: they signed in to CodeCrafters in a separate browser window, and the agent clicks "Mark stage as complete" there under strict guards ([`scripts/gate_click.js`](scripts/gate_click.js)). Each click is logged and counted. The full analysis, including the free-access and queueing rules, is in [BENCHMARK § The stage gate](docs/BENCHMARK.md#the-stage-gate).
+**Not with the CLI alone.** The coding, the independent checks, `codecrafters test` and `codecrafters submit` all run without a person. Moving to the next stage often does not: after #MH6 passed its submit, CodeCrafters printed "Mark step as complete in your browser", and the current stage was still #MH6 minutes later. In Lists, 9 of 11 passing submits needed that confirmation. Since 02:33 UTC the owner has delegated it: they signed in to CodeCrafters in a separate browser window, and the agent clicks "Mark stage as complete" there under strict guards ([`scripts/gate_click.js`](scripts/gate_click.js)). Each click is logged and counted. With that delegation, the 106 stages from Streams to ACL ran in about 3 h 05 (02:47–05:53 UTC) with no person in the loop; every one of them needed the confirmation. The full analysis, including the free-access and queueing rules, is in [BENCHMARK § The stage gate](docs/BENCHMARK.md#the-stage-gate).
 
 ## What this is
 
@@ -142,7 +160,7 @@ scripts/run_independent.sh                     # stop the server first: the harn
 - [x] Official: all 7 core stages pass on the CodeCrafters tester (2026-12-21)
 - [x] Loop 003 — stage runner, Lists extension built (11/11 independent), #MH6 official
 - [x] Official: Lists extension 11/11 (2026-12-21, 02:44 UTC)
-- [ ] Autonomous run through further extensions until the free access ends (owner decision, 2026-12-21)
+- [x] Autonomous run through all 11 remaining extensions (owner decision, 2026-12-21): **124/124 official at 05:53 UTC**
 - [ ] Secret scanning with gitleaks in CI
 - [ ] Next: another extension or Benchmark 002. The owner will decide.
 

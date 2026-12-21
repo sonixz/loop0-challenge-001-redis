@@ -1,0 +1,164 @@
+{
+  "steps": [
+    {
+      "utc": "2026-12-21T05:37:29Z",
+      "submit": true,
+      "stage": "jn4",
+      "title": "Respond to ACL WHOAMI (#jn4)",
+      "logs": [
+        "logs/acl/01-jn4-step1-independent.log",
+        "logs/acl/01-jn4-step1-test.log",
+        "logs/acl/01-jn4-step1-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "jn4",
+      "next_title": "Respond to ACL WHOAMI (#jn4)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#jn4 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T05:39:31Z",
+      "submit": true,
+      "stage": "gx8",
+      "title": "Respond to ACL GETUSER (#gx8)",
+      "logs": [
+        "logs/acl/02-gx8-step2-independent.log",
+        "logs/acl/02-gx8-step2-test.log",
+        "logs/acl/02-gx8-step2-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "gx8",
+      "next_title": "Respond to ACL GETUSER (#gx8)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#gx8 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T05:41:22Z",
+      "submit": true,
+      "stage": "ql6",
+      "title": "The nopass flag (#ql6)",
+      "logs": [
+        "logs/acl/03-ql6-step3-independent.log",
+        "logs/acl/03-ql6-step3-test.log",
+        "logs/acl/03-ql6-step3-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "ql6",
+      "next_title": "The nopass flag (#ql6)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#ql6 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T05:43:30Z",
+      "submit": true,
+      "stage": "pl7",
+      "title": "The passwords property (#pl7)",
+      "logs": [
+        "logs/acl/04-pl7-step4-independent.log",
+        "logs/acl/04-pl7-step4-test.log",
+        "logs/acl/04-pl7-step4-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "pl7",
+      "next_title": "The passwords property (#pl7)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#pl7 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T05:45:27Z",
+      "submit": true,
+      "stage": "uv9",
+      "title": "Setting default user password (#uv9)",
+      "logs": [
+        "logs/acl/05-uv9-step5-independent.log",
+        "logs/acl/05-uv9-step5-test.log",
+        "logs/acl/05-uv9-step5-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "uv9",
+      "next_title": "Setting default user password (#uv9)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#uv9 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T05:47:31Z",
+      "submit": true,
+      "stage": "hz3",
+      "title": "The AUTH command (#hz3)",
+      "logs": [
+        "logs/acl/06-hz3-step6-independent.log",
+        "logs/acl/06-hz3-step6-test.log",
+        "logs/acl/06-hz3-step6-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "hz3",
+      "next_title": "The AUTH command (#hz3)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#hz3 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T05:49:34Z",
+      "submit": true,
+      "stage": "nm2",
+      "title": "Enforce authentication (#nm2)",
+      "logs": [
+        "logs/acl/07-nm2-step7-independent.log",
+        "logs/acl/07-nm2-step7-test.log",
+        "logs/acl/07-nm2-step7-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "nm2",
+      "next_title": "Enforce authentication (#nm2)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#nm2 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T05:51:34Z",
+      "submit": true,
+      "stage": "ws7",
+      "title": "Authenticate using AUTH (#ws7)",
+      "logs": [
+        "logs/acl/08-ws7-step8-independent.log",
+        "logs/acl/08-ws7-step8-test.log",
+        "logs/acl/08-ws7-step8-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "ws7",
+      "next_title": "Authenticate using AUTH (#ws7)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#ws7 passed, but the current stage is unchanged: confirm it in the web app"
+    }
+  ]
+}

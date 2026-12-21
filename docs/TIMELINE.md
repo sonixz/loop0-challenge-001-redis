@@ -24,3 +24,11 @@ The key moments of the run, in order, with evidence. All times are UTC on 2026-1
 | 18 | 02:36–02:37 | RI1 and GU5 go submit → `GATE` → agent click → next stage, without a person | [click log](../logs/lists/gate-clicks.jsonl) |
 | 19 | ~02:37 | The owner authorises autonomous progress until the free access ends | Second Brain (owner directive) |
 | 20 | 02:38–02:44 | FV6, EF1, JP1, EC3, XJ7 each go submit → `GATE` → agent click. **Lists 11/11 official; course total 18/124** | [state](../logs/lists/runner-state.json), [click log](../logs/lists/gate-clicks.jsonl) |
+| 21 | 02:47–03:04 | Streams 13/13: every stage submit → `GATE` → agent click. Course total 31/124 | [state](../logs/streams/runner-state.json) |
+| 22 | ~03:05 | Code for the ten remaining extensions pushed in one commit; its push already passes #SI4 | [README](../README.md#extensions--official) |
+| 23 | 03:07–04:33 | `run_course.sh` runs Transactions 19/19, Replication 18/18, RDB 6/6, AOF 10/10 unattended. Total 84/124 | [transactions](../logs/transactions/runner-state.json), [replication](../logs/replication/runner-state.json), [rdb](../logs/rdb/runner-state.json), [aof](../logs/aof/runner-state.json) |
+| 24 | 04:34 | **Stop 1:** #MX3 passes, but the paywall filter reads the tester's `redis-cli SUBSCRIBE` as a subscription prompt. Filter narrowed to CodeCrafters' own messages; resumed 04:35 | [test log](../logs/pubsub/01-mx3-step1-test.log) |
+| 25 | 04:35–05:15 | Pub/Sub 7/7, Sorted sets 8/8, Bitmaps 6/9 | [pubsub](../logs/pubsub/runner-state.json), [zset](../logs/zset/runner-state.json) |
+| 26 | 05:15 | **Stop 2:** an independent RDB regression check sees an expired key; the WSL wall clock had jumped back about a minute. Margins widened to an hour; resumed 05:16 | [independent log](../logs/bitmaps/) |
+| 27 | 05:16–05:53 | Bitmaps 9/9, Geospatial 8/8, ACL 8/8 | [bitmaps](../logs/bitmaps/runner-state.json), [geo](../logs/geo/runner-state.json), [acl](../logs/acl/runner-state.json) |
+| 28 | 05:53:30 | **Last click, #WS7.** The runner stops because the stage cannot move: it is the last one. The page shows "Your Task Completed". **124/124 official** | [click log](../logs/acl/gate-clicks.jsonl) |

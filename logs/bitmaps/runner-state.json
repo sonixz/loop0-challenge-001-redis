@@ -1,0 +1,196 @@
+{
+  "steps": [
+    {
+      "utc": "2026-12-21T05:03:55Z",
+      "submit": true,
+      "stage": "bq9",
+      "title": "Create a bitmap (#bq9)",
+      "logs": [
+        "logs/bitmaps/01-bq9-step1-independent.log",
+        "logs/bitmaps/01-bq9-step1-test.log",
+        "logs/bitmaps/01-bq9-step1-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "bq9",
+      "next_title": "Create a bitmap (#bq9)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#bq9 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T05:05:50Z",
+      "submit": true,
+      "stage": "qj1",
+      "title": "Retrieve a bit (#qj1)",
+      "logs": [
+        "logs/bitmaps/02-qj1-step2-independent.log",
+        "logs/bitmaps/02-qj1-step2-test.log",
+        "logs/bitmaps/02-qj1-step2-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "qj1",
+      "next_title": "Retrieve a bit (#qj1)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#qj1 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T05:07:36Z",
+      "submit": true,
+      "stage": "yj2",
+      "title": "Read a string as bits (#yj2)",
+      "logs": [
+        "logs/bitmaps/03-yj2-step3-independent.log",
+        "logs/bitmaps/03-yj2-step3-test.log",
+        "logs/bitmaps/03-yj2-step3-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "yj2",
+      "next_title": "Read a string as bits (#yj2)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#yj2 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T05:09:27Z",
+      "submit": true,
+      "stage": "pk5",
+      "title": "Read bits as a string (#pk5)",
+      "logs": [
+        "logs/bitmaps/04-pk5-step4-independent.log",
+        "logs/bitmaps/04-pk5-step4-test.log",
+        "logs/bitmaps/04-pk5-step4-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "pk5",
+      "next_title": "Read bits as a string (#pk5)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#pk5 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T05:11:29Z",
+      "submit": true,
+      "stage": "yf6",
+      "title": "Grow a bitmap (#yf6)",
+      "logs": [
+        "logs/bitmaps/05-yf6-step5-independent.log",
+        "logs/bitmaps/05-yf6-step5-test.log",
+        "logs/bitmaps/05-yf6-step5-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "yf6",
+      "next_title": "Grow a bitmap (#yf6)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#yf6 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T05:13:21Z",
+      "submit": true,
+      "stage": "nx3",
+      "title": "Count set bits (#nx3)",
+      "logs": [
+        "logs/bitmaps/06-nx3-step6-independent.log",
+        "logs/bitmaps/06-nx3-step6-test.log",
+        "logs/bitmaps/06-nx3-step6-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "nx3",
+      "next_title": "Count set bits (#nx3)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#nx3 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T05:15:20Z",
+      "submit": true,
+      "stage": "hv4",
+      "title": "AND two bitmaps (#hv4)",
+      "logs": [
+        "logs/bitmaps/07-hv4-step7-independent.log"
+      ],
+      "independent": "failed",
+      "outcome": "FAILED",
+      "reason": "independent checks failed for #hv4"
+    },
+    {
+      "utc": "2026-12-21T05:15:58Z",
+      "submit": true,
+      "stage": "hv4",
+      "title": "AND two bitmaps (#hv4)",
+      "logs": [
+        "logs/bitmaps/07-hv4-step8-independent.log",
+        "logs/bitmaps/07-hv4-step8-test.log",
+        "logs/bitmaps/07-hv4-step8-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "hv4",
+      "next_title": "AND two bitmaps (#hv4)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#hv4 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T05:17:53Z",
+      "submit": true,
+      "stage": "dk2",
+      "title": "AND bitmaps of different lengths (#dk2)",
+      "logs": [
+        "logs/bitmaps/08-dk2-step9-independent.log",
+        "logs/bitmaps/08-dk2-step9-test.log",
+        "logs/bitmaps/08-dk2-step9-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "dk2",
+      "next_title": "AND bitmaps of different lengths (#dk2)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#dk2 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T05:19:46Z",
+      "submit": true,
+      "stage": "fr8",
+      "title": "OR two bitmaps (#fr8)",
+      "logs": [
+        "logs/bitmaps/09-fr8-step10-independent.log",
+        "logs/bitmaps/09-fr8-step10-test.log",
+        "logs/bitmaps/09-fr8-step10-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "fr8",
+      "next_title": "OR two bitmaps (#fr8)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#fr8 passed, but the current stage is unchanged: confirm it in the web app"
+    }
+  ]
+}

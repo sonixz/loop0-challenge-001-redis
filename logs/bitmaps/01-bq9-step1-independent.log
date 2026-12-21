@@ -1,0 +1,238 @@
+# stage_runner · independent · stage #bq9 · utc 2026-12-21T05:03:55Z
+PASS  stage1 bind: connected to port 6379
+PASS  stage2 PING: got b'+PONG\r\n' want b'+PONG\r\n'
+PASS  stage3 PING #1 same connection: got b'+PONG\r\n' want b'+PONG\r\n'
+PASS  stage3 PING #2 same connection: got b'+PONG\r\n' want b'+PONG\r\n'
+PASS  stage3 PING #3 same connection: got b'+PONG\r\n' want b'+PONG\r\n'
+PASS  stage4 client B: got b'+PONG\r\n' want b'+PONG\r\n'
+PASS  stage4 client A: got b'+PONG\r\n' want b'+PONG\r\n'
+PASS  stage4 5 concurrent clients
+PASS  stage5 ECHO: got b'$8\r\nugwetsqe\r\n' want b'$8\r\nugwetsqe\r\n'
+PASS  stage5 ECHO case-insensitive: got b'$3\r\nhey\r\n' want b'$3\r\nhey\r\n'
+PASS  stage6 SET: got b'+OK\r\n' want b'+OK\r\n'
+PASS  stage6 GET: got b'$8\r\ndjjhemvh\r\n' want b'$8\r\ndjjhemvh\r\n'
+PASS  stage6 GET missing: got b'$-1\r\n' want b'$-1\r\n'
+PASS  stage7 SET PX 100: got b'+OK\r\n' want b'+OK\r\n'
+PASS  stage7 GET before expiry: got b'$8\r\nqhxljtmj\r\n' want b'$8\r\nqhxljtmj\r\n'
+PASS  stage7 GET after expiry: got b'$-1\r\n' want b'$-1\r\n'
+PASS  stage7 SET EX 10 still present: got b'$1\r\nx\r\n' want b'$1\r\nx\r\n'
+SUMMARY independent (not CodeCrafters-validated): 7/7 stages passed (python 3.12.3, Linux)
+PASS  mh6 RPUSH new list: got 1 want 1
+PASS  tn7 RPUSH first: got 1 want 1
+PASS  tn7 RPUSH append: got 2 want 2
+PASS  lx4 RPUSH 3 elements: got 3 want 3
+PASS  lx4 RPUSH 2 more: got 5 want 5
+PASS  sf6 LRANGE 0 1: got ['a', 'b'] want ['a', 'b']
+PASS  sf6 LRANGE 2 4: got ['c', 'd', 'e'] want ['c', 'd', 'e']
+PASS  sf6 LRANGE stop past end: got ['b', 'c', 'd', 'e'] want ['b', 'c', 'd', 'e']
+PASS  sf6 LRANGE start past end: got [] want []
+PASS  sf6 LRANGE start > stop: got [] want []
+PASS  sf6 LRANGE missing list: got [] want []
+PASS  ri1 LRANGE -2 -1: got ['d', 'e'] want ['d', 'e']
+PASS  ri1 LRANGE 0 -3: got ['a', 'b', 'c'] want ['a', 'b', 'c']
+PASS  ri1 LRANGE 2 -1: got ['c', 'd', 'e'] want ['c', 'd', 'e']
+PASS  ri1 LRANGE -6 1 (clamped): got ['a', 'b'] want ['a', 'b']
+PASS  ri1 LRANGE -9 -7 (both out): got [] want []
+PASS  gu5 LPUSH c: got 1 want 1
+PASS  gu5 LPUSH b a: got 3 want 3
+PASS  gu5 LRANGE order: got ['a', 'b', 'c'] want ['a', 'b', 'c']
+PASS  fv6 LLEN: got 5 want 5
+PASS  fv6 LLEN missing: got 0 want 0
+PASS  ef1 LPOP: got 'one' want 'one'
+PASS  ef1 LRANGE rest: got ['two', 'three', 'four', 'five'] want ['two', 'three', 'four', 'five']
+PASS  ef1 LPOP missing: got None want None
+PASS  jp1 LPOP 2: got ['one', 'two'] want ['one', 'two']
+PASS  jp1 LRANGE rest: got ['three', 'four', 'five'] want ['three', 'four', 'five']
+PASS  jp1 LPOP more than length: got ['three', 'four', 'five'] want ['three', 'four', 'five']
+PASS  ec3 RPUSH while blocked: got 1 want 1
+PASS  ec3 BLPOP unblocks: got ['tcfnnnfr', 'foo'] want ['tcfnnnfr', 'foo']
+PASS  ec3 first waiter served: got ['yrkiwyqn', 'x'] want ['yrkiwyqn', 'x']
+PASS  ec3 second waiter still blocked: got 'still blocked' want 'still blocked'
+PASS  xj7 BLPOP 0.1 times out with null array: got None want None
+PASS  xj7 timeout honoured (0.1-1.0 s): got True want True
+PASS  xj7 push before timeout: got ['uwxlqjny', 'foo'] want ['uwxlqjny', 'foo']
+SUMMARY independent lists (not CodeCrafters-validated): stages mh6..xj7 all passed (34/34 checks, python 3.12.3, Linux)
+PASS  cc3 TYPE string: got 'string' want 'string'
+PASS  cc3 TYPE missing: got 'none' want 'none'
+PASS  cc3 TYPE list (extra): got 'list' want 'list'
+PASS  cf6 XADD explicit id: got '0-1' want '0-1'
+PASS  cf6 TYPE stream: got 'stream' want 'stream'
+PASS  cf6 GET on stream is WRONGTYPE (extra): got True want True
+PASS  hq8 XADD 1-1: got '1-1' want '1-1'
+PASS  hq8 XADD 1-2: got '1-2' want '1-2'
+PASS  hq8 equal id rejected: got 'error: ERR The ID specified in XADD is equal or smaller than the target stream top item' want 'error: ERR The ID specified in XADD is equal or smaller than the target stream top item'
+PASS  hq8 smaller ms rejected: got 'error: ERR The ID specified in XADD is equal or smaller than the target stream top item' want 'error: ERR The ID specified in XADD is equal or smaller than the target stream top item'
+PASS  hq8 0-0 rejected: got 'error: ERR The ID specified in XADD must be greater than 0-0' want 'error: ERR The ID specified in XADD must be greater than 0-0'
+PASS  hq8 0-0 on a new key rejected: got 'error: ERR The ID specified in XADD must be greater than 0-0' want 'error: ERR The ID specified in XADD must be greater than 0-0'
+PASS  hq8 rejected XADD creates no key: got 'none' want 'none'
+PASS  yh3 0-* on empty stream: got '0-1' want '0-1'
+PASS  yh3 5-* first: got '5-0' want '5-0'
+PASS  yh3 5-* again: got '5-1' want '5-1'
+PASS  xu6 * uses current time in ms: got True want True
+PASS  xu6 * sequence 0: got '0' want '0'
+PASS  zx1 XRANGE 0-2 0-3: got [['0-2', ['bar', 'baz']], ['0-3', ['baz', 'foo']]] want [['0-2', ['bar', 'baz']], ['0-3', ['baz', 'foo']]]
+PASS  zx1 XRANGE without sequence: got [['0-1', ['foo', 'bar']], ['0-2', ['bar', 'baz']], ['0-3', ['baz', 'foo']]] want [['0-1', ['foo', 'bar']], ['0-2', ['bar', 'baz']], ['0-3', ['baz', 'foo']]]
+PASS  yp1 XRANGE - 0-2: got [['0-1', ['foo', 'bar']], ['0-2', ['bar', 'baz']]] want [['0-1', ['foo', 'bar']], ['0-2', ['bar', 'baz']]]
+PASS  fs1 XRANGE 0-2 +: got [['0-2', ['bar', 'baz']], ['0-3', ['baz', 'foo']]] want [['0-2', ['bar', 'baz']], ['0-3', ['baz', 'foo']]]
+PASS  um0 XREAD one stream: got [['cmujupqn', [['0-1', ['temperature', '96']]]]] want [['cmujupqn', [['0-1', ['temperature', '96']]]]]
+PASS  um0 XREAD exclusive: got None want None
+PASS  ru9 XREAD two streams in order: got [['nwhhspzc', [['0-1', ['temperature', '95']]]], ['htxppngf', [['0-2', ['humidity', '97']]]]] want [['nwhhspzc', [['0-1', ['temperature', '95']]]], ['htxppngf', [['0-2', ['humidity', '97']]]]]
+PASS  bs1 blocked XREAD gets the new entry: got [['ybjozrus', [['0-2', ['temperature', '95']]]]] want [['ybjozrus', [['0-2', ['temperature', '95']]]]]
+PASS  bs1 timeout gives null array: got None want None
+PASS  bs1 timeout honoured (0.9-2.0 s): got True want True
+PASS  hw1 BLOCK 0 still blocked after 1 s: got 'still blocked' want 'still blocked'
+PASS  hw1 BLOCK 0 then entry: got [['geatcrua', [['0-2', ['temperature', '95']]]]] want [['geatcrua', [['0-2', ['temperature', '95']]]]]
+PASS  xu1 $ returns only the new entry: got [['hkqrxrwy', [['0-2', ['temperature', '95']]]]] want [['hkqrxrwy', [['0-2', ['temperature', '95']]]]]
+PASS  xu1 $ with timeout gives null array: got None want None
+SUMMARY independent streams (not CodeCrafters-validated): stages cc3..xu1 all passed (32/32 checks, python 3.12.3, Linux)
+PASS  si4 INCR existing: got 42 want 42
+PASS  si4 value stored as string: got '42' want '42'
+PASS  lz8 INCR missing: got 1 want 1
+PASS  mk1 INCR non-integer: got 'error: ERR value is not an integer or out of range' want 'error: ERR value is not an integer or out of range'
+PASS  pn0 MULTI: got 'OK' want 'OK'
+PASS  lo4 EXEC without MULTI: got 'error: ERR EXEC without MULTI' want 'error: ERR EXEC without MULTI'
+PASS  we1 empty EXEC: got [] want []
+PASS  we1 second EXEC: got 'error: ERR EXEC without MULTI' want 'error: ERR EXEC without MULTI'
+PASS  rs9 SET queued: got 'QUEUED' want 'QUEUED'
+PASS  rs9 INCR queued: got 'QUEUED' want 'QUEUED'
+PASS  rs9 not executed yet: got None want None
+PASS  fy6 EXEC replies: got ['OK', 7, 1, '1'] want ['OK', 7, 1, '1']
+PASS  fy6 effect visible: got '7' want '7'
+PASS  rl9 DISCARD: got 'OK' want 'OK'
+PASS  rl9 nothing applied: got None want None
+PASS  rl9 DISCARD without MULTI: got 'error: ERR DISCARD without MULTI' want 'error: ERR DISCARD without MULTI'
+PASS  sg9 EXEC continues after a failing command: got ['error: ERR value is not an integer or out of range', 42] want ['error: ERR value is not an integer or out of range', 42]
+PASS  sg9 foo unchanged: got 'abc' want 'abc'
+PASS  sg9 bar incremented: got '42' want '42'
+PASS  jf8 MULTI: got 'OK' want 'OK'
+PASS  jf8 INCR queued: got 'QUEUED' want 'QUEUED'
+PASS  jf8 MULTI: got 'OK' want 'OK'
+PASS  jf8 INCR queued: got 'QUEUED' want 'QUEUED'
+PASS  jf8 MULTI: got 'OK' want 'OK'
+PASS  jf8 INCR queued: got 'QUEUED' want 'QUEUED'
+PASS  jf8 EXEC 1: got [1] want [1]
+PASS  jf8 EXEC 2: got [2] want [2]
+PASS  jf8 EXEC 3: got [3] want [3]
+PASS  jb7 WATCH: got 'OK' want 'OK'
+PASS  jq9 WATCH inside MULTI: got 'error: ERR WATCH inside MULTI is not allowed'
+PASS  mh8 watched key changed EXEC: got None want None
+PASS  mh8 watched key changed bar: got '200' want '200'
+PASS  mh8 other key changed EXEC: got ['OK'] want ['OK']
+PASS  mh8 other key changed bar: got '300' want '300'
+PASS  mh8 same value rewritten aborts: got None want None
+PASS  fp0 one of two watched keys changed EXEC: got None want None
+PASS  fp0 one of two watched keys changed bar: got '200' want '200'
+PASS  uo9 missing watched key created EXEC: got None want None
+PASS  uo9 missing watched key created bar: got '200' want '200'
+PASS  bn1 UNWATCH: got 'OK' want 'OK'
+PASS  bn1 EXEC after UNWATCH: got ['OK'] want ['OK']
+PASS  bn1 write applied: got '400' want '400'
+PASS  bn1 UNWATCH with nothing watched: got 'OK' want 'OK'
+PASS  fn4 first EXEC aborts EXEC: got None want None
+PASS  fn4 first EXEC aborts bar: got '200' want '200'
+PASS  fn4 second EXEC succeeds: got ['OK'] want ['OK']
+PASS  fn4 write applied: got '300' want '300'
+PASS  hq1 DISCARD: got 'OK' want 'OK'
+PASS  hq1 EXEC after DISCARD: got ['OK'] want ['OK']
+PASS  hq1 write applied: got '300' want '300'
+SUMMARY independent transactions (not CodeCrafters-validated): stages si4..hq1 all passed (50/50 checks, python 3.12.3, Linux)
+PASS  bw1 listens on --port: got '+PONG' want '+PONG'
+PASS  ye5 role:master: got True want True
+PASS  xc1 master_replid 40 alphanumerics: got True want True
+PASS  xc1 master_repl_offset:0: got True want True
+PASS  hc6 role:slave: got True want True
+PASS  gl7 PING: got ['PING'] want ['PING']
+PASS  eh4 REPLCONF listening-port: got ['REPLCONF', 'listening-port', '6394'] want ['REPLCONF', 'listening-port', '6394']
+PASS  eh4 REPLCONF capa psync2: got ['REPLCONF', 'capa', 'psync2'] want ['REPLCONF', 'capa', 'psync2']
+PASS  ju6 PSYNC ? -1: got ['PSYNC', '?', '-1'] want ['PSYNC', '?', '-1']
+PASS  yg4 replica applied SET foo: got '1' want '1'
+PASS  yg4 replica applied SET baz: got '3' want '3'
+PASS  yg4 replica sent no replies: got b'' want b''
+PASS  xv6 GETACK -> ACK 0: got ['REPLCONF', 'ACK', '0'] want ['REPLCONF', 'ACK', '0']
+PASS  yd3 ACK 51 after PING: got ['REPLCONF', 'ACK', '51'] want ['REPLCONF', 'ACK', '51']
+PASS  yd3 ACK 146 after two SETs: got ['REPLCONF', 'ACK', '146'] want ['REPLCONF', 'ACK', '146']
+PASS  fj0 PING: got '+PONG' want '+PONG'
+PASS  fj0 REPLCONF listening-port: got '+OK' want '+OK'
+PASS  fj0 REPLCONF capa: got '+OK' want '+OK'
+PASS  vm3 FULLRESYNC <40-char id> 0: got True want True
+PASS  cf8 RDB starts with REDIS and ends with EOF+checksum: got True want True
+PASS  zn8/hd5 replica 1 got SETs in order: got [['SET', 'foo', '1'], ['SET', 'bar', '2'], ['SET', 'baz', '3']] want [['SET', 'foo', '1'], ['SET', 'bar', '2'], ['SET', 'baz', '3']]
+PASS  zn8/hd5 replica 2 got SETs in order: got [['SET', 'foo', '1'], ['SET', 'bar', '2'], ['SET', 'baz', '3']] want [['SET', 'foo', '1'], ['SET', 'bar', '2'], ['SET', 'baz', '3']]
+PASS  zn8/hd5 replica 3 got SETs in order: got [['SET', 'foo', '1'], ['SET', 'bar', '2'], ['SET', 'baz', '3']] want [['SET', 'foo', '1'], ['SET', 'bar', '2'], ['SET', 'baz', '3']]
+PASS  my8 WAIT 0 60000 with no replicas: got 0 want 0
+PASS  my8 returns immediately: got True want True
+PASS  tu8 WAIT 3 500 -> 4: got 4 want 4
+PASS  tu8 WAIT 9 500 -> 4: got 4 want 4
+PASS  na2 WAIT 2 500 -> 2 acknowledged: got 2 want 2
+PASS  na2 returned before the timeout: got True want True
+PASS  na2 WAIT 3 300 with no acks -> 0 after timeout: got 0 want 0
+PASS  na2 waited about 300 ms: got True want True
+SUMMARY independent replication (not CodeCrafters-validated): stages bw1..na2 all passed (31/31 checks, python 3.12.3, Linux)
+PASS  zg5 CONFIG GET dir: got ['dir', '/tmp/rdb-check-dibavwro'] want ['dir', '/tmp/rdb-check-dibavwro']
+PASS  zg5 CONFIG GET dbfilename: got ['dbfilename', 'missing.rdb'] want ['dbfilename', 'missing.rdb']
+PASS  jz6 missing file means empty: got [] want []
+PASS  jz6 KEYS * one key: got ['foo'] want ['foo']
+PASS  gc6 GET value: got 'bar' want 'bar'
+PASS  jw4 KEYS * several keys: got ['apple', 'banana', 'grape'] want ['apple', 'banana', 'grape']
+PASS  dq3 GET each value: got ['red', 'yellow', 'purple'] want ['red', 'yellow', 'purple']
+PASS  sm4 expired key is null: got None want None
+PASS  sm4 future key readable: got 'here' want 'here'
+PASS  sm4 key without expiry: got 'kept' want 'kept'
+SUMMARY independent rdb (not CodeCrafters-validated): stages zg5..sm4 all passed (10/10 checks, python 3.12.3, Linux)
+PASS  uj3 dir defaults to the working directory: got ['dir', '/tmp/aof-cwd-0jgmwbal'] want ['dir', '/tmp/aof-cwd-0jgmwbal']
+PASS  uj3 defaults: got ['no', 'appendonlydir', 'appendonly.aof', 'everysec'] want ['no', 'appendonlydir', 'appendonly.aof', 'everysec']
+PASS  uj3 no directory without appendonly: got False want False
+PASS  vd9 values from flags: got ['/tmp/aof-fhig9o73', 'yes', 'adir', 'log.aof', 'always'] want ['/tmp/aof-fhig9o73', 'yes', 'adir', 'log.aof', 'always']
+PASS  fm0 directory created: got True want True
+PASS  dw4 empty incr file: got b'' want b''
+PASS  pb9 manifest: got 'file log.aof.1.incr.aof seq 1 type i\n' want 'file log.aof.1.incr.aof seq 1 type i\n'
+PASS  dc8 SET written to the file named in the manifest: got b'*3\r\n$3\r\nSET\r\n$3\r\nfoo\r\n$3\r\n100\r\n' want b'*3\r\n$3\r\nSET\r\n$3\r\nfoo\r\n$3\r\n100\r\n'
+PASS  fi1/ep6 only writes, in order: got b'*3\r\n$3\r\nSET\r\n$3\r\nfoo\r\n$3\r\n100\r\n*3\r\n$3\r\nSET\r\n$3\r\nbar\r\n$3\r\n200\r\n*3\r\n$3\r\nSET\r\n$3\r\nbaz\r\n$3\r\n300\r\n' want b'*3\r\n$3\r\nSET\r\n$3\r\nfoo\r\n$3\r\n100\r\n*3\r\n$3\r\nSET\r\n$3\r\nbar\r\n$3\r\n200\r\n*3\r\n$3\r\nSET\r\n$3\r\nbaz\r\n$3\r\n300\r\n'
+PASS  xz2/kn2 replayed after restart: got ['100', '200', '300'] want ['100', '200', '300']
+SUMMARY independent aof (not CodeCrafters-validated): stages uj3..kn2 all passed (10/10 checks, python 3.12.3, Linux)
+PASS  mx3 SUBSCRIBE: got ['subscribe', 'foo', 1] want ['subscribe', 'foo', 1]
+PASS  zc8 second channel: got ['subscribe', 'baz', 2] want ['subscribe', 'baz', 2]
+PASS  zc8 same channel again: got ['subscribe', 'baz', 2] want ['subscribe', 'baz', 2]
+PASS  zc8 count is per client: got ['subscribe', 'foo', 1] want ['subscribe', 'foo', 1]
+PASS  aw8 SET refused in subscribed mode: got "-ERR Can't execute 'set': only (P|S)SUBSCRIBE / (P|S)UNSUBSCRIBE / PING / QUIT / RESET are allowed in this context"
+PASS  aw8 ECHO refused: got "-ERR Can't execute 'echo': only (P|S)SUBSCRIBE / (P|S)UNSUBSCRIBE / PING / QUIT / RESET are allowed in this context"
+PASS  lf1 PING in subscribed mode: got ['pong', ''] want ['pong', '']
+PASS  lf1 PING elsewhere: got '+PONG' want '+PONG'
+PASS  hf2 PUBLISH counts subscribers: got 2 want 2
+PASS  hf2 PUBLISH to bar: got 1 want 1
+PASS  dn4 a got foo: got ['message', 'foo', 'hello'] want ['message', 'foo', 'hello']
+PASS  dn4 b got foo: got ['message', 'foo', 'hello'] want ['message', 'foo', 'hello']
+PASS  dn4 c got bar: got ['message', 'bar', 'world'] want ['message', 'bar', 'world']
+PASS  dn4 a did not get bar: got 'nothing' want 'nothing'
+PASS  ze9 UNSUBSCRIBE: got ['unsubscribe', 'foo', 1] want ['unsubscribe', 'foo', 1]
+PASS  ze9 unsubscribed client gets nothing: got 'nothing' want 'nothing'
+PASS  ze9 other subscriber still gets it: got ['message', 'foo', 'after'] want ['message', 'foo', 'after']
+SUMMARY independent pubsub (not CodeCrafters-validated): stages mx3..ze9 all passed (17/17 checks, python 3.12.3, Linux)
+PASS  ct1 ZADD new: got 1 want 1
+PASS  hf1 ZADD second member: got 2 want 2
+PASS  hf1 ZADD update: got 0 want 0
+PASS  lg6 ranks: got [0, 1, 2, 3, 4] want [0, 1, 2, 3, 4]
+PASS  lg6 missing member: got None want None
+PASS  lg6 missing key: got None want None
+PASS  ic1 ZRANGE 2 4: got ['paz', 'bar', 'foo'] want ['paz', 'bar', 'foo']
+PASS  ic1 ZRANGE beyond end: got ['bar', 'foo'] want ['bar', 'foo']
+PASS  ic1 ZRANGE start > stop: got [] want []
+PASS  ic1 ZRANGE missing key: got [] want []
+PASS  bj4 ZRANGE 2 -1: got ['paz', 'bar', 'baz'] want ['paz', 'bar', 'baz']
+PASS  bj4 ZRANGE -2 -1: got ['bar', 'baz'] want ['bar', 'baz']
+PASS  bj4 ZRANGE -10 0: got ['foo'] want ['foo']
+PASS  kn4 ZCARD: got 4 want 4
+PASS  kn4 ZCARD after update: got 4 want 4
+PASS  kn4 ZCARD missing: got 0 want 0
+PASS  gd7 ZSCORE: got '30.1' want '30.1'
+PASS  gd7 ZSCORE updated: got '100.99' want '100.99'
+PASS  gd7 ZSCORE missing member: got None want None
+PASS  gd7 ZSCORE missing key: got None want None
+PASS  sq7 ZREM: got 1 want 1
+PASS  sq7 remaining: got ['bar', 'foo'] want ['bar', 'foo']
+PASS  sq7 ZREM missing: got 0 want 0
+PASS  sq7 TYPE zset (extra): got '+zset' want '+zset'
+SUMMARY independent sorted sets (not CodeCrafters-validated): stages ct1..sq7 all passed (24/24 checks, python 3.12.3, Linux)
+PASS  bq9 SETBIT returns old bit: got 0 want 0
+PASS  bq9 SETBIT again returns 1: got 1 want 1
+SUMMARY independent bitmaps (not CodeCrafters-validated): stages bq9..bq9 all passed (2/2 checks, python 3.12.3, Linux)
