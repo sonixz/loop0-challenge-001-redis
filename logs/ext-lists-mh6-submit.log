@@ -1,0 +1,21 @@
+# CodeCrafters CLI v54 · mode: submit  · commit: feca5f4 · utc: 2026-12-21T01:55:32Z
+Submitting changes (commit: 14b7603)...
+
+⏳ Turbo test runners busy. You are in queue.
+
+Upgrade to skip the wait: https://codecrafters.io/turbo
+
+Running tests on your code. Logs should appear shortly...
+
+[compile] Moved ./.codecrafters/run.sh → ./your_program.sh
+[compile] Compilation successful.
+
+[tester::#MH6] Running tests for Stage #MH6 (Lists - Create a list)
+[tester::#MH6] $ ./your_program.sh
+[tester::#MH6] [client] $ redis-cli RPUSH apple strawberry
+[tester::#MH6] Expected integer, found error
+[tester::#MH6] Test failed
+
+View our article on debugging test failures: https://codecrafters.io/debug
+
+# exit: 0

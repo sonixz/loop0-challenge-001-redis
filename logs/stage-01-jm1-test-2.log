@@ -1,0 +1,22 @@
+# CodeCrafters CLI v54 · mode: test  · commit: 9c66475 · utc: 2026-12-21T01:51:51Z
+Initiating test run...
+
+⚡ This is a turbo test run. https://codecrafters.io/turbo
+
+Running tests on your code. Logs should appear shortly...
+
+[compile] Moved ./.codecrafters/run.sh → ./your_program.sh
+[compile] Compilation successful.
+
+[tester::#JM1] Running tests for Stage #JM1 (Bind to a port)
+[tester::#JM1] $ ./your_program.sh
+[tester::#JM1] Connecting to port 6379...
+[tester::#JM1] Test passed.
+
+Test passed. Congrats!
+
+Submit your changes to move to the next step:
+
+$ codecrafters submit
+
+# exit: 0

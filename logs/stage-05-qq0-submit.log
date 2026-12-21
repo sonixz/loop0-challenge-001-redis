@@ -1,0 +1,58 @@
+# CodeCrafters CLI v54 · mode: submit  · commit: 4414e13 · utc: 2026-12-21T01:54:47Z
+Submitting changes (commit: feca5f4)...
+
+⚡ This is a turbo test run. https://codecrafters.io/turbo
+
+Running tests on your code. Logs should appear shortly...
+
+[compile] Moved ./.codecrafters/run.sh → ./your_program.sh
+[compile] Compilation successful.
+
+[tester::#QQ0] Running tests for Stage #QQ0 (Implement the ECHO command)
+[tester::#QQ0] $ ./your_program.sh
+[tester::#QQ0] [client] $ redis-cli ECHO apple
+[tester::#QQ0] [client] ✔︎ Received "apple"
+[tester::#QQ0] Test passed.
+
+[tester::#ZU2] Running tests for Stage #ZU2 (Handle concurrent clients)
+[tester::#ZU2] $ ./your_program.sh
+[tester::#ZU2] [client-1] $ redis-cli PING
+[tester::#ZU2] [client-1] ✔︎ Received "PONG"
+[tester::#ZU2] [client-2] $ redis-cli PING
+[tester::#ZU2] [client-2] ✔︎ Received "PONG"
+[tester::#ZU2] [client-1] > PING
+[tester::#ZU2] [client-1] ✔︎ Received "PONG"
+[tester::#ZU2] [client-1] > PING
+[tester::#ZU2] [client-1] ✔︎ Received "PONG"
+[tester::#ZU2] [client-2] > PING
+[tester::#ZU2] [client-2] ✔︎ Received "PONG"
+[tester::#ZU2] [client-3] $ redis-cli PING
+[tester::#ZU2] [client-3] ✔︎ Received "PONG"
+[tester::#ZU2] Test passed.
+
+[tester::#WY1] Running tests for Stage #WY1 (Respond to multiple PINGs)
+[tester::#WY1] $ ./your_program.sh
+[tester::#WY1] [client-1] $ redis-cli PING
+[tester::#WY1] [client-1] ✔︎ Received "PONG"
+[tester::#WY1] [client-1] > PING
+[tester::#WY1] [client-1] ✔︎ Received "PONG"
+[tester::#WY1] [client-1] > PING
+[tester::#WY1] [client-1] ✔︎ Received "PONG"
+[tester::#WY1] Test passed.
+
+[tester::#RG2] Running tests for Stage #RG2 (Respond to PING)
+[tester::#RG2] $ ./your_program.sh
+[tester::#RG2] [client] $ redis-cli PING
+[tester::#RG2] [client] ✔︎ Received "PONG"
+[tester::#RG2] Test passed.
+
+[tester::#JM1] Running tests for Stage #JM1 (Bind to a port)
+[tester::#JM1] $ ./your_program.sh
+[tester::#JM1] Connecting to port 6379...
+[tester::#JM1] Test passed.
+
+Test passed. Congrats!
+
+Mark step as complete in your browser.
+
+# exit: 0
