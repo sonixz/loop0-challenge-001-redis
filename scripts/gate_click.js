@@ -23,7 +23,7 @@ const log = (o) => fs.appendFileSync(logFile, JSON.stringify({ utc: new Date().t
   if (m) { log({ action: 'none', reason: `paywall wording: ${m[0]}` }); console.log(`BLOCKED: page mentions "${m[0]}"`); process.exit(2); }
   await button.click();
   await page.waitForTimeout(4000);
-  await page.screenshot({ path: `gate-${slug}.png` });
+  if (process.env.GATE_SHOTS) await page.screenshot({ path: `${process.env.GATE_SHOTS}/gate-${slug}.png` });
   log({ action: 'clicked "Mark stage as complete"', url_path: want });
   console.log(`CLICKED: Mark stage as complete on #${slug}`);
   process.exit(0);

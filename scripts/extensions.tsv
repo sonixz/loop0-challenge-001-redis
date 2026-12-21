@@ -1,0 +1,11 @@
+# name	harness	stages (course order)
+streams	independent_streams	cc3,cf6,hq8,yh3,xu6,zx1,yp1,fs1,um0,ru9,bs1,hw1,xu1
+transactions	independent_transactions	si4,lz8,mk1,pn0,lo4,we1,rs9,fy6,rl9,sg9,jf8,jb7,jq9,mh8,fp0,uo9,bn1,fn4,hq1
+replication	independent_replication	bw1,ye5,hc6,xc1,gl7,eh4,ju6,fj0,vm3,cf8,zn8,hd5,yg4,xv6,yd3,my8,tu8,na2
+rdb	independent_rdb	zg5,jz6,gc6,jw4,dq3,sm4
+aof	independent_aof	uj3,vd9,fm0,dw4,pb9,dc8,fi1,ep6,xz2,kn2
+pubsub	independent_pubsub	mx3,zc8,aw8,lf1,hf2,dn4,ze9
+zset	independent_zset	ct1,hf1,lg6,ic1,bj4,kn4,gd7,sq7
+bitmaps	independent_bitmaps	bq9,qj1,yj2,pk5,yf6,nx3,hv4,dk2,fr8
+geo	independent_geo	zt4,ck3,tn5,cr3,xg4,hb5,ek6,rm9
+acl	independent_acl	jn4,gx8,ql6,pl7,uv9,hz3,nm2,ws7

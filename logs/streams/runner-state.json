@@ -1,0 +1,264 @@
+{
+  "steps": [
+    {
+      "utc": "2026-12-21T02:47:45Z",
+      "submit": true,
+      "stage": "cc3",
+      "title": "The TYPE command (#cc3)",
+      "logs": [
+        "logs/streams/01-cc3-step1-independent.log",
+        "logs/streams/01-cc3-step1-test.log",
+        "logs/streams/01-cc3-step1-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "cc3",
+      "next_title": "The TYPE command (#cc3)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#cc3 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T02:48:53Z",
+      "submit": true,
+      "stage": "cf6",
+      "title": "Create a stream (#cf6)",
+      "logs": [
+        "logs/streams/02-cf6-step2-independent.log",
+        "logs/streams/02-cf6-step2-test.log",
+        "logs/streams/02-cf6-step2-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "cf6",
+      "next_title": "Create a stream (#cf6)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#cf6 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T02:50:11Z",
+      "submit": true,
+      "stage": "hq8",
+      "title": "Validating entry IDs (#hq8)",
+      "logs": [
+        "logs/streams/03-hq8-step3-independent.log",
+        "logs/streams/03-hq8-step3-test.log",
+        "logs/streams/03-hq8-step3-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "hq8",
+      "next_title": "Validating entry IDs (#hq8)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#hq8 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T02:51:30Z",
+      "submit": true,
+      "stage": "yh3",
+      "title": "Partially auto-generated IDs (#yh3)",
+      "logs": [
+        "logs/streams/04-yh3-step4-independent.log",
+        "logs/streams/04-yh3-step4-test.log",
+        "logs/streams/04-yh3-step4-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "yh3",
+      "next_title": "Partially auto-generated IDs (#yh3)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#yh3 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T02:52:53Z",
+      "submit": true,
+      "stage": "xu6",
+      "title": "Fully auto-generated IDs (#xu6)",
+      "logs": [
+        "logs/streams/05-xu6-step5-independent.log",
+        "logs/streams/05-xu6-step5-test.log",
+        "logs/streams/05-xu6-step5-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "xu6",
+      "next_title": "Fully auto-generated IDs (#xu6)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#xu6 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T02:54:12Z",
+      "submit": true,
+      "stage": "zx1",
+      "title": "Query entries from stream (#zx1)",
+      "logs": [
+        "logs/streams/06-zx1-step6-independent.log",
+        "logs/streams/06-zx1-step6-test.log",
+        "logs/streams/06-zx1-step6-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "zx1",
+      "next_title": "Query entries from stream (#zx1)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#zx1 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T02:55:26Z",
+      "submit": true,
+      "stage": "yp1",
+      "title": "Query with - (#yp1)",
+      "logs": [
+        "logs/streams/07-yp1-step7-independent.log",
+        "logs/streams/07-yp1-step7-test.log",
+        "logs/streams/07-yp1-step7-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "yp1",
+      "next_title": "Query with - (#yp1)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#yp1 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T02:56:40Z",
+      "submit": true,
+      "stage": "fs1",
+      "title": "Query with + (#fs1)",
+      "logs": [
+        "logs/streams/08-fs1-step8-independent.log",
+        "logs/streams/08-fs1-step8-test.log",
+        "logs/streams/08-fs1-step8-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "fs1",
+      "next_title": "Query with + (#fs1)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#fs1 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T02:57:58Z",
+      "submit": true,
+      "stage": "um0",
+      "title": "Query single stream using XREAD (#um0)",
+      "logs": [
+        "logs/streams/09-um0-step9-independent.log",
+        "logs/streams/09-um0-step9-test.log",
+        "logs/streams/09-um0-step9-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "um0",
+      "next_title": "Query single stream using XREAD (#um0)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#um0 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T02:59:11Z",
+      "submit": true,
+      "stage": "ru9",
+      "title": "Query multiple streams using XREAD (#ru9)",
+      "logs": [
+        "logs/streams/10-ru9-step10-independent.log",
+        "logs/streams/10-ru9-step10-test.log",
+        "logs/streams/10-ru9-step10-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "ru9",
+      "next_title": "Query multiple streams using XREAD (#ru9)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#ru9 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T03:00:35Z",
+      "submit": true,
+      "stage": "bs1",
+      "title": "Blocking reads (#bs1)",
+      "logs": [
+        "logs/streams/11-bs1-step11-independent.log",
+        "logs/streams/11-bs1-step11-test.log",
+        "logs/streams/11-bs1-step11-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "bs1",
+      "next_title": "Blocking reads (#bs1)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#bs1 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T03:01:58Z",
+      "submit": true,
+      "stage": "hw1",
+      "title": "Blocking reads without timeout (#hw1)",
+      "logs": [
+        "logs/streams/12-hw1-step12-independent.log",
+        "logs/streams/12-hw1-step12-test.log",
+        "logs/streams/12-hw1-step12-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "hw1",
+      "next_title": "Blocking reads without timeout (#hw1)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#hw1 passed, but the current stage is unchanged: confirm it in the web app"
+    },
+    {
+      "utc": "2026-12-21T03:03:10Z",
+      "submit": true,
+      "stage": "xu1",
+      "title": "Blocking reads using $ (#xu1)",
+      "logs": [
+        "logs/streams/13-xu1-step13-independent.log",
+        "logs/streams/13-xu1-step13-test.log",
+        "logs/streams/13-xu1-step13-submit.log"
+      ],
+      "independent": "passed",
+      "official_test": "passed",
+      "queued": true,
+      "official_submit": "passed",
+      "next_stage": "xu1",
+      "next_title": "Blocking reads using $ (#xu1)",
+      "advanced_without_browser": false,
+      "outcome": "GATE",
+      "reason": "#xu1 passed, but the current stage is unchanged: confirm it in the web app"
+    }
+  ]
+}

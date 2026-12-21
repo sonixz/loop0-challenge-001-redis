@@ -17,7 +17,7 @@ Challenge: [CodeCrafters · Build your own Redis](https://app.codecrafters.io/co
 
 Two measurements, never merged. **Official** = the CodeCrafters tester ran it on their servers. **Independent** = our own end-to-end checks; useful, but not a CodeCrafters result.
 
-**Course progress, official: 18 of 124 stages** (core 7/7, Lists 11/11). Status on 2026-12-21, 02:44 UTC.
+**Course progress, official: 31 of 124 stages** (core 7/7, Lists 11/11, Streams 13/13). Status on 2026-12-21, 03:05 UTC; the autonomous run continues through the remaining extensions, see [STATUS.md](STATUS.md).
 
 ### Core stages — 7 / 7 official
 
