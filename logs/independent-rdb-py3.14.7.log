@@ -1,0 +1,11 @@
+PASS  zg5 CONFIG GET dir: got ['dir', '/tmp/rdb-check-s3p04u29'] want ['dir', '/tmp/rdb-check-s3p04u29']
+PASS  zg5 CONFIG GET dbfilename: got ['dbfilename', 'missing.rdb'] want ['dbfilename', 'missing.rdb']
+PASS  jz6 missing file means empty: got [] want []
+PASS  jz6 KEYS * one key: got ['foo'] want ['foo']
+PASS  gc6 GET value: got 'bar' want 'bar'
+PASS  jw4 KEYS * several keys: got ['apple', 'banana', 'grape'] want ['apple', 'banana', 'grape']
+PASS  dq3 GET each value: got ['red', 'yellow', 'purple'] want ['red', 'yellow', 'purple']
+PASS  sm4 expired key is null: got None want None
+PASS  sm4 future key readable: got 'here' want 'here'
+PASS  sm4 key without expiry: got 'kept' want 'kept'
+SUMMARY independent rdb (not CodeCrafters-validated): stages zg5..sm4 all passed (10/10 checks, python 3.14.7, Linux)

@@ -1,0 +1,14 @@
+PASS  jn4 ACL WHOAMI: got 'default' want 'default'
+PASS  gx8 ACL GETUSER starts with flags: got 'flags' want 'flags'
+PASS  ql6 nopass flag: got ['nopass'] want ['nopass']
+PASS  pl7 passwords empty: got ['flags', ['nopass'], 'passwords', []] want ['flags', ['nopass'], 'passwords', []]
+PASS  uv9 SETUSER: got '+OK' want '+OK'
+PASS  uv9 GETUSER after: got ['flags', [], 'passwords', ['89e01536ac207279409d4de1e5253e01f4a1769e696db0d6062ca9b8f56767c8']] want ['flags', [], 'passwords', ['89e01536ac207279409d4de1e5253e01f4a1769e696db0d6062ca9b8f56767c8']]
+PASS  hz3 wrong password: got '-WRONGPASS invalid username-password pair or user is disabled.'
+PASS  hz3 right password: got '+OK' want '+OK'
+PASS  nm2 first client still logged in: got 'default' want 'default'
+PASS  nm2 new client gets NOAUTH: got '-NOAUTH Authentication required.'
+PASS  ws7 NOAUTH before AUTH: got '-NOAUTH Authentication required.'
+PASS  ws7 AUTH: got '+OK' want '+OK'
+PASS  ws7 WHOAMI after AUTH: got 'default' want 'default'
+SUMMARY independent authentication (not CodeCrafters-validated): stages jn4..ws7 all passed (13/13 checks, python 3.12.3, Linux)

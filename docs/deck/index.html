@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Benchmark 001 — Construire Redis en Python · 124/124</title>
+<title>Benchmark 001 — Building Redis in Python · 124/124</title>
 <style>
   :root {
     --bg: #f7f6f2; --surface: #ffffff; --ink: #1d1d1b; --muted: #5f5e58; --line: #dedcd4;
@@ -83,123 +83,123 @@
 <!-- 1 -->
 <section class="slide">
   <div class="kicker">Loop Zero Builder Lab · Benchmark 001</div>
-  <h1>Construire Redis en Python,<br>de zéro à 124 / 124</h1>
-  <p class="muted">Le défi CodeCrafters « Build your own Redis », piste Python, mené par un agent de code. Le testeur officiel a validé les 124 étapes le 21 décembre 2026.</p>
-  <p class="muted mono" style="font-size:.75em">← → ou espace pour naviguer · P pour imprimer / PDF</p>
+  <h1>Building Redis in Python,<br>from zero to 124 / 124</h1>
+  <p class="muted">The CodeCrafters “Build your own Redis” challenge, Python track, built by a coding agent. The official tester passed all 124 stages on 21 December 2026.</p>
+  <p class="muted mono" style="font-size:.75em">← → or space to navigate · P to print / save as PDF · <a href="index.fr.html" style="color:inherit">version française</a></p>
 </section>
 
 <!-- 2 -->
 <section class="slide">
-  <div class="kicker">Le défi</div>
-  <h2>Un vrai serveur Redis, étape par étape</h2>
+  <div class="kicker">The challenge</div>
+  <h2>A real Redis server, one stage at a time</h2>
   <div class="grid g2">
-    <div class="card"><h3>Ce que CodeCrafters demande</h3>
+    <div class="card"><h3>What CodeCrafters asks for</h3>
       <ul>
-        <li>Écrire un serveur compatible Redis : TCP, protocole RESP, commandes.</li>
-        <li><b>124 étapes</b> : 7 étapes de base, puis <b>12 extensions</b>.</li>
-        <li>À chaque étape, un <b>testeur officiel</b> lance le programme sur les serveurs de CodeCrafters, lui parle comme <code>redis-cli</code> et rejoue toutes les étapes précédentes.</li>
+        <li>Write a Redis-compatible server: TCP, the RESP protocol, commands.</li>
+        <li><b>124 stages</b>: 7 core stages, then <b>12 extensions</b>.</li>
+        <li>For each stage, an <b>official tester</b> runs the program on CodeCrafters' servers, talks to it like <code>redis-cli</code>, and replays every earlier stage.</li>
       </ul></div>
-    <div class="card"><h3>Nos règles du jeu</h3>
+    <div class="card"><h3>Our ground rules</h3>
       <ul>
-        <li>Python, <b>bibliothèque standard seulement</b>, aucune dépendance.</li>
-        <li>Un dépôt de soumission privé, séparé de ce dépôt public.</li>
-        <li>Seul le testeur fait foi. Nos propres tests sont affichés à part, comme « indépendants ».</li>
-        <li>Accès gratuit uniquement, aucune API non documentée.</li>
+        <li>Python, <b>standard library only</b>, no dependencies.</li>
+        <li>A private submission repository, separate from this public one.</li>
+        <li>Only the tester counts. Our own tests are shown separately, as “independent”.</li>
+        <li>Free access only, no undocumented APIs.</li>
       </ul></div>
   </div>
 </section>
 
 <!-- 3 -->
 <section class="slide">
-  <div class="kicker">Le résultat</div>
-  <div style="display:flex; align-items:flex-end; gap:.5em"><div class="hero">124/124</div><p class="muted" style="margin-bottom:.6em">étapes validées<br>par le testeur officiel</p></div>
+  <div class="kicker">The result</div>
+  <div style="display:flex; align-items:flex-end; gap:.5em"><div class="hero">124/124</div><p class="muted" style="margin-bottom:.6em">stages passed<br>by the official tester</p></div>
   <div class="grid g4">
-    <div class="card stat"><div class="n">4 h 14</div><div class="l">du premier test (01:39 UTC)<br>à la dernière étape (05:53 UTC)</div></div>
-    <div class="card stat"><div class="n">1 155</div><div class="l">lignes de Python,<br>un seul fichier serveur</div></div>
-    <div class="card stat"><div class="n">260</div><div class="l">vérifications indépendantes,<br>260 réussies (Python 3.12)</div></div>
-    <div class="card stat"><div class="n">106</div><div class="l">étapes enchaînées sans<br>intervention humaine (3 h 05)</div></div>
+    <div class="card stat"><div class="n">4 h 14</div><div class="l">from the first test (01:39 UTC)<br>to the last stage (05:53 UTC)</div></div>
+    <div class="card stat"><div class="n">1,155</div><div class="l">lines of Python,<br>one server file</div></div>
+    <div class="card stat"><div class="n">260</div><div class="l">independent checks,<br>260 passed (Python 3.12)</div></div>
+    <div class="card stat"><div class="n">106</div><div class="l">stages in a row with<br>no person involved (3 h 05)</div></div>
   </div>
 </section>
 
 <!-- 4 -->
 <section class="slide">
-  <div class="kicker">Méthode</div>
-  <h2>Deux mesures, jamais mélangées</h2>
+  <div class="kicker">Method</div>
+  <h2>Two measurements, never merged</h2>
   <div class="grid g2">
-    <div class="card"><span class="tag ok">Officiel</span>
-      <h3 style="margin-top:.5em">Le testeur CodeCrafters</h3>
-      <p>Il s'exécute sur leurs serveurs, via <code>codecrafters test</code> et <code>codecrafters submit</code>. C'est la seule source pour le score. Chaque sortie est enregistrée, sans couleurs ANSI et expurgée, dans <code>logs/</code>.</p></div>
-    <div class="card"><span class="tag">Indépendant</span>
-      <h3 style="margin-top:.5em">Nos propres harnais</h3>
-      <p>Un script par extension démarre le serveur et le teste de bout en bout. Ces scripts servent à aller vite et à détecter les régressions, mais ne remplacent jamais le testeur. Chaque sortie porte la mention « not CodeCrafters-validated ».</p></div>
+    <div class="card"><span class="tag ok">Official</span>
+      <h3 style="margin-top:.5em">The CodeCrafters tester</h3>
+      <p>Runs on their servers, through <code>codecrafters test</code> and <code>codecrafters submit</code>. It is the only source for the score. Every output is saved to <code>logs/</code>, ANSI-stripped and redacted.</p></div>
+    <div class="card"><span class="tag">Independent</span>
+      <h3 style="margin-top:.5em">Our own harnesses</h3>
+      <p>One script per extension starts the server and tests it end to end. They help us move fast and catch regressions, but never replace the tester. Every output says “not CodeCrafters-validated”.</p></div>
   </div>
-  <p class="muted">Pourquoi cette séparation : on ne peut pas présenter un succès comme officiel sans la sortie du testeur qui le prouve.</p>
+  <p class="muted">Why keep them apart: a success cannot be called official without the tester output that proves it.</p>
 </section>
 
 <!-- 5 -->
 <section class="slide">
-  <div class="kicker">La boucle par étape</div>
-  <h2>Ce que fait le runner, une étape à la fois</h2>
+  <div class="kicker">The per-stage loop</div>
+  <h2>What the runner does, one stage at a time</h2>
   <div class="flow">
-    <div class="step"><b>1. Lire l'étape</b>La CLI donne l'étape courante. Elle doit figurer dans la liste autorisée.</div><div class="arrow">→</div>
-    <div class="step"><b>2. Régressions</b>On relance les harnais de toutes les extensions déjà finies.</div><div class="arrow">→</div>
-    <div class="step"><b>3. Test officiel</b><code>codecrafters test</code>, puis lecture du verdict dans la sortie.</div><div class="arrow">→</div>
-    <div class="step"><b>4. Soumission</b><code>codecrafters submit</code> : l'étape et toutes les précédentes.</div><div class="arrow">→</div>
-    <div class="step gate"><b>5. La porte</b>Le site attend « Mark stage as complete ». Confirmation dans le navigateur, puis vérification que la CLI a avancé.</div>
+    <div class="step"><b>1. Read the stage</b>The CLI gives the current stage. It must be on the allow-list.</div><div class="arrow">→</div>
+    <div class="step"><b>2. Regressions</b>Re-run the harnesses of every extension already done.</div><div class="arrow">→</div>
+    <div class="step"><b>3. Official test</b><code>codecrafters test</code>, then read the verdict from the output.</div><div class="arrow">→</div>
+    <div class="step"><b>4. Submit</b><code>codecrafters submit</code>: this stage and all earlier ones.</div><div class="arrow">→</div>
+    <div class="step gate"><b>5. The gate</b>The site waits for “Mark stage as complete”. Confirm in the browser, then check that the CLI moved.</div>
   </div>
   <div class="grid g3" style="margin-top:.6em">
-    <div class="card"><h3>Issues possibles</h3><p><code>NEXT</code> · <code>GATE</code> · <code>PASSED</code> · <code>FAILED</code> · <code>BLOCKED</code> · <code>SCOPE_END</code></p></div>
-    <div class="card"><h3>État sur disque</h3><p>Chaque pas est ajouté à <code>runner-state.json</code>, ce qui permet de reprendre après un arrêt.</p></div>
-    <div class="card"><h3>Outils</h3><p><code>stage_runner.py</code>, <code>run_extension.sh</code>, <code>run_course.sh</code>, <code>gate_click.js</code></p></div>
+    <div class="card"><h3>Possible outcomes</h3><p><code>NEXT</code> · <code>GATE</code> · <code>PASSED</code> · <code>FAILED</code> · <code>BLOCKED</code> · <code>SCOPE_END</code></p></div>
+    <div class="card"><h3>State on disk</h3><p>Each step is appended to <code>runner-state.json</code>, so a run can resume after a stop.</p></div>
+    <div class="card"><h3>Tools</h3><p><code>stage_runner.py</code>, <code>run_extension.sh</code>, <code>run_course.sh</code>, <code>gate_click.js</code></p></div>
   </div>
 </section>
 
 <!-- 6 -->
 <section class="slide">
-  <div class="kicker">La porte</div>
-  <h2>La CLI seule ne suffit pas pour avancer</h2>
+  <div class="kicker">The gate</div>
+  <h2>The CLI alone cannot move on</h2>
   <div class="grid g2">
     <div>
-      <p>Après la plupart des soumissions réussies, la CLI affiche <i>« Mark step as complete in your browser »</i> et l'étape courante ne change pas. Sur les 106 étapes de Streams à ACL, <b>toutes</b> ont demandé cette confirmation.</p>
-      <p style="margin-top:.8em">Solution retenue : une fenêtre de navigateur séparée, dans laquelle le propriétaire du compte s'est connecté <b>lui-même</b>. L'agent n'a jamais vu d'identifiants. Il clique ensuite sur le bouton à travers le protocole de débogage local du navigateur. La fenêtre a été fermée et son profil supprimé à la fin de la course.</p>
+      <p>After most passing submits, the CLI prints <i>“Mark step as complete in your browser”</i> and the current stage stays put. Of the 106 stages from Streams to ACL, <b>every one</b> needed that confirmation.</p>
+      <p style="margin-top:.8em">The approach: a separate browser window, where the account owner signed in <b>themselves</b>. The agent never saw any credentials. It then clicks the button through the browser's local debugging protocol. At the end of the run the window was closed and its profile deleted.</p>
     </div>
-    <div class="card"><h3>Garde-fous de chaque clic</h3>
+    <div class="card"><h3>Guards on every click</h3>
       <ul>
-        <li>L'étape doit appartenir à la liste autorisée et correspondre à celle de la CLI.</li>
-        <li>La page doit afficher « Tests passed! ».</li>
-        <li>Toute mention d'abonnement ou de paiement arrête tout, sans nouvel essai.</li>
-        <li>Après le clic, on relit la CLI. Si l'étape n'a pas bougé, on s'arrête.</li>
-        <li>Chaque clic est journalisé (<code>gate-clicks.jsonl</code>) : <b>114 au total</b>.</li>
+        <li>The stage must be on the allow-list and match the CLI's stage.</li>
+        <li>The page must show “Tests passed!”.</li>
+        <li>Any subscription or payment wording stops everything, with no retry.</li>
+        <li>After the click, the CLI is read again. If the stage did not move, the run stops.</li>
+        <li>Every click is logged (<code>gate-clicks.jsonl</code>): <b>114 in all</b>.</li>
       </ul></div>
   </div>
 </section>
 
 <!-- 7 -->
 <section class="slide">
-  <div class="kicker">Le parcours</div>
-  <h2>Étapes par extension</h2>
-  <div class="chart" id="chart" aria-label="Nombre d'étapes officielles par partie du cours"></div>
-  <details><summary>Vue tableau</summary>
-    <table id="chart-table"><thead><tr><th>Partie</th><th class="num">Étapes</th><th>Fenêtre (UTC)</th></tr></thead><tbody></tbody></table>
+  <div class="kicker">The course</div>
+  <h2>Stages per extension</h2>
+  <div class="chart" id="chart" aria-label="Official stages per part of the course"></div>
+  <details><summary>Table view</summary>
+    <table id="chart-table"><thead><tr><th>Part</th><th class="num">Stages</th><th>Window (UTC)</th></tr></thead><tbody></tbody></table>
   </details>
 </section>
 
 <!-- 8 -->
 <section class="slide">
-  <div class="kicker">Le serveur</div>
-  <h2>Ce que fait le serveur</h2>
+  <div class="kicker">The server</div>
+  <h2>What the server does</h2>
   <table>
-    <thead><tr><th>Partie</th><th>Commandes et mécanismes</th></tr></thead>
+    <thead><tr><th>Part</th><th>Commands and mechanisms</th></tr></thead>
     <tbody>
-      <tr><td>Base</td><td><code>PING ECHO SET GET</code>, expiration <code>PX/EX</code>, plusieurs clients simultanés</td></tr>
-      <tr><td>Listes</td><td><code>RPUSH LPUSH LRANGE LLEN LPOP BLPOP</code> (bloquant avec délai)</td></tr>
-      <tr><td>Streams</td><td><code>TYPE XADD XRANGE XREAD</code>, IDs auto-générés, <code>BLOCK</code> et <code>$</code></td></tr>
-      <tr><td>Transactions</td><td><code>INCR MULTI EXEC DISCARD WATCH UNWATCH</code>, versions par clé</td></tr>
-      <tr><td>Réplication</td><td>handshake, <code>PSYNC</code>/<code>FULLRESYNC</code>, propagation, <code>REPLCONF GETACK</code>, <code>WAIT</code></td></tr>
-      <tr><td>Persistance</td><td>lecture de fichiers RDB (expirations comprises) ; AOF avec manifeste, écriture et relecture au démarrage</td></tr>
-      <tr><td>Pub/Sub</td><td><code>SUBSCRIBE UNSUBSCRIBE PUBLISH</code>, mode abonné</td></tr>
+      <tr><td>Core</td><td><code>PING ECHO SET GET</code>, <code>PX/EX</code> expiry, several clients at once</td></tr>
+      <tr><td>Lists</td><td><code>RPUSH LPUSH LRANGE LLEN LPOP BLPOP</code> (blocking, with timeout)</td></tr>
+      <tr><td>Streams</td><td><code>TYPE XADD XRANGE XREAD</code>, auto-generated IDs, <code>BLOCK</code> and <code>$</code></td></tr>
+      <tr><td>Transactions</td><td><code>INCR MULTI EXEC DISCARD WATCH UNWATCH</code>, per-key versions</td></tr>
+      <tr><td>Replication</td><td>handshake, <code>PSYNC</code>/<code>FULLRESYNC</code>, propagation, <code>REPLCONF GETACK</code>, <code>WAIT</code></td></tr>
+      <tr><td>Persistence</td><td>reading RDB files (expiry included); AOF with a manifest, appends and replay at startup</td></tr>
+      <tr><td>Pub/Sub</td><td><code>SUBSCRIBE UNSUBSCRIBE PUBLISH</code>, subscribed mode</td></tr>
       <tr><td>Sorted sets · Bitmaps</td><td><code>ZADD ZRANK ZRANGE ZCARD ZSCORE ZREM</code> · <code>SETBIT GETBIT BITCOUNT BITOP</code></td></tr>
-      <tr><td>Géo · ACL</td><td><code>GEOADD GEOPOS GEODIST GEOSEARCH</code> (geohash 52 bits, haversine) · <code>ACL WHOAMI GETUSER SETUSER</code>, <code>AUTH</code>, mots de passe hachés en SHA-256</td></tr>
+      <tr><td>Geo · ACL</td><td><code>GEOADD GEOPOS GEODIST GEOSEARCH</code> (52-bit geohash, haversine) · <code>ACL WHOAMI GETUSER SETUSER</code>, <code>AUTH</code>, SHA-256 hashed passwords</td></tr>
     </tbody>
   </table>
 </section>
@@ -207,106 +207,106 @@
 <!-- 9 -->
 <section class="slide">
   <div class="kicker">Architecture</div>
-  <h2>Simple par choix</h2>
+  <h2>Simple on purpose</h2>
   <div class="grid g3">
-    <div class="card"><h3>Un thread par connexion</h3><p>Chaque connexion a une <code>Session</code> : file <code>MULTI</code>, clés surveillées, canaux, utilisateur et rôle de réplica.</p></div>
-    <div class="card"><h3>Un store versionné</h3><p>Un dictionnaire qui incrémente la version d'une clé à chaque écriture. C'est ce qui fait fonctionner <code>WATCH</code>.</p></div>
-    <div class="card"><h3>Un seul verrou réentrant</h3><p>Les écritures passent par un <code>RLock</code>, puisque <code>EXEC</code> rejoue les commandes en file sous ce verrou. <code>BLPOP</code> reste hors du verrou pour ne pas bloquer le serveur.</p></div>
-    <div class="card"><h3>Un seul point d'écriture</h3><p>Chaque commande d'écriture est appliquée, ajoutée à l'AOF et propagée aux réplicas, au même endroit du code.</p></div>
-    <div class="card"><h3>Horloge monotone</h3><p>Les expirations utilisent <code>time.monotonic()</code>. Les dates absolues des fichiers RDB sont converties au chargement.</p></div>
-    <div class="card"><h3>Zéro dépendance</h3><p><code>socket</code>, <code>threading</code>, <code>hashlib</code>, <code>math</code>, <code>base64</code>. Rien à installer.</p></div>
+    <div class="card"><h3>One thread per connection</h3><p>Each connection has a <code>Session</code>: the <code>MULTI</code> queue, watched keys, channels, user and replica role.</p></div>
+    <div class="card"><h3>A versioned store</h3><p>A dictionary that bumps a key's version on every write. That is what makes <code>WATCH</code> work.</p></div>
+    <div class="card"><h3>One reentrant lock</h3><p>Writes go through an <code>RLock</code>, since <code>EXEC</code> replays queued commands under it. <code>BLPOP</code> stays outside the lock so it cannot stall the server.</p></div>
+    <div class="card"><h3>One write path</h3><p>Every write command is applied, appended to the AOF and propagated to replicas in the same place in the code.</p></div>
+    <div class="card"><h3>Monotonic clock</h3><p>Expiry uses <code>time.monotonic()</code>. Absolute times from RDB files are converted when loaded.</p></div>
+    <div class="card"><h3>Zero dependencies</h3><p><code>socket</code>, <code>threading</code>, <code>hashlib</code>, <code>math</code>, <code>base64</code>. Nothing to install.</p></div>
   </div>
 </section>
 
 <!-- 10 -->
 <section class="slide">
   <div class="kicker">Incidents</div>
-  <h2>Ce qui a cassé, et ce qu'on a corrigé</h2>
+  <h2>What broke, and what we fixed</h2>
   <table>
-    <thead><tr><th>Quand (UTC)</th><th>Arrêt</th><th>Cause</th><th>Correction</th></tr></thead>
+    <thead><tr><th>When (UTC)</th><th>Stop</th><th>Cause</th><th>Fix</th></tr></thead>
     <tbody>
-      <tr><td class="mono">01:55</td><td>Soumission hors périmètre (#MH6) qui échoue</td><td>Un script de surveillance soumettait sur n'importe quelle étape.</td><td>Arrêté. Le runner suit une liste autorisée, un pas à la fois.</td></tr>
-      <tr><td class="mono">04:34</td><td>#MX3 bloqué alors que le test était réussi</td><td>Le filtre anti-paywall a pris la commande Redis <code>SUBSCRIBE</code> pour une demande d'abonnement.</td><td>Le filtre ne lit plus que les messages de CodeCrafters, pas la sortie du testeur.</td></tr>
-      <tr><td class="mono">05:15</td><td>Une régression indépendante échoue (#HV4)</td><td>L'horloge de WSL a reculé d'environ une minute, alors que le test supposait une clé expirée 60 s plus tôt.</td><td>Marges portées à une heure. Le serveur n'était pas en cause.</td></tr>
-      <tr><td class="mono">05:53</td><td>« L'étape n'a pas bougé »</td><td>#WS7 était la dernière étape du cours.</td><td>Aucune : c'est la fin.</td></tr>
+      <tr><td class="mono">01:55</td><td>An out-of-scope submit (#MH6) fails</td><td>A watcher script submitted on whatever stage was current.</td><td>Stopped. The runner follows an allow-list, one step at a time.</td></tr>
+      <tr><td class="mono">04:34</td><td>#MX3 blocked although its test passed</td><td>The paywall filter read the Redis command <code>SUBSCRIBE</code> as a subscription prompt.</td><td>The filter now reads only CodeCrafters' own messages, not the tester's output.</td></tr>
+      <tr><td class="mono">05:15</td><td>An independent regression check fails (#HV4)</td><td>The WSL clock jumped back about a minute; the check assumed a key expired 60 s earlier.</td><td>Margins widened to an hour. The server was not at fault.</td></tr>
+      <tr><td class="mono">05:53</td><td>“The stage did not move”</td><td>#WS7 was the last stage of the course.</td><td>None: that is the end.</td></tr>
     </tbody>
   </table>
-  <p class="muted">Règle appliquée chaque fois : arrêter, diagnostiquer à partir des logs, corriger, puis reprendre depuis l'état sauvegardé. Aucun essai à l'aveugle.</p>
+  <p class="muted">The rule every time: stop, diagnose from the logs, fix, then resume from the saved state. No blind retries.</p>
 </section>
 
 <!-- 11 -->
 <section class="slide">
-  <div class="kicker">Chronologie · 21 décembre 2026, UTC</div>
-  <h2>Une nuit, minute par minute</h2>
+  <div class="kicker">Timeline · 21 December 2026, UTC</div>
+  <h2>One night, minute by minute</h2>
   <div class="timeline">
-    <div class="t">01:39:30</div><div>Le code de départ, intact, échoue à l'étape 1 : <b>preuve que le testeur exécute vraiment notre code</b>.</div>
-    <div class="t">01:39:47</div><div class="key">Étape 1 réussie (test et soumission).</div>
-    <div class="t">01:58:32</div><div>Les 7 étapes de base passent en une seule exécution officielle.</div>
-    <div class="t">02:12–02:19</div><div>Construction du runner : une étape par appel, liste autorisée, issues explicites.</div>
-    <div class="t">02:34:54</div><div class="key">Première porte franchie par l'agent (#SF6).</div>
-    <div class="t">02:44</div><div>Listes 11/11. Total : 18/124.</div>
-    <div class="t">03:04</div><div>Streams 13/13. Total : 31/124.</div>
-    <div class="t">03:07–04:33</div><div>Transactions, Réplication, RDB, AOF. Total : 84/124.</div>
-    <div class="t">04:34 · 05:15</div><div>Deux arrêts, diagnostiqués et corrigés en quelques minutes.</div>
-    <div class="t">05:53:30</div><div class="key">#WS7 : « Your Task Completed ». 124/124.</div>
+    <div class="t">01:39:30</div><div>The untouched starter fails stage 1: <b>proof that the tester really runs our code</b>.</div>
+    <div class="t">01:39:47</div><div class="key">Stage 1 passes (test and submit).</div>
+    <div class="t">01:58:32</div><div>All 7 core stages pass in one official run.</div>
+    <div class="t">02:12–02:19</div><div>The runner is built: one stage per call, allow-list, explicit outcomes.</div>
+    <div class="t">02:34:54</div><div class="key">First gate confirmed by the agent (#SF6).</div>
+    <div class="t">02:44</div><div>Lists 11/11. Total: 18/124.</div>
+    <div class="t">03:04</div><div>Streams 13/13. Total: 31/124.</div>
+    <div class="t">03:07–04:33</div><div>Transactions, Replication, RDB, AOF. Total: 84/124.</div>
+    <div class="t">04:34 · 05:15</div><div>Two stops, diagnosed and fixed within minutes.</div>
+    <div class="t">05:53:30</div><div class="key">#WS7: “Your Task Completed”. 124/124.</div>
   </div>
 </section>
 
 <!-- 12 -->
 <section class="slide">
-  <div class="kicker">Leçons</div>
-  <h2>Ce qu'on retient</h2>
+  <div class="kicker">Lessons</div>
+  <h2>What we take away</h2>
   <div class="grid g2">
-    <div class="card"><h3>Les preuves d'abord</h3><p>Un score sans log ne compte pas. Chaque étape a sa sortie de test, sa sortie de soumission et sa ligne dans le journal des clics.</p></div>
-    <div class="card"><h3>S'arrêter est une fonctionnalité</h3><p>Trois arrêts automatiques, dont deux fausses alertes. Le coût : quelques minutes. Le risque évité : soumettre à l'aveugle ou ignorer un vrai paywall.</p></div>
-    <div class="card"><h3>Les mots du domaine piègent les filtres</h3><p>« subscribe » veut dire « abonnement » sur un site, et « s'abonner à un canal » dans Redis. Il faut limiter un filtre aux messages de la plateforme.</p></div>
-    <div class="card"><h3>Tester ne suffit pas toujours pour avancer</h3><p>Le dernier pas (la confirmation web) restait humain. Le déléguer explicitement, avec des garde-fous et un journal, a rendu la course autonome sans contourner les contrôles du site.</p></div>
+    <div class="card"><h3>Evidence first</h3><p>A score without a log does not count. Every stage has its test output, its submit output and its line in the click log.</p></div>
+    <div class="card"><h3>Stopping is a feature</h3><p>Three automatic stops, two of them false alarms. The cost: a few minutes. The risk avoided: submitting blind, or ignoring a real paywall.</p></div>
+    <div class="card"><h3>Domain words trip filters</h3><p>“Subscribe” means a paid plan on a website and a channel in Redis. A filter must be scoped to the platform's own messages.</p></div>
+    <div class="card"><h3>Passing is not always enough to move on</h3><p>The last step (the web confirmation) stayed human. Delegating it explicitly, with guards and a log, made the run autonomous without bypassing the site's controls.</p></div>
   </div>
 </section>
 
 <!-- 13 -->
 <section class="slide">
-  <div class="kicker">Vérifier soi-même</div>
-  <h2>Où sont les preuves</h2>
+  <div class="kicker">Check it yourself</div>
+  <h2>Where the evidence is</h2>
   <table>
     <tbody>
-      <tr><td><code>logs/&lt;extension&gt;/</code></td><td>Pour chaque étape : la régression indépendante, le <code>test</code> officiel et le <code>submit</code> officiel. Plus <code>runner-state.json</code> et <code>gate-clicks.jsonl</code>.</td></tr>
-      <tr><td><code>solution/app/main.py</code></td><td>Le serveur complet, copie de la version soumise.</td></tr>
-      <tr><td><code>tests/independent_*.py</code></td><td>Les harnais indépendants, un par extension.</td></tr>
-      <tr><td><code>scripts/</code></td><td>Le runner, le script de course, le clic de confirmation et la vérification de confidentialité.</td></tr>
-      <tr><td><code>docs/TIMELINE.md</code></td><td>Les 28 moments clés, chacun avec un lien vers sa preuve.</td></tr>
+      <tr><td><code>logs/&lt;extension&gt;/</code></td><td>For each stage: the independent regression run, the official <code>test</code> and the official <code>submit</code>. Plus <code>runner-state.json</code> and <code>gate-clicks.jsonl</code>.</td></tr>
+      <tr><td><code>solution/app/main.py</code></td><td>The full server, a copy of the submitted version.</td></tr>
+      <tr><td><code>tests/independent_*.py</code></td><td>The independent harnesses, one per extension.</td></tr>
+      <tr><td><code>scripts/</code></td><td>The runner, the course script, the confirmation click and the privacy check.</td></tr>
+      <tr><td><code>docs/TIMELINE.md</code></td><td>The 28 key moments, each linked to its evidence.</td></tr>
     </tbody>
   </table>
-  <p class="muted">Pour reproduire le résultat officiel, il faut son propre compte et son propre dépôt CodeCrafters : voir <code>docs/EVIDENCE.md</code>.</p>
+  <p class="muted">To reproduce the official result you need your own CodeCrafters account and repository: see <code>docs/EVIDENCE.md</code>.</p>
 </section>
 
 <!-- 14 -->
 <section class="slide">
-  <div class="kicker">Crédits</div>
+  <div class="kicker">Credits</div>
   <h2>Attribution</h2>
-  <p>Construit par l'agent Claude Code (Claude Opus 5.5 d'Anthropic), sous la direction du propriétaire du dépôt.</p>
-  <p class="muted" style="margin-top:.6em">Le défi, ses énoncés et son testeur appartiennent à CodeCrafters, Inc. Les énoncés sont résumés ici, pas reproduits. Redis est une marque de Redis Ltd. Ce projet n'est ni affilié à CodeCrafters ou à Redis Ltd, ni approuvé par eux.</p>
+  <p>Built by the Claude Code agent (Anthropic's Claude Opus 5.5), directed by the repository owner.</p>
+  <p class="muted" style="margin-top:.6em">The challenge, its stage texts and its tester belong to CodeCrafters, Inc. Stage texts are summarised here, not reproduced. Redis is a trademark of Redis Ltd. This project is not affiliated with or endorsed by CodeCrafters or Redis Ltd.</p>
 </section>
 
 </main>
 <footer class="nav">
-  <button id="prev" aria-label="Diapositive précédente">←</button>
+  <button id="prev" aria-label="Previous slide">←</button>
   <span id="count"></span>
-  <button id="next" aria-label="Diapositive suivante">→</button>
+  <button id="next" aria-label="Next slide">→</button>
 </footer>
 <script>
   // Data: official stages per part of the course, with run windows (UTC, 2026-12-21), from logs/*/runner-state.json.
   const parts = [
-    ["Base", 7, "01:39–01:58"], ["Listes", 11, "02:14–02:44"], ["Streams", 13, "02:47–03:04"],
-    ["Transactions", 19, "03:07–03:35"], ["Réplication", 18, "03:36–04:04"], ["RDB", 6, "04:05–04:16"],
+    ["Core", 7, "01:39–01:58"], ["Lists", 11, "02:14–02:44"], ["Streams", 13, "02:47–03:04"],
+    ["Transactions", 19, "03:07–03:35"], ["Replication", 18, "03:36–04:04"], ["RDB", 6, "04:05–04:16"],
     ["AOF", 10, "04:16–04:33"], ["Pub/Sub", 7, "04:33–04:47"], ["Sorted sets", 8, "04:48–05:03"],
-    ["Bitmaps", 9, "05:03–05:21"], ["Géospatial", 8, "05:21–05:37"], ["ACL", 8, "05:37–05:53"],
+    ["Bitmaps", 9, "05:03–05:21"], ["Geospatial", 8, "05:21–05:37"], ["ACL", 8, "05:37–05:53"],
   ];
   const max = 19, chart = document.getElementById("chart"), tip = document.getElementById("tip");
   const tbody = document.querySelector("#chart-table tbody");
   for (const [name, n, win] of parts) {
     chart.insertAdjacentHTML("beforeend",
-      `<div class="lab">${name}</div><div class="track" data-tip="${name} : ${n}/${n} officielles · ${win} UTC"><div class="bar" style="width:${(n / max * 100).toFixed(1)}%"></div></div><div class="val">${n}/${n} · ${win}</div>`);
+      `<div class="lab">${name}</div><div class="track" data-tip="${name}: ${n}/${n} official · ${win} UTC"><div class="bar" style="width:${(n / max * 100).toFixed(1)}%"></div></div><div class="val">${n}/${n} · ${win}</div>`);
     tbody.insertAdjacentHTML("beforeend", `<tr><td>${name}</td><td class="num">${n}</td><td>${win}</td></tr>`);
   }
   chart.addEventListener("mousemove", e => {

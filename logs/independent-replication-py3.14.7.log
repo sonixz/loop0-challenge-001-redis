@@ -1,0 +1,32 @@
+PASS  bw1 listens on --port: got '+PONG' want '+PONG'
+PASS  ye5 role:master: got True want True
+PASS  xc1 master_replid 40 alphanumerics: got True want True
+PASS  xc1 master_repl_offset:0: got True want True
+PASS  hc6 role:slave: got True want True
+PASS  gl7 PING: got ['PING'] want ['PING']
+PASS  eh4 REPLCONF listening-port: got ['REPLCONF', 'listening-port', '6394'] want ['REPLCONF', 'listening-port', '6394']
+PASS  eh4 REPLCONF capa psync2: got ['REPLCONF', 'capa', 'psync2'] want ['REPLCONF', 'capa', 'psync2']
+PASS  ju6 PSYNC ? -1: got ['PSYNC', '?', '-1'] want ['PSYNC', '?', '-1']
+PASS  yg4 replica applied SET foo: got '1' want '1'
+PASS  yg4 replica applied SET baz: got '3' want '3'
+PASS  yg4 replica sent no replies: got b'' want b''
+PASS  xv6 GETACK -> ACK 0: got ['REPLCONF', 'ACK', '0'] want ['REPLCONF', 'ACK', '0']
+PASS  yd3 ACK 51 after PING: got ['REPLCONF', 'ACK', '51'] want ['REPLCONF', 'ACK', '51']
+PASS  yd3 ACK 146 after two SETs: got ['REPLCONF', 'ACK', '146'] want ['REPLCONF', 'ACK', '146']
+PASS  fj0 PING: got '+PONG' want '+PONG'
+PASS  fj0 REPLCONF listening-port: got '+OK' want '+OK'
+PASS  fj0 REPLCONF capa: got '+OK' want '+OK'
+PASS  vm3 FULLRESYNC <40-char id> 0: got True want True
+PASS  cf8 RDB starts with REDIS and ends with EOF+checksum: got True want True
+PASS  zn8/hd5 replica 1 got SETs in order: got [['SET', 'foo', '1'], ['SET', 'bar', '2'], ['SET', 'baz', '3']] want [['SET', 'foo', '1'], ['SET', 'bar', '2'], ['SET', 'baz', '3']]
+PASS  zn8/hd5 replica 2 got SETs in order: got [['SET', 'foo', '1'], ['SET', 'bar', '2'], ['SET', 'baz', '3']] want [['SET', 'foo', '1'], ['SET', 'bar', '2'], ['SET', 'baz', '3']]
+PASS  zn8/hd5 replica 3 got SETs in order: got [['SET', 'foo', '1'], ['SET', 'bar', '2'], ['SET', 'baz', '3']] want [['SET', 'foo', '1'], ['SET', 'bar', '2'], ['SET', 'baz', '3']]
+PASS  my8 WAIT 0 60000 with no replicas: got 0 want 0
+PASS  my8 returns immediately: got True want True
+PASS  tu8 WAIT 3 500 -> 4: got 4 want 4
+PASS  tu8 WAIT 9 500 -> 4: got 4 want 4
+PASS  na2 WAIT 2 500 -> 2 acknowledged: got 2 want 2
+PASS  na2 returned before the timeout: got True want True
+PASS  na2 WAIT 3 300 with no acks -> 0 after timeout: got 0 want 0
+PASS  na2 waited about 300 ms: got True want True
+SUMMARY independent replication (not CodeCrafters-validated): stages bw1..na2 all passed (31/31 checks, python 3.14.7, Linux)

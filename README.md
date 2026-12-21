@@ -19,6 +19,8 @@ Two measurements, never merged. **Official** = the CodeCrafters tester ran it on
 
 **Course progress, official: 124 of 124 stages.** Every stage passed `codecrafters submit` on the CodeCrafters tester; the last one (#WS7, ACL) was confirmed at 05:53 UTC on 2026-12-21, and its page shows "Your Task Completed".
 
+Presentation: [slide deck](docs/deck/index.html) (14 slides, English) · [version française](docs/deck/index.fr.html). Open the file in a browser.
+
 ### Extensions — official
 
 | Extension | Stages | Official | Run (UTC, 2026-12-21) | Evidence |

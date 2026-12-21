@@ -1,0 +1,18 @@
+PASS  mx3 SUBSCRIBE: got ['subscribe', 'foo', 1] want ['subscribe', 'foo', 1]
+PASS  zc8 second channel: got ['subscribe', 'baz', 2] want ['subscribe', 'baz', 2]
+PASS  zc8 same channel again: got ['subscribe', 'baz', 2] want ['subscribe', 'baz', 2]
+PASS  zc8 count is per client: got ['subscribe', 'foo', 1] want ['subscribe', 'foo', 1]
+PASS  aw8 SET refused in subscribed mode: got "-ERR Can't execute 'set': only (P|S)SUBSCRIBE / (P|S)UNSUBSCRIBE / PING / QUIT / RESET are allowed in this context"
+PASS  aw8 ECHO refused: got "-ERR Can't execute 'echo': only (P|S)SUBSCRIBE / (P|S)UNSUBSCRIBE / PING / QUIT / RESET are allowed in this context"
+PASS  lf1 PING in subscribed mode: got ['pong', ''] want ['pong', '']
+PASS  lf1 PING elsewhere: got '+PONG' want '+PONG'
+PASS  hf2 PUBLISH counts subscribers: got 2 want 2
+PASS  hf2 PUBLISH to bar: got 1 want 1
+PASS  dn4 a got foo: got ['message', 'foo', 'hello'] want ['message', 'foo', 'hello']
+PASS  dn4 b got foo: got ['message', 'foo', 'hello'] want ['message', 'foo', 'hello']
+PASS  dn4 c got bar: got ['message', 'bar', 'world'] want ['message', 'bar', 'world']
+PASS  dn4 a did not get bar: got 'nothing' want 'nothing'
+PASS  ze9 UNSUBSCRIBE: got ['unsubscribe', 'foo', 1] want ['unsubscribe', 'foo', 1]
+PASS  ze9 unsubscribed client gets nothing: got 'nothing' want 'nothing'
+PASS  ze9 other subscriber still gets it: got ['message', 'foo', 'after'] want ['message', 'foo', 'after']
+SUMMARY independent pubsub (not CodeCrafters-validated): stages mx3..ze9 all passed (17/17 checks, python 3.12.3, Linux)

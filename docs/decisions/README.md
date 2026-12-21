@@ -12,3 +12,6 @@ Short records in the usual ADR shape (context, decision, alternatives, consequen
 | [0006](0006-cli-from-verified-release.md) | CodeCrafters CLI from a checksum-verified release | assumed |
 | [0007](0007-checkpoint-stage-runner.md) | Checkpoint-driven stage runner instead of a watcher | assumed |
 | [0008](0008-one-keyspace-fifo-blpop.md) | One keyspace; FIFO hand-off for BLPOP | assumed |
+| [0009](0009-delegated-web-confirmation.md) | Web-app confirmation delegated to the agent in a window the owner signed in to | confirmed |
+| [0010](0010-course-driver.md) | One course driver over an extension list; finished extensions as regression | assumed |
+| [0011](0011-single-write-path.md) | Versioned store; single write path under one reentrant lock | assumed |

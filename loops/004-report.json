@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "loop0.report/1",
+  "projectId": "l0-builder-lab-001-redis-python",
+  "loopId": "loop-004",
+  "summary": "The whole course is officially complete: 124/124 stages passed codecrafters submit on the CodeCrafters tester by 2026-12-21 05:53:30 UTC. The mission scoped Streams; after Streams passed 13/13 (03:04 UTC), the owner's standing instruction to continue autonomously until free access ends widened it to the ten remaining extensions. The server (Python standard library, 1,155 lines) covers Streams, Transactions, Replication, RDB, AOF, Pub/Sub, Sorted sets, Bitmaps, Geospatial and ACL. The owner delegated the web-app confirmation: they signed in once in a separate browser window, and the agent clicked 'Mark stage as complete' 114 times under guards, each click logged. The runner stopped three times on its own rules: a paywall false positive on SUBSCRIBE (#MX3), an independent check broken by a wall-clock jump (#HV4), and the end of the course (#WS7). Each stop was fixed and resumed. Independent checks: 260/260 on Python 3.12.3 and 3.14.7.",
+  "delivered": [
+    "Server extensions in the submission repo: Streams (c1ee030) and the ten other extensions (4a02e4b); mirrored to solution/app/main.py",
+    "Official logs for 106 stages: logs/{streams,transactions,replication,rdb,aof,pubsub,zset,bitmaps,geo,acl}/ (independent, test and submit output per stage, runner-state.json, gate-clicks.jsonl)",
+    "tests/independent_{streams,transactions,replication,rdb,aof,pubsub,zset,bitmaps,geo,acl}.py and tests/harness.py",
+    "scripts/gate_click.js, scripts/run_extension.sh, scripts/run_course.sh, scripts/extensions.tsv; scripts/run_independent.sh now covers every extension",
+    "Runner fix: the paywall check reads only CodeCrafters' own messages",
+    "README per-extension scorecard (124/124), STATUS, CHANGELOG, docs/TIMELINE.md (28 moments), ARCHITECTURE update, ADR 0009-0011",
+    "HTML deck docs/deck/index.html (English) and docs/deck/index.fr.html (French), 14 slides, self-contained",
+    "loops/004-mission.md and this report"
+  ],
+  "changedFiles": [
+    "solution/app/main.py",
+    "tests/",
+    "scripts/stage_runner.py",
+    "scripts/gate_click.js",
+    "scripts/run_extension.sh",
+    "scripts/run_course.sh",
+    "scripts/extensions.tsv",
+    "scripts/streams_step.sh",
+    "scripts/run_independent.sh",
+    "logs/",
+    "README.md",
+    "STATUS.md",
+    "CHANGELOG.md",
+    "docs/TIMELINE.md",
+    "docs/ARCHITECTURE.md",
+    "docs/decisions/",
+    "docs/deck/",
+    "loops/004-mission.md",
+    "loops/004-report.json"
+  ],
+  "decisions": [
+    "Web-app confirmation delegated to the agent in a browser window the owner signed in to (confirmed by owner; ADR 0009)",
+    "Run autonomously until the free access ends (confirmed by owner)",
+    "One course driver over an extension list, with every finished extension's harness as a regression check (assumed; ADR 0010)",
+    "Versioned store and a single write path under one reentrant lock; BLPOP kept out of the lock (assumed; ADR 0011)",
+    "Deviation from the mission: Streams committed as one change and the ten other extensions as one more, not one commit per stage (assumed; recorded here)",
+    "Deck in French and English in docs/deck/ (French requested by the owner; English added on request)"
+  ],
+  "tests": [
+    {
+      "command": "scripts/run_course.sh transactions | pubsub | bitmaps (three resumptions after stops)",
+      "result": "passed",
+      "notes": "Official: every stage from #CC3 to #WS7 shows 'Test passed. Congrats!' in its submit log and a GATE outcome followed by a logged click. Evidence: logs/<extension>/runner-state.json, logs/<extension>/*-submit.log, logs/<extension>/gate-clicks.jsonl"
+    },
+    {
+      "command": "scripts/streams_step.sh --submit (via run_extension.sh)",
+      "result": "passed",
+      "notes": "Streams 13/13 official, 02:47-03:04 UTC. Evidence: logs/streams/"
+    },
+    {
+      "command": "scripts/run_independent.sh --save",
+      "result": "passed",
+      "notes": "Independent, not CodeCrafters-validated: 260/260 checks on Python 3.12.3 and 3.14.7 (core 7, Lists 34, Streams 32, Transactions 50, Replication 31, RDB 10, AOF 10, Pub/Sub 17, Sorted sets 24, Bitmaps 25, Geospatial 14, ACL 13). Evidence: logs/independent-*-py3.12.3.log, logs/independent-*-py3.14.7.log"
+    },
+    {
+      "command": "scripts/privacy_check.sh",
+      "result": "passed",
+      "notes": "No private CodeCrafters path, session URL or token shape in the tree before each push"
+    }
+  ],
+  "blockers": [],
+  "remainingWork": [
+    "gitleaks in CI",
+    "-ERR on missing or invalid arguments (today the connection closes)",
+    "BLPOP waiter cleanup on client disconnect",
+    "Rendered check of the Mermaid diagrams on GitHub",
+    "Owner acceptance of Loops 002, 003 and 004"
+  ],
+  "recommendedNextSteps": [
+    "Owner reviews the deck and accepts or rejects Loop 004",
+    "Owner decides on Benchmark 002 (another challenge or language)"
+  ],
+  "reportedAt": "2026-12-21",
+  "submittedBy": "Claude Code (Claude Opus 5.5)",
+  "cost": {
+    "durationSeconds": null,
+    "inputTokens": null,
+    "outputTokens": null,
+    "usd": null
+  }
+}

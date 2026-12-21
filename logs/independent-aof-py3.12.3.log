@@ -1,0 +1,11 @@
+PASS  uj3 dir defaults to the working directory: got ['dir', '/tmp/aof-cwd-etwr3kiy'] want ['dir', '/tmp/aof-cwd-etwr3kiy']
+PASS  uj3 defaults: got ['no', 'appendonlydir', 'appendonly.aof', 'everysec'] want ['no', 'appendonlydir', 'appendonly.aof', 'everysec']
+PASS  uj3 no directory without appendonly: got False want False
+PASS  vd9 values from flags: got ['/tmp/aof-1ym82aug', 'yes', 'adir', 'log.aof', 'always'] want ['/tmp/aof-1ym82aug', 'yes', 'adir', 'log.aof', 'always']
+PASS  fm0 directory created: got True want True
+PASS  dw4 empty incr file: got b'' want b''
+PASS  pb9 manifest: got 'file log.aof.1.incr.aof seq 1 type i\n' want 'file log.aof.1.incr.aof seq 1 type i\n'
+PASS  dc8 SET written to the file named in the manifest: got b'*3\r\n$3\r\nSET\r\n$3\r\nfoo\r\n$3\r\n100\r\n' want b'*3\r\n$3\r\nSET\r\n$3\r\nfoo\r\n$3\r\n100\r\n'
+PASS  fi1/ep6 only writes, in order: got b'*3\r\n$3\r\nSET\r\n$3\r\nfoo\r\n$3\r\n100\r\n*3\r\n$3\r\nSET\r\n$3\r\nbar\r\n$3\r\n200\r\n*3\r\n$3\r\nSET\r\n$3\r\nbaz\r\n$3\r\n300\r\n' want b'*3\r\n$3\r\nSET\r\n$3\r\nfoo\r\n$3\r\n100\r\n*3\r\n$3\r\nSET\r\n$3\r\nbar\r\n$3\r\n200\r\n*3\r\n$3\r\nSET\r\n$3\r\nbaz\r\n$3\r\n300\r\n'
+PASS  xz2/kn2 replayed after restart: got ['100', '200', '300'] want ['100', '200', '300']
+SUMMARY independent aof (not CodeCrafters-validated): stages uj3..kn2 all passed (10/10 checks, python 3.12.3, Linux)

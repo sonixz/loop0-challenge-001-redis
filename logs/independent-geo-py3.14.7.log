@@ -1,0 +1,15 @@
+PASS  zt4 GEOADD: got 1 want 1
+PASS  ck3 bad latitude: got '-ERR invalid latitude pair 180.000000,90.000000'
+PASS  ck3 bad longitude: got '-ERR invalid longitude pair 181.000000,0.300000'
+PASS  ck3 limits are valid: got 1 want 1
+PASS  tn5 stored in sorted set: got ['Paris'] want ['Paris']
+PASS  cr3 score: got '3663832614298053' want '3663832614298053'
+PASS  xg4 GEOPOS London: got True want True
+PASS  xg4 GEOPOS missing member: got None want None
+PASS  xg4 GEOPOS missing key: got [None, None] want [None, None]
+PASS  hb5 decode: got True want True
+PASS  ek6 GEODIST: got '682477.7582' want '682477.7582'
+PASS  rm9 100 km: got ['Paris'] want ['Paris']
+PASS  rm9 500 km: got ['London', 'Paris'] want ['London', 'Paris']
+PASS  rm9 300 km: got ['Munich'] want ['Munich']
+SUMMARY independent geospatial (not CodeCrafters-validated): stages zt4..rm9 all passed (14/14 checks, python 3.14.7, Linux)

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benchmark 001 — Construire Redis en Python · 124/124</title>
+<style>
+  :root {
+    --bg: #f7f6f2; --surface: #ffffff; --ink: #1d1d1b; --muted: #5f5e58; --line: #dedcd4;
+    --accent: #b8432f; --accent-soft: #f3e2dc; --bar: #2f6f8f; --ok: #2e7d4f; --warn: #a86a00;
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161615; --surface: #1f1f1d; --ink: #ecebe6; --muted: #a8a69d; --line: #34332f;
+      --accent: #e0775f; --accent-soft: #3a2621; --bar: #6fb3d2; --ok: #6cc28f; --warn: #e2a64a; }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font-family: var(--sans); }
+  .deck { height: 100%; position: relative; overflow: hidden; }
+  section.slide {
+    position: absolute; inset: 0; padding: 6vh 7vw 9vh; display: none; flex-direction: column;
+    justify-content: center; gap: 2.2vh; font-size: clamp(15px, 1.55vw, 22px); line-height: 1.45;
+  }
+  section.slide.active { display: flex; }
+  h1 { font-size: 2.9em; line-height: 1.08; margin: 0; letter-spacing: -0.02em; }
+  h2 { font-size: 1.85em; margin: 0 0 .3em; letter-spacing: -0.01em; }
+  h3 { font-size: 1.05em; margin: 0 0 .3em; }
+  p { margin: 0; max-width: 62ch; }
+  .kicker { text-transform: uppercase; letter-spacing: .12em; font-size: .72em; color: var(--accent); font-weight: 600; }
+  .muted { color: var(--muted); }
+  code, .mono { font-family: var(--mono); font-size: .9em; }
+  .grid { display: grid; gap: 1.2em; }
+  .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1em 1.1em; }
+  .card p { font-size: .9em; }
+  .stat .n { font-size: 2.6em; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+  .stat .l { color: var(--muted); font-size: .85em; margin-top: .35em; }
+  .hero { font-size: 7em; font-weight: 800; letter-spacing: -0.04em; line-height: .9; color: var(--accent); }
+  ul { margin: 0; padding-left: 1.1em; } li { margin: .25em 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .82em; }
+  th, td { text-align: left; padding: .38em .6em; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: .5em; }
+  .flow .step { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: .6em .8em; font-size: .85em; flex: 1 1 0; min-width: 9em; }
+  .flow .step b { display: block; margin-bottom: .2em; }
+  .flow .arrow { align-self: center; color: var(--muted); }
+  .flow .step.gate { border-color: var(--accent); background: var(--accent-soft); }
+  .tag { display: inline-block; font-size: .72em; padding: .1em .5em; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
+  .tag.ok { color: var(--ok); border-color: var(--ok); } .tag.warn { color: var(--warn); border-color: var(--warn); }
+  /* bar chart */
+  .chart { display: grid; grid-template-columns: 9em 1fr 11em; gap: 2px 12px; align-items: center; font-size: .78em; line-height: 1.5; }
+  .chart .lab { text-align: right; color: var(--ink); }
+  .chart .track { position: relative; height: 22px; display: flex; align-items: center; }
+  .chart .bar { height: 14px; background: var(--bar); border-radius: 0 4px 4px 0; }
+  .chart .val { white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .chart .row:hover { outline: none; }
+  .chart .track:hover .bar { filter: brightness(1.15); }
+  .tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--bg); padding: .35em .6em; border-radius: 6px; font-size: 13px; display: none; z-index: 10; }
+  .timeline { display: grid; grid-template-columns: 6.5em 1fr; gap: .35em 1em; font-size: .8em; }
+  .timeline .t { font-family: var(--mono); color: var(--muted); text-align: right; }
+  .timeline .key { font-weight: 600; }
+  footer.nav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: center; padding: 1.4vh 2.5vw; font-size: 13px; color: var(--muted); }
+  footer.nav button { background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 6px; padding: .3em .8em; cursor: pointer; font: inherit; }
+  .progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--accent); transition: width .2s; }
+  details { font-size: .8em; color: var(--muted); }
+  @media print {
+    footer.nav, .progress { display: none; }
+    section.slide { position: relative; display: flex !important; page-break-after: always; height: 100vh; }
+    .deck { overflow: visible; height: auto; }
+  }
+  @media (max-width: 760px) { .g3, .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .g2 { grid-template-columns: 1fr; } .hero { font-size: 4.5em; } }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="tip" id="tip" role="tooltip"></div>
+<main class="deck" id="deck">
+
+<!-- 1 -->
+<section class="slide">
+  <div class="kicker">Loop Zero Builder Lab · Benchmark 001</div>
+  <h1>Construire Redis en Python,<br>de zéro à 124 / 124</h1>
+  <p class="muted">Le défi CodeCrafters « Build your own Redis », piste Python, mené par un agent de code. Le testeur officiel a validé les 124 étapes le 21 décembre 2026.</p>
+  <p class="muted mono" style="font-size:.75em">← → ou espace pour naviguer · P pour imprimer / PDF · <a href="index.html" style="color:inherit">English version</a></p>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="kicker">Le défi</div>
+  <h2>Un vrai serveur Redis, étape par étape</h2>
+  <div class="grid g2">
+    <div class="card"><h3>Ce que CodeCrafters demande</h3>
+      <ul>
+        <li>Écrire un serveur compatible Redis : TCP, protocole RESP, commandes.</li>
+        <li><b>124 étapes</b> : 7 étapes de base, puis <b>12 extensions</b>.</li>
+        <li>À chaque étape, un <b>testeur officiel</b> lance le programme sur les serveurs de CodeCrafters, lui parle comme <code>redis-cli</code> et rejoue toutes les étapes précédentes.</li>
+      </ul></div>
+    <div class="card"><h3>Nos règles du jeu</h3>
+      <ul>
+        <li>Python, <b>bibliothèque standard seulement</b>, aucune dépendance.</li>
+        <li>Un dépôt de soumission privé, séparé de ce dépôt public.</li>
+        <li>Seul le testeur fait foi. Nos propres tests sont affichés à part, comme « indépendants ».</li>
+        <li>Accès gratuit uniquement, aucune API non documentée.</li>
+      </ul></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="kicker">Le résultat</div>
+  <div style="display:flex; align-items:flex-end; gap:.5em"><div class="hero">124/124</div><p class="muted" style="margin-bottom:.6em">étapes validées<br>par le testeur officiel</p></div>
+  <div class="grid g4">
+    <div class="card stat"><div class="n">4 h 14</div><div class="l">du premier test (01:39 UTC)<br>à la dernière étape (05:53 UTC)</div></div>
+    <div class="card stat"><div class="n">1 155</div><div class="l">lignes de Python,<br>un seul fichier serveur</div></div>
+    <div class="card stat"><div class="n">260</div><div class="l">vérifications indépendantes,<br>260 réussies (Python 3.12)</div></div>
+    <div class="card stat"><div class="n">106</div><div class="l">étapes enchaînées sans<br>intervention humaine (3 h 05)</div></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="kicker">Méthode</div>
+  <h2>Deux mesures, jamais mélangées</h2>
+  <div class="grid g2">
+    <div class="card"><span class="tag ok">Officiel</span>
+      <h3 style="margin-top:.5em">Le testeur CodeCrafters</h3>
+      <p>Il s'exécute sur leurs serveurs, via <code>codecrafters test</code> et <code>codecrafters submit</code>. C'est la seule source pour le score. Chaque sortie est enregistrée, sans couleurs ANSI et expurgée, dans <code>logs/</code>.</p></div>
+    <div class="card"><span class="tag">Indépendant</span>
+      <h3 style="margin-top:.5em">Nos propres harnais</h3>
+      <p>Un script par extension démarre le serveur et le teste de bout en bout. Ces scripts servent à aller vite et à détecter les régressions, mais ne remplacent jamais le testeur. Chaque sortie porte la mention « not CodeCrafters-validated ».</p></div>
+  </div>
+  <p class="muted">Pourquoi cette séparation : on ne peut pas présenter un succès comme officiel sans la sortie du testeur qui le prouve.</p>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="kicker">La boucle par étape</div>
+  <h2>Ce que fait le runner, une étape à la fois</h2>
+  <div class="flow">
+    <div class="step"><b>1. Lire l'étape</b>La CLI donne l'étape courante. Elle doit figurer dans la liste autorisée.</div><div class="arrow">→</div>
+    <div class="step"><b>2. Régressions</b>On relance les harnais de toutes les extensions déjà finies.</div><div class="arrow">→</div>
+    <div class="step"><b>3. Test officiel</b><code>codecrafters test</code>, puis lecture du verdict dans la sortie.</div><div class="arrow">→</div>
+    <div class="step"><b>4. Soumission</b><code>codecrafters submit</code> : l'étape et toutes les précédentes.</div><div class="arrow">→</div>
+    <div class="step gate"><b>5. La porte</b>Le site attend « Mark stage as complete ». Confirmation dans le navigateur, puis vérification que la CLI a avancé.</div>
+  </div>
+  <div class="grid g3" style="margin-top:.6em">
+    <div class="card"><h3>Issues possibles</h3><p><code>NEXT</code> · <code>GATE</code> · <code>PASSED</code> · <code>FAILED</code> · <code>BLOCKED</code> · <code>SCOPE_END</code></p></div>
+    <div class="card"><h3>État sur disque</h3><p>Chaque pas est ajouté à <code>runner-state.json</code>, ce qui permet de reprendre après un arrêt.</p></div>
+    <div class="card"><h3>Outils</h3><p><code>stage_runner.py</code>, <code>run_extension.sh</code>, <code>run_course.sh</code>, <code>gate_click.js</code></p></div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="kicker">La porte</div>
+  <h2>La CLI seule ne suffit pas pour avancer</h2>
+  <div class="grid g2">
+    <div>
+      <p>Après la plupart des soumissions réussies, la CLI affiche <i>« Mark step as complete in your browser »</i> et l'étape courante ne change pas. Sur les 106 étapes de Streams à ACL, <b>toutes</b> ont demandé cette confirmation.</p>
+      <p style="margin-top:.8em">Solution retenue : une fenêtre de navigateur séparée, dans laquelle le propriétaire du compte s'est connecté <b>lui-même</b>. L'agent n'a jamais vu d'identifiants. Il clique ensuite sur le bouton à travers le protocole de débogage local du navigateur. La fenêtre a été fermée et son profil supprimé à la fin de la course.</p>
+    </div>
+    <div class="card"><h3>Garde-fous de chaque clic</h3>
+      <ul>
+        <li>L'étape doit appartenir à la liste autorisée et correspondre à celle de la CLI.</li>
+        <li>La page doit afficher « Tests passed! ».</li>
+        <li>Toute mention d'abonnement ou de paiement arrête tout, sans nouvel essai.</li>
+        <li>Après le clic, on relit la CLI. Si l'étape n'a pas bougé, on s'arrête.</li>
+        <li>Chaque clic est journalisé (<code>gate-clicks.jsonl</code>) : <b>114 au total</b>.</li>
+      </ul></div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <div class="kicker">Le parcours</div>
+  <h2>Étapes par extension</h2>
+  <div class="chart" id="chart" aria-label="Nombre d'étapes officielles par partie du cours"></div>
+  <details><summary>Vue tableau</summary>
+    <table id="chart-table"><thead><tr><th>Partie</th><th class="num">Étapes</th><th>Fenêtre (UTC)</th></tr></thead><tbody></tbody></table>
+  </details>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <div class="kicker">Le serveur</div>
+  <h2>Ce que fait le serveur</h2>
+  <table>
+    <thead><tr><th>Partie</th><th>Commandes et mécanismes</th></tr></thead>
+    <tbody>
+      <tr><td>Base</td><td><code>PING ECHO SET GET</code>, expiration <code>PX/EX</code>, plusieurs clients simultanés</td></tr>
+      <tr><td>Listes</td><td><code>RPUSH LPUSH LRANGE LLEN LPOP BLPOP</code> (bloquant avec délai)</td></tr>
+      <tr><td>Streams</td><td><code>TYPE XADD XRANGE XREAD</code>, IDs auto-générés, <code>BLOCK</code> et <code>$</code></td></tr>
+      <tr><td>Transactions</td><td><code>INCR MULTI EXEC DISCARD WATCH UNWATCH</code>, versions par clé</td></tr>
+      <tr><td>Réplication</td><td>handshake, <code>PSYNC</code>/<code>FULLRESYNC</code>, propagation, <code>REPLCONF GETACK</code>, <code>WAIT</code></td></tr>
+      <tr><td>Persistance</td><td>lecture de fichiers RDB (expirations comprises) ; AOF avec manifeste, écriture et relecture au démarrage</td></tr>
+      <tr><td>Pub/Sub</td><td><code>SUBSCRIBE UNSUBSCRIBE PUBLISH</code>, mode abonné</td></tr>
+      <tr><td>Sorted sets · Bitmaps</td><td><code>ZADD ZRANK ZRANGE ZCARD ZSCORE ZREM</code> · <code>SETBIT GETBIT BITCOUNT BITOP</code></td></tr>
+      <tr><td>Géo · ACL</td><td><code>GEOADD GEOPOS GEODIST GEOSEARCH</code> (geohash 52 bits, haversine) · <code>ACL WHOAMI GETUSER SETUSER</code>, <code>AUTH</code>, mots de passe hachés en SHA-256</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <div class="kicker">Architecture</div>
+  <h2>Simple par choix</h2>
+  <div class="grid g3">
+    <div class="card"><h3>Un thread par connexion</h3><p>Chaque connexion a une <code>Session</code> : file <code>MULTI</code>, clés surveillées, canaux, utilisateur et rôle de réplica.</p></div>
+    <div class="card"><h3>Un store versionné</h3><p>Un dictionnaire qui incrémente la version d'une clé à chaque écriture. C'est ce qui fait fonctionner <code>WATCH</code>.</p></div>
+    <div class="card"><h3>Un seul verrou réentrant</h3><p>Les écritures passent par un <code>RLock</code>, puisque <code>EXEC</code> rejoue les commandes en file sous ce verrou. <code>BLPOP</code> reste hors du verrou pour ne pas bloquer le serveur.</p></div>
+    <div class="card"><h3>Un seul point d'écriture</h3><p>Chaque commande d'écriture est appliquée, ajoutée à l'AOF et propagée aux réplicas, au même endroit du code.</p></div>
+    <div class="card"><h3>Horloge monotone</h3><p>Les expirations utilisent <code>time.monotonic()</code>. Les dates absolues des fichiers RDB sont converties au chargement.</p></div>
+    <div class="card"><h3>Zéro dépendance</h3><p><code>socket</code>, <code>threading</code>, <code>hashlib</code>, <code>math</code>, <code>base64</code>. Rien à installer.</p></div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <div class="kicker">Incidents</div>
+  <h2>Ce qui a cassé, et ce qu'on a corrigé</h2>
+  <table>
+    <thead><tr><th>Quand (UTC)</th><th>Arrêt</th><th>Cause</th><th>Correction</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">01:55</td><td>Soumission hors périmètre (#MH6) qui échoue</td><td>Un script de surveillance soumettait sur n'importe quelle étape.</td><td>Arrêté. Le runner suit une liste autorisée, un pas à la fois.</td></tr>
+      <tr><td class="mono">04:34</td><td>#MX3 bloqué alors que le test était réussi</td><td>Le filtre anti-paywall a pris la commande Redis <code>SUBSCRIBE</code> pour une demande d'abonnement.</td><td>Le filtre ne lit plus que les messages de CodeCrafters, pas la sortie du testeur.</td></tr>
+      <tr><td class="mono">05:15</td><td>Une régression indépendante échoue (#HV4)</td><td>L'horloge de WSL a reculé d'environ une minute, alors que le test supposait une clé expirée 60 s plus tôt.</td><td>Marges portées à une heure. Le serveur n'était pas en cause.</td></tr>
+      <tr><td class="mono">05:53</td><td>« L'étape n'a pas bougé »</td><td>#WS7 était la dernière étape du cours.</td><td>Aucune : c'est la fin.</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">Règle appliquée chaque fois : arrêter, diagnostiquer à partir des logs, corriger, puis reprendre depuis l'état sauvegardé. Aucun essai à l'aveugle.</p>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <div class="kicker">Chronologie · 21 décembre 2026, UTC</div>
+  <h2>Une nuit, minute par minute</h2>
+  <div class="timeline">
+    <div class="t">01:39:30</div><div>Le code de départ, intact, échoue à l'étape 1 : <b>preuve que le testeur exécute vraiment notre code</b>.</div>
+    <div class="t">01:39:47</div><div class="key">Étape 1 réussie (test et soumission).</div>
+    <div class="t">01:58:32</div><div>Les 7 étapes de base passent en une seule exécution officielle.</div>
+    <div class="t">02:12–02:19</div><div>Construction du runner : une étape par appel, liste autorisée, issues explicites.</div>
+    <div class="t">02:34:54</div><div class="key">Première porte franchie par l'agent (#SF6).</div>
+    <div class="t">02:44</div><div>Listes 11/11. Total : 18/124.</div>
+    <div class="t">03:04</div><div>Streams 13/13. Total : 31/124.</div>
+    <div class="t">03:07–04:33</div><div>Transactions, Réplication, RDB, AOF. Total : 84/124.</div>
+    <div class="t">04:34 · 05:15</div><div>Deux arrêts, diagnostiqués et corrigés en quelques minutes.</div>
+    <div class="t">05:53:30</div><div class="key">#WS7 : « Your Task Completed ». 124/124.</div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <div class="kicker">Leçons</div>
+  <h2>Ce qu'on retient</h2>
+  <div class="grid g2">
+    <div class="card"><h3>Les preuves d'abord</h3><p>Un score sans log ne compte pas. Chaque étape a sa sortie de test, sa sortie de soumission et sa ligne dans le journal des clics.</p></div>
+    <div class="card"><h3>S'arrêter est une fonctionnalité</h3><p>Trois arrêts automatiques, dont deux fausses alertes. Le coût : quelques minutes. Le risque évité : soumettre à l'aveugle ou ignorer un vrai paywall.</p></div>
+    <div class="card"><h3>Les mots du domaine piègent les filtres</h3><p>« subscribe » veut dire « abonnement » sur un site, et « s'abonner à un canal » dans Redis. Il faut limiter un filtre aux messages de la plateforme.</p></div>
+    <div class="card"><h3>Tester ne suffit pas toujours pour avancer</h3><p>Le dernier pas (la confirmation web) restait humain. Le déléguer explicitement, avec des garde-fous et un journal, a rendu la course autonome sans contourner les contrôles du site.</p></div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <div class="kicker">Vérifier soi-même</div>
+  <h2>Où sont les preuves</h2>
+  <table>
+    <tbody>
+      <tr><td><code>logs/&lt;extension&gt;/</code></td><td>Pour chaque étape : la régression indépendante, le <code>test</code> officiel et le <code>submit</code> officiel. Plus <code>runner-state.json</code> et <code>gate-clicks.jsonl</code>.</td></tr>
+      <tr><td><code>solution/app/main.py</code></td><td>Le serveur complet, copie de la version soumise.</td></tr>
+      <tr><td><code>tests/independent_*.py</code></td><td>Les harnais indépendants, un par extension.</td></tr>
+      <tr><td><code>scripts/</code></td><td>Le runner, le script de course, le clic de confirmation et la vérification de confidentialité.</td></tr>
+      <tr><td><code>docs/TIMELINE.md</code></td><td>Les 28 moments clés, chacun avec un lien vers sa preuve.</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">Pour reproduire le résultat officiel, il faut son propre compte et son propre dépôt CodeCrafters : voir <code>docs/EVIDENCE.md</code>.</p>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <div class="kicker">Crédits</div>
+  <h2>Attribution</h2>
+  <p>Construit par l'agent Claude Code (Claude Opus 5.5 d'Anthropic), sous la direction du propriétaire du dépôt.</p>
+  <p class="muted" style="margin-top:.6em">Le défi, ses énoncés et son testeur appartiennent à CodeCrafters, Inc. Les énoncés sont résumés ici, pas reproduits. Redis est une marque de Redis Ltd. Ce projet n'est ni affilié à CodeCrafters ou à Redis Ltd, ni approuvé par eux.</p>
+</section>
+
+</main>
+<footer class="nav">
+  <button id="prev" aria-label="Diapositive précédente">←</button>
+  <span id="count"></span>
+  <button id="next" aria-label="Diapositive suivante">→</button>
+</footer>
+<script>
+  // Data: official stages per part of the course, with run windows (UTC, 2026-12-21), from logs/*/runner-state.json.
+  const parts = [
+    ["Base", 7, "01:39–01:58"], ["Listes", 11, "02:14–02:44"], ["Streams", 13, "02:47–03:04"],
+    ["Transactions", 19, "03:07–03:35"], ["Réplication", 18, "03:36–04:04"], ["RDB", 6, "04:05–04:16"],
+    ["AOF", 10, "04:16–04:33"], ["Pub/Sub", 7, "04:33–04:47"], ["Sorted sets", 8, "04:48–05:03"],
+    ["Bitmaps", 9, "05:03–05:21"], ["Géospatial", 8, "05:21–05:37"], ["ACL", 8, "05:37–05:53"],
+  ];
+  const max = 19, chart = document.getElementById("chart"), tip = document.getElementById("tip");
+  const tbody = document.querySelector("#chart-table tbody");
+  for (const [name, n, win] of parts) {
+    chart.insertAdjacentHTML("beforeend",
+      `<div class="lab">${name}</div><div class="track" data-tip="${name} : ${n}/${n} officielles · ${win} UTC"><div class="bar" style="width:${(n / max * 100).toFixed(1)}%"></div></div><div class="val">${n}/${n} · ${win}</div>`);
+    tbody.insertAdjacentHTML("beforeend", `<tr><td>${name}</td><td class="num">${n}</td><td>${win}</td></tr>`);
+  }
+  chart.addEventListener("mousemove", e => {
+    const t = e.target.closest(".track");
+    if (!t) { tip.style.display = "none"; return; }
+    tip.textContent = t.dataset.tip; tip.style.display = "block";
+    tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY - 30) + "px";
+  });
+  chart.addEventListener("mouseleave", () => tip.style.display = "none");
+
+  const slides = [...document.querySelectorAll("section.slide")];
+  let i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1));
+  function show(k) {
+    i = Math.max(0, Math.min(slides.length - 1, k));
+    slides.forEach((s, j) => s.classList.toggle("active", j === i));
+    document.getElementById("count").textContent = `${i + 1} / ${slides.length}`;
+    document.getElementById("progress").style.width = ((i + 1) / slides.length * 100) + "%";
+    history.replaceState(null, "", "#" + (i + 1));
+  }
+  document.addEventListener("keydown", e => {
+    if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); show(i + 1); }
+    else if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); show(i - 1); }
+    else if (e.key === "Home") show(0); else if (e.key === "End") show(slides.length - 1);
+    else if (e.key.toLowerCase() === "p") window.print();
+  });
+  document.getElementById("prev").onclick = () => show(i - 1);
+  document.getElementById("next").onclick = () => show(i + 1);
+  let x0 = null;
+  document.addEventListener("touchstart", e => x0 = e.touches[0].clientX, { passive: true });
+  document.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1)); x0 = null; });
+  show(i);
+</script>
+</body>
+</html>

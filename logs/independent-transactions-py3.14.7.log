@@ -1,0 +1,51 @@
+PASS  si4 INCR existing: got 42 want 42
+PASS  si4 value stored as string: got '42' want '42'
+PASS  lz8 INCR missing: got 1 want 1
+PASS  mk1 INCR non-integer: got 'error: ERR value is not an integer or out of range' want 'error: ERR value is not an integer or out of range'
+PASS  pn0 MULTI: got 'OK' want 'OK'
+PASS  lo4 EXEC without MULTI: got 'error: ERR EXEC without MULTI' want 'error: ERR EXEC without MULTI'
+PASS  we1 empty EXEC: got [] want []
+PASS  we1 second EXEC: got 'error: ERR EXEC without MULTI' want 'error: ERR EXEC without MULTI'
+PASS  rs9 SET queued: got 'QUEUED' want 'QUEUED'
+PASS  rs9 INCR queued: got 'QUEUED' want 'QUEUED'
+PASS  rs9 not executed yet: got None want None
+PASS  fy6 EXEC replies: got ['OK', 7, 1, '1'] want ['OK', 7, 1, '1']
+PASS  fy6 effect visible: got '7' want '7'
+PASS  rl9 DISCARD: got 'OK' want 'OK'
+PASS  rl9 nothing applied: got None want None
+PASS  rl9 DISCARD without MULTI: got 'error: ERR DISCARD without MULTI' want 'error: ERR DISCARD without MULTI'
+PASS  sg9 EXEC continues after a failing command: got ['error: ERR value is not an integer or out of range', 42] want ['error: ERR value is not an integer or out of range', 42]
+PASS  sg9 foo unchanged: got 'abc' want 'abc'
+PASS  sg9 bar incremented: got '42' want '42'
+PASS  jf8 MULTI: got 'OK' want 'OK'
+PASS  jf8 INCR queued: got 'QUEUED' want 'QUEUED'
+PASS  jf8 MULTI: got 'OK' want 'OK'
+PASS  jf8 INCR queued: got 'QUEUED' want 'QUEUED'
+PASS  jf8 MULTI: got 'OK' want 'OK'
+PASS  jf8 INCR queued: got 'QUEUED' want 'QUEUED'
+PASS  jf8 EXEC 1: got [1] want [1]
+PASS  jf8 EXEC 2: got [2] want [2]
+PASS  jf8 EXEC 3: got [3] want [3]
+PASS  jb7 WATCH: got 'OK' want 'OK'
+PASS  jq9 WATCH inside MULTI: got 'error: ERR WATCH inside MULTI is not allowed'
+PASS  mh8 watched key changed EXEC: got None want None
+PASS  mh8 watched key changed bar: got '200' want '200'
+PASS  mh8 other key changed EXEC: got ['OK'] want ['OK']
+PASS  mh8 other key changed bar: got '300' want '300'
+PASS  mh8 same value rewritten aborts: got None want None
+PASS  fp0 one of two watched keys changed EXEC: got None want None
+PASS  fp0 one of two watched keys changed bar: got '200' want '200'
+PASS  uo9 missing watched key created EXEC: got None want None
+PASS  uo9 missing watched key created bar: got '200' want '200'
+PASS  bn1 UNWATCH: got 'OK' want 'OK'
+PASS  bn1 EXEC after UNWATCH: got ['OK'] want ['OK']
+PASS  bn1 write applied: got '400' want '400'
+PASS  bn1 UNWATCH with nothing watched: got 'OK' want 'OK'
+PASS  fn4 first EXEC aborts EXEC: got None want None
+PASS  fn4 first EXEC aborts bar: got '200' want '200'
+PASS  fn4 second EXEC succeeds: got ['OK'] want ['OK']
+PASS  fn4 write applied: got '300' want '300'
+PASS  hq1 DISCARD: got 'OK' want 'OK'
+PASS  hq1 EXEC after DISCARD: got ['OK'] want ['OK']
+PASS  hq1 write applied: got '300' want '300'
+SUMMARY independent transactions (not CodeCrafters-validated): stages si4..hq1 all passed (50/50 checks, python 3.14.7, Linux)

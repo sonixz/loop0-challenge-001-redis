@@ -17,7 +17,7 @@ PASS  ri1 LRANGE -9 -7 (both out): got [] want []
 PASS  gu5 LPUSH c: got 1 want 1
 PASS  gu5 LPUSH b a: got 3 want 3
 PASS  gu5 LRANGE order: got ['a', 'b', 'c'] want ['a', 'b', 'c']
-PASS  fv6 LLEN: got 2 want 2
+PASS  fv6 LLEN: got 6 want 6
 PASS  fv6 LLEN missing: got 0 want 0
 PASS  ef1 LPOP: got 'one' want 'one'
 PASS  ef1 LRANGE rest: got ['two', 'three', 'four', 'five'] want ['two', 'three', 'four', 'five']
@@ -26,10 +26,10 @@ PASS  jp1 LPOP 2: got ['one', 'two'] want ['one', 'two']
 PASS  jp1 LRANGE rest: got ['three', 'four', 'five'] want ['three', 'four', 'five']
 PASS  jp1 LPOP more than length: got ['three', 'four', 'five'] want ['three', 'four', 'five']
 PASS  ec3 RPUSH while blocked: got 1 want 1
-PASS  ec3 BLPOP unblocks: got ['abxivoei', 'foo'] want ['abxivoei', 'foo']
-PASS  ec3 first waiter served: got ['ckiryyhl', 'x'] want ['ckiryyhl', 'x']
+PASS  ec3 BLPOP unblocks: got ['bwkdbsmo', 'foo'] want ['bwkdbsmo', 'foo']
+PASS  ec3 first waiter served: got ['imcjrjzx', 'x'] want ['imcjrjzx', 'x']
 PASS  ec3 second waiter still blocked: got 'still blocked' want 'still blocked'
 PASS  xj7 BLPOP 0.1 times out with null array: got None want None
 PASS  xj7 timeout honoured (0.1-1.0 s): got True want True
-PASS  xj7 push before timeout: got ['cgqdrbuw', 'foo'] want ['cgqdrbuw', 'foo']
+PASS  xj7 push before timeout: got ['tmkhqnmx', 'foo'] want ['tmkhqnmx', 'foo']
 SUMMARY independent lists (not CodeCrafters-validated): stages mh6..xj7 all passed (34/34 checks, python 3.14.7, Linux)

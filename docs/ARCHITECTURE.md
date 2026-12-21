@@ -40,19 +40,29 @@ flowchart TB
 
 ```mermaid
 flowchart LR
-  client(["TCP client<br/>tester, redis-cli, nc"]) --> acc["accept loop<br/>main()"]
-  acc -->|one thread per connection| hc["handle_client<br/>recv buffer"]
+  client(["TCP client<br/>tester, redis-cli, replica"]) --> acc["accept loop<br/>main()"]
+  acc -->|one thread per connection| hc["serve_connection<br/>recv buffer, Session"]
   hc --> p["parse_command<br/>RESP array or inline"]
-  p -->|"args or wait for more bytes"| hc
-  p --> ex["execute<br/>strings and lists"]
-  ex <--> st[("STORE<br/>key: value or list, deadline<br/>guarded by one lock")]
-  ex <--> wq[("WAITERS<br/>key: FIFO of blocked BLPOP clients")]
-  ex -->|RESP reply| client
+  p --> run["run(session, args)<br/>AUTH, ACL, Pub/Sub, MULTI queue,<br/>PSYNC, writes"]
+  run -->|"write command,<br/>under STORE_LOCK"| w["apply, then<br/>append to AOF, propagate"]
+  run -->|read or blocking| ex["execute<br/>dispatch by command"]
+  w --> st[("STORE<br/>versioned keyspace")]
+  ex <--> st
+  w --> aof[("AOF file<br/>manifest + incr file")]
+  w --> rep(["replicas<br/>offset, GETACK"])
+  ex <--> wq[("waiters<br/>BLPOP, XREAD BLOCK")]
+  run -->|RESP reply| client
+  rdb[("RDB file")] -->|loaded at startup| st
+  aof -->|replayed at startup| st
 ```
 
-**What it shows.** The accept loop starts a daemon thread per connection ([ADR 0002](decisions/0002-thread-per-connection.md)). Each thread keeps a byte buffer. `parse_command` either returns one complete command and the leftover bytes, or says "not complete yet", so split and pipelined input both work ([ADR 0003](decisions/0003-buffered-resp-parser.md)). `execute` is a plain dispatch on the upper-cased command name. The store is a dict of `key → (value, deadline)` behind one lock, where a value is either bytes or a Python list ([ADR 0004](decisions/0004-lazy-expiry-monotonic-clock.md), [ADR 0008](decisions/0008-one-keyspace-fifo-blpop.md)). A `BLPOP` on an empty list parks the client thread on a `threading.Event` in a per-key FIFO queue. `RPUSH`/`LPUSH` replies with the new length, then hands elements to the oldest waiters.
+**What it shows.** The accept loop starts a daemon thread per connection ([ADR 0002](decisions/0002-thread-per-connection.md)). Each thread keeps a byte buffer and a `Session`: the `MULTI` queue, watched keys, channels, user and replica role. `parse_command` returns one complete command or "not complete yet" ([ADR 0003](decisions/0003-buffered-resp-parser.md)).
 
-**What it leaves out.** Error paths. They are listed under [Known limits](#known-limits).
+`run` handles the connection-level commands first: `AUTH` and the `NOAUTH` check, `ACL`, subscribed mode, `MULTI`/`EXEC`/`WATCH`, and `PSYNC` and `REPLCONF`. Write commands then go through one path under a reentrant lock: apply, append to the AOF, propagate to replicas ([ADR 0011](decisions/0011-single-write-path.md)). Everything else goes to `execute`.
+
+The store is a versioned dict of `key → (value, deadline)`. A value is bytes, a list, a stream, a sorted set or a geo set ([ADR 0004](decisions/0004-lazy-expiry-monotonic-clock.md), [ADR 0008](decisions/0008-one-keyspace-fifo-blpop.md)). At startup the server loads an RDB file if one is configured, and replays the AOF if `appendonly` is on.
+
+**What it leaves out.** The replica's own loop: it connects to the master, does the handshake, reads the RDB, applies the commands silently and answers `GETACK`. Error paths are listed under [Known limits](#known-limits).
 
 ## 3. Sequence: expiry stage, as the tester exercises it
 
@@ -90,11 +100,12 @@ sequenceDiagram
   C-->>A: tester log, pass or fail
   A->>C: codecrafters submit, push and test
   C-->>A: pass, then mark step as complete in browser
-  O->>C: confirms the stage in the web app
+  O->>C: signs in once, in a window the agent drives
+  A->>C: clicks Mark stage as complete (guarded, logged)
   A->>C: codecrafters task, next stage visible
 ```
 
-**What it shows.** Every step except one is automated. The agent can run ahead with independent checks, but official progress waits for a confirmation in the CodeCrafters web app. In this run the owner confirmed stage 1, and the course then advanced through the remaining core stages within a minute ([BENCHMARK § The stage gate](BENCHMARK.md#the-stage-gate)).
+**What it shows.** Official progress waits for a confirmation in the CodeCrafters web app. The owner confirmed the first stages by hand. From 02:33 UTC they delegated it: they signed in once in a separate window, and the agent clicks the button there under guards ([ADR 0009](decisions/0009-delegated-web-confirmation.md), [BENCHMARK § The stage gate](BENCHMARK.md#the-stage-gate)). From Streams on, every stage went submit → gate → click with no person involved.
 
 ## 5. Stage runner: one checkpoint step
 
@@ -117,18 +128,18 @@ flowchart TD
   G -->|"next stage not allowed"| SE["SCOPE_END"]
 ```
 
-**What it shows.** [`scripts/stage_runner.py`](../scripts/stage_runner.py) does exactly one step per call and records it in a checkpoint file (`logs/lists/runner-state.json`) with redacted logs. Every exit is an explicit outcome. The coding agent changes code between calls, and a person confirms the gate. There is no background polling, and a stage outside the allow-list is never tested or submitted ([ADR 0007](decisions/0007-checkpoint-stage-runner.md)). Loop 003 used [`scripts/lists_step.sh`](../scripts/lists_step.sh), which pins the 11 Lists stages.
+**What it shows.** [`scripts/stage_runner.py`](../scripts/stage_runner.py) does exactly one step per call and records it in a checkpoint file (`logs/<extension>/runner-state.json`) with redacted logs. Every exit is an explicit outcome. The coding agent changes code between calls. The gate is confirmed in the web app, by a person or, once delegated, by `scripts/gate_click.js`. There is no background polling, and a stage outside the allow-list is never tested or submitted ([ADR 0007](decisions/0007-checkpoint-stage-runner.md)). Loop 003 used [`scripts/lists_step.sh`](../scripts/lists_step.sh), which pins the 11 Lists stages. Loop 004 drives every extension in turn with [`scripts/run_course.sh`](../scripts/run_course.sh) ([ADR 0010](decisions/0010-course-driver.md)).
 
-**What it leaves out.** Code generation itself, which the agent does between steps, and the web-app confirmation.
+**What it leaves out.** Code generation itself, which the agent does between steps, and the click itself (`scripts/gate_click.js`).
 
 ## Known limits
 
-These are outside what stages 1–7 test. They are left as submitted so that the mirrored code stays identical to the graded code.
+These are outside what the 124 stages test. They are left as submitted so that the mirrored code stays identical to the graded code.
 
 - A command with a missing argument (e.g. `ECHO` alone) or a non-numeric `PX`/`EX` raises in the client thread and **closes that connection**, where Redis would answer `-ERR`. Other clients are unaffected (observed 2026-12-21).
 - Unknown commands return `-ERR unknown command '<name>'`.
 - Expired keys that are never read again stay in memory: there is no active expiry sweep.
 - `BLPOP` takes one key. Multi-key `BLPOP` is not implemented, and neither are `RPOP`, `LINDEX` or `LTRIM`.
 - If a client disconnects while blocked in `BLPOP`, its waiter stays queued until it times out. With timeout 0 it can swallow one pushed element. This comes from reading the code; it is not tested.
-- No persistence, no `CONFIG`, no auth. The server listens on `localhost` only.
+- Persistence covers what the stages test: reading RDB files (no `SAVE`) and an AOF with one incremental file (no rewrite). `CONFIG GET` only. The server listens on `localhost` only.
 - A thread per connection is fine for tests and a few clients; an event loop would scale better ([ADR 0002](decisions/0002-thread-per-connection.md)).

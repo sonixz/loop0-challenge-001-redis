@@ -1,0 +1,26 @@
+PASS  bq9 SETBIT returns old bit: got 0 want 0
+PASS  bq9 SETBIT again returns 1: got 1 want 1
+PASS  qj1 GETBIT set: got 1 want 1
+PASS  qj1 GETBIT unset: got 0 want 0
+PASS  qj1 GETBIT missing key: got 0 want 0
+PASS  qj1 GETBIT past the end: got 0 want 0
+PASS  yj2 GETBIT on SET string: got [0, 1, 1] want [0, 1, 1]
+PASS  pk5 GET bitmap: got '@' want '@'
+PASS  yf6 STRLEN 1: got 1 want 1
+PASS  yf6 grow: got 0 want 0
+PASS  yf6 GETBIT new: got 1 want 1
+PASS  yf6 STRLEN 2: got 2 want 2
+PASS  yf6 STRLEN missing: got 0 want 0
+PASS  nx3 BITCOUNT all: got 2 want 2
+PASS  nx3 BITCOUNT 0 0: got 1 want 1
+PASS  nx3 BITCOUNT 1 1: got 1 want 1
+PASS  nx3 BITCOUNT 2 5: got 0 want 0
+PASS  hv4 BITOP AND length: got 1 want 1
+PASS  hv4 bits: got [1, 0, 0] want [1, 0, 0]
+PASS  dk2 BITOP AND different lengths: got 2 want 2
+PASS  dk2 bits: got [1, 0] want [1, 0]
+PASS  fr8 BITOP OR: got 1 want 1
+PASS  fr8 bits: got [1, 1, 1] want [1, 1, 1]
+PASS  fr8 BITOP OR different lengths: got 2 want 2
+PASS  fr8 bit past shorter source: got 1 want 1
+SUMMARY independent bitmaps (not CodeCrafters-validated): stages bq9..fr8 all passed (25/25 checks, python 3.12.3, Linux)

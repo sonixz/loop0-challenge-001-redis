@@ -1,0 +1,25 @@
+PASS  ct1 ZADD new: got 1 want 1
+PASS  hf1 ZADD second member: got 2 want 2
+PASS  hf1 ZADD update: got 0 want 0
+PASS  lg6 ranks: got [0, 1, 2, 3, 4] want [0, 1, 2, 3, 4]
+PASS  lg6 missing member: got None want None
+PASS  lg6 missing key: got None want None
+PASS  ic1 ZRANGE 2 4: got ['paz', 'bar', 'foo'] want ['paz', 'bar', 'foo']
+PASS  ic1 ZRANGE beyond end: got ['bar', 'foo'] want ['bar', 'foo']
+PASS  ic1 ZRANGE start > stop: got [] want []
+PASS  ic1 ZRANGE missing key: got [] want []
+PASS  bj4 ZRANGE 2 -1: got ['paz', 'bar', 'baz'] want ['paz', 'bar', 'baz']
+PASS  bj4 ZRANGE -2 -1: got ['bar', 'baz'] want ['bar', 'baz']
+PASS  bj4 ZRANGE -10 0: got ['foo'] want ['foo']
+PASS  kn4 ZCARD: got 4 want 4
+PASS  kn4 ZCARD after update: got 4 want 4
+PASS  kn4 ZCARD missing: got 0 want 0
+PASS  gd7 ZSCORE: got '30.1' want '30.1'
+PASS  gd7 ZSCORE updated: got '100.99' want '100.99'
+PASS  gd7 ZSCORE missing member: got None want None
+PASS  gd7 ZSCORE missing key: got None want None
+PASS  sq7 ZREM: got 1 want 1
+PASS  sq7 remaining: got ['bar', 'foo'] want ['bar', 'foo']
+PASS  sq7 ZREM missing: got 0 want 0
+PASS  sq7 TYPE zset (extra): got '+zset' want '+zset'
+SUMMARY independent sorted sets (not CodeCrafters-validated): stages ct1..sq7 all passed (24/24 checks, python 3.14.7, Linux)
