@@ -44,7 +44,7 @@ Independent runs on Python 3.12.3 and 3.14.7: core [3.12](logs/independent-core-
 
 ### Can the whole course run unattended?
 
-**Not with the documented tools.** The coding, the independent checks, `codecrafters test` and `codecrafters submit` all run without a person. Moving to the next stage does not: after #MH6 passed its submit, CodeCrafters printed "Mark step as complete in your browser", and the current stage was still #MH6 minutes later. So each stage costs one human confirmation, and the benchmark counts it as a process metric. The full analysis, including the free-access and queueing rules, is in [BENCHMARK § The stage gate](docs/BENCHMARK.md#the-stage-gate).
+**Not with the documented tools.** The coding, the independent checks, `codecrafters test` and `codecrafters submit` all run without a person. Moving to the next stage does not: after #MH6 passed its submit, CodeCrafters printed "Mark step as complete in your browser", and the current stage was still #MH6 minutes later. This has been observed for stage 1 and #MH6, and we expect it for every stage. Each stage then costs one human confirmation, which the benchmark counts as a process metric. The full analysis, including the free-access and queueing rules, is in [BENCHMARK § The stage gate](docs/BENCHMARK.md#the-stage-gate).
 
 ## What this is
 

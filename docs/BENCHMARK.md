@@ -80,7 +80,7 @@ Loop 003, Lists extension, run by `scripts/stage_runner.py`:
 
 Everything except the gate can be automated with documented commands (`task`, `test`, `test --previous`, `submit`):
 
-- **Human gate:** one confirmation per stage. That is about 116 more for the whole course, so a full run needs the owner in the loop, stage by stage.
+- **Human gate:** observed for stage 1 and #MH6, and expected for every stage. If it holds, the rest of the course needs about 116 more confirmations, so a full run needs the owner in the loop, stage by stage.
 - **Access:** CodeCrafters' docs say running tests and submitting "requires access to the stage you're attempting". Without a membership, access covers the first two base stages, plus all stages of challenges "currently offered for free". The course page says Redis is free this December, so access after that is not guaranteed.
 - **Queueing:** extension runs without Turbo can wait in a queue ("Turbo test runners busy. You are in queue."). All 6 runs that reached #MH6 did. Time per stage is therefore not a fair metric.
 - **No shortcut:** the CLI cannot target a later stage, and the docs describe no unattended stage confirmation. Undocumented endpoints and browser automation are out of bounds for this benchmark.
