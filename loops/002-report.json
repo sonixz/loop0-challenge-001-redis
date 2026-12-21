@@ -1,0 +1,131 @@
+{
+  "schemaVersion": "loop0.report/1",
+  "projectId": "l0-builder-lab-001-redis-python",
+  "loopId": "loop-002",
+  "summary": "All 7 core stages of CodeCrafters 'Build your own Redis' now pass on the official CodeCrafters tester (codecrafters test --previous, 2026-12-21 01:58 UTC). Stages 1-5 also passed through submit; stages 6-7 (LA7, YZ1) have no submit run of their own, because the course moved them to 'previous' when it advanced to the Lists extension stage MH6. The independent harness passes 7/7 on Python 3.12.3 and 3.14.7, reported separately. The public repository is repositioned as Loop Zero Builder Lab Benchmark 001: new README with separate official and independent scorecards, docs (vision, product, architecture, benchmark method, evidence), six ADRs, changelog, reproducible runner and privacy check.",
+  "delivered": [
+    "Official CodeCrafters evidence for core stages 2-7: logs/stage-02-rg2-*, logs/stage-05-qq0-*, logs/official-core-stages-1-7-test-previous.log",
+    "README.md rewritten: benchmark identity, challenge, why Redis, scope (7 core of 124 stages, 12 extensions), tool roles, Mermaid workflow, two-column scorecard, quick start, milestones, attribution and trademark notice",
+    "docs/VISION.md, PRODUCT.md, ARCHITECTURE.md (4 diagrams + known limits), BENCHMARK.md (question, two measurements, criteria, process metrics, stage-gate timeline, validity limits, reproducibility), EVIDENCE.md (log inventory, harness coverage, reproduce)",
+    "docs/decisions/: index + ADR 0001-0006",
+    "scripts/run_independent.sh and scripts/privacy_check.sh (executable, verified from a fresh public clone)",
+    "REPORT.md, STATUS.md, BACKLOG.md, CHANGELOG.md, CONTRIBUTING.md updated",
+    "loops/002-mission.md (rendered by Loop0) and this report"
+  ],
+  "changedFiles": [
+    "README.md",
+    "REPORT.md",
+    "STATUS.md",
+    "BACKLOG.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "CLAUDE.md",
+    "docs/VISION.md",
+    "docs/PRODUCT.md",
+    "docs/ARCHITECTURE.md",
+    "docs/BENCHMARK.md",
+    "docs/EVIDENCE.md",
+    "docs/decisions/README.md",
+    "docs/decisions/0001-separate-repositories.md",
+    "docs/decisions/0002-thread-per-connection.md",
+    "docs/decisions/0003-buffered-resp-parser.md",
+    "docs/decisions/0004-lazy-expiry-monotonic-clock.md",
+    "docs/decisions/0005-two-measurements.md",
+    "docs/decisions/0006-cli-from-verified-release.md",
+    "scripts/run_independent.sh",
+    "scripts/privacy_check.sh",
+    "logs/ (new official and independent logs; two Loop 002 re-run logs renamed)",
+    "loops/002-mission.md",
+    "loops/002-report.json"
+  ],
+  "decisions": [
+    "Benchmark subject: the Loop Zero method, not AI vs human (confirmed by owner)",
+    "Two measurements, official and independent, never merged; no invented time, token or cost figures (confirmed by owner)",
+    "Internal agent files (CLAUDE.md, LOOP.md, loops/) kept as appendices, not in the README hero (assumed)",
+    "Stages 6-7 counted as officially passed on the strength of the CodeCrafters 'test --previous' run, with the absence of a dedicated submit stated next to the score (assumed; owner may decide otherwise)",
+    "Commit trailers keep Co-Authored-By but no session URL, per the owner's no-session-id rule (assumed)",
+    "Watcher stopped after it ran on the out-of-scope stage MH6 (agent)"
+  ],
+  "tests": [
+    {
+      "command": "codecrafters test --previous",
+      "result": "passed",
+      "notes": "Official. JM1, RG2, WY1, ZU2, QQ0, LA7, YZ1 each 'Test passed'; MH6 (Lists extension, out of scope) failed. Evidence: logs/official-core-stages-1-7-test-previous.log"
+    },
+    {
+      "command": "codecrafters test + submit at stage RG2",
+      "result": "passed",
+      "notes": "Official. Evidence: logs/stage-02-rg2-test.log, logs/stage-02-rg2-submit.log"
+    },
+    {
+      "command": "codecrafters test + submit at stage QQ0",
+      "result": "passed",
+      "notes": "Official. QQ0, ZU2, WY1, RG2, JM1 passed. Evidence: logs/stage-05-qq0-*.log"
+    },
+    {
+      "command": "codecrafters test + submit at stage JM1 after the owner's reported click",
+      "result": "passed",
+      "notes": "Official, JM1 only; the stage had not advanced yet. Evidence: logs/stage-01-jm1-*-2.log"
+    },
+    {
+      "command": "codecrafters test + submit at stage MH6 (by the watcher)",
+      "result": "failed",
+      "notes": "Out of scope: RPUSH not implemented. Evidence: logs/ext-lists-mh6-*.log"
+    },
+    {
+      "command": "scripts/run_independent.sh --save",
+      "result": "passed",
+      "notes": "Independent, not CodeCrafters-validated. 7/7 on Python 3.12.3 and 3.14.7. Evidence: logs/independent-py3.12.3.log, logs/independent-py3.14.7.log"
+    },
+    {
+      "command": "Fresh clone of the public repo, then README quick start: server + nc, scripts/run_independent.sh, scripts/privacy_check.sh",
+      "result": "passed",
+      "notes": "First attempt failed (scripts not executable in git); fixed in d40b409, re-run passed."
+    },
+    {
+      "command": "scripts/privacy_check.sh, including a planted fake private URL",
+      "result": "passed",
+      "notes": "Tree clean; the planted fake was caught (exit 1), then removed."
+    },
+    {
+      "command": "loop0 lint_diagrams on all 6 Mermaid blocks",
+      "result": "passed",
+      "notes": "0 issues. Lint is not a full renderer; GitHub rendering not checked by tool."
+    },
+    {
+      "command": "Relative link and anchor check over all Markdown; curl of external links",
+      "result": "passed",
+      "notes": "All relative links and anchors resolve; app.codecrafters.io course overview, conventionalcommits.org, the public repo and the CLI releases page return 200."
+    },
+    {
+      "command": "cmp solution/app/main.py with graded commit 9c66475",
+      "result": "passed",
+      "notes": "Byte-identical; later CodeCrafters commits are empty."
+    },
+    {
+      "command": "gitleaks",
+      "result": "not_run",
+      "notes": "Not installed; scripts/privacy_check.sh used instead."
+    }
+  ],
+  "blockers": [],
+  "remainingWork": [
+    "Secret scanner (gitleaks) in a pre-commit hook or CI",
+    "Harden the stage watcher with an allow-list of slugs",
+    "Return -ERR on missing or invalid arguments (outside core stages; needs a new graded run)",
+    "Rendered check of the Mermaid diagrams on GitHub"
+  ],
+  "recommendedNextSteps": [
+    "Owner reviews the public README and accepts or rejects Loop 002",
+    "Owner decides whether stages 6-7 count without a dedicated submit",
+    "Owner decides Loop 003: Redis Lists extension (course is on MH6) or Benchmark 002"
+  ],
+  "reportedAt": "2026-12-21",
+  "submittedBy": "Claude Code (Claude Opus 5.5)",
+  "cost": {
+    "durationSeconds": null,
+    "inputTokens": null,
+    "outputTokens": null,
+    "usd": null
+  }
+}
