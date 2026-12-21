@@ -1,0 +1,20 @@
+# CodeCrafters CLI v54 · mode: submit -m Stage 1 (jm1): bind to port 6379 · commit: 6d0b89e · utc: 2026-12-21T01:39:47Z
+Submitting changes (commit: 6f37890)...
+
+⚡ This is a turbo test run. https://codecrafters.io/turbo
+
+Running tests on your code. Logs should appear shortly...
+
+[compile] Moved ./.codecrafters/run.sh → ./your_program.sh
+[compile] Compilation successful.
+
+[tester::#JM1] Running tests for Stage #JM1 (Bind to a port)
+[tester::#JM1] $ ./your_program.sh
+[tester::#JM1] Connecting to port 6379...
+[tester::#JM1] Test passed.
+
+Test passed. Congrats!
+
+Mark step as complete in your browser.
+
+# exit: 0

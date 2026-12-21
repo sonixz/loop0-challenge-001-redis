@@ -1,0 +1,18 @@
+PASS  stage1 bind: connected to port 6379
+PASS  stage2 PING: got b'+PONG\r\n' want b'+PONG\r\n'
+PASS  stage3 PING #1 same connection: got b'+PONG\r\n' want b'+PONG\r\n'
+PASS  stage3 PING #2 same connection: got b'+PONG\r\n' want b'+PONG\r\n'
+PASS  stage3 PING #3 same connection: got b'+PONG\r\n' want b'+PONG\r\n'
+PASS  stage4 client B: got b'+PONG\r\n' want b'+PONG\r\n'
+PASS  stage4 client A: got b'+PONG\r\n' want b'+PONG\r\n'
+PASS  stage4 5 concurrent clients
+PASS  stage5 ECHO: got b'$8\r\nqbnmkyqe\r\n' want b'$8\r\nqbnmkyqe\r\n'
+PASS  stage5 ECHO case-insensitive: got b'$3\r\nhey\r\n' want b'$3\r\nhey\r\n'
+PASS  stage6 SET: got b'+OK\r\n' want b'+OK\r\n'
+PASS  stage6 GET: got b'$8\r\nvwtsswll\r\n' want b'$8\r\nvwtsswll\r\n'
+PASS  stage6 GET missing: got b'$-1\r\n' want b'$-1\r\n'
+PASS  stage7 SET PX 100: got b'+OK\r\n' want b'+OK\r\n'
+PASS  stage7 GET before expiry: got b'$8\r\npykvlxcl\r\n' want b'$8\r\npykvlxcl\r\n'
+PASS  stage7 GET after expiry: got b'$-1\r\n' want b'$-1\r\n'
+PASS  stage7 SET EX 10 still present: got b'$1\r\nx\r\n' want b'$1\r\nx\r\n'
+SUMMARY independent (not CodeCrafters-validated): 7/7 stages passed (python 3.12.3, Linux)

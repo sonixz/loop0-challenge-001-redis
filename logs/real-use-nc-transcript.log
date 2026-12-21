@@ -1,0 +1,9 @@
+$ printf 'PING\r\nECHO hello\r\nSET k v PX 300\r\nGET k\r\n' | nc -q1 localhost 6379
++PONG
+$5
+hello
++OK
+$1
+v
+$ sleep 0.4; printf 'GET k\r\n' | nc -q1 localhost 6379
+$-1
